@@ -34,11 +34,15 @@ jobs:
         run: pnpm -C apps/web build
       - name: Export production Expo bundles for iOS and Android
         run: pnpm -C apps/mobile exec expo export --platform ios --platform android --max-workers 2
-      # https://playwright.dev/docs/ci — install the project's Chromium and Linux dependencies.
+      # https://playwright.dev/docs/browsers supports the branded chrome channel.
+      # https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md ships Chrome.
       - name: Exercise Studio without a model or dataset
         working-directory: apps/web
+        timeout-minutes: 5
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
         run: |
-          pnpm exec playwright install --with-deps chromium
+          google-chrome --version
           pnpm exec playwright test e2e/studio.spec.ts --grep "Arabic feature links"
           test -f dist/index.html
           test -f 'functions/api/[[path]].ts'

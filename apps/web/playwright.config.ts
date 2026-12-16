@@ -9,6 +9,7 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:4173",
     trace: "retain-on-failure",
+    channel: process.env.PLAYWRIGHT_CHANNEL,
     // Guided tips start turned off; e2e/tips.spec.ts turns them back on.
     storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "plasmolens.tips", value: '{"off":true,"seen":[]}' }] }] },
   },
