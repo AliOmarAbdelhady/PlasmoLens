@@ -20,6 +20,15 @@ for (let i = 0; i < 20; i++) {
 }
 assert.match((await get(bundle)).headers.get("content-type"), /javascript/);
 assert.ok((await (await get("/copilot")).text()).includes(bundle));
+// An empty conversation checks the Pages route and secret binding without invoking Groq.
+const chat = await fetch(site + "/api/v1/copilot", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({messages: []}),
+  signal: AbortSignal.timeout(15000),
+});
+assert.equal(chat.status, 400, "Expected the configured Copilot gateway to reject an empty conversation");
+assert.equal(chat.headers.get("cache-control"), "no-store");
 assert.equal((await (await get("/api/v1/health")).json()).status, "ok");
 assert.equal((await (await get("/api/v1/teaching")).json()).items.length, 20);
 assert.match((await get("/api/v1/booth/1/qr.png")).headers.get("content-type"), /image\/png/);

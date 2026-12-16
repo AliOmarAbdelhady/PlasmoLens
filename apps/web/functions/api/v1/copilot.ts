@@ -12,7 +12,7 @@ const guide = {
   settings: "Appearance and language. Choose system, light or dark, English or Arabic and replay guided tips.",
   info: "Model and methods. Results, experiments, feature definitions, evaluation and limitations.",
   microscope:
-    "Virtual microscope. Choose a saved cell or training example, select a channel or mask, zoom, drag, adjust light and focus, compare using split view or move a circular lens. Preview does not change the prediction.",
+    "Virtual microscope. Choose a saved cell or Try a training example. Viewing layers include Red, Green, Blue and Segmentation overlay. Pinch to zoom, drag to pan, adjust Illumination and Defocus. Split compares the original on the left with a layer of that SAME cell on the right. Lens moves a circular magnifier. Preview does not change the prediction.",
   heatmap:
     "Sensitivity map. Cover grid tiles with local blur or mean cell colour, rerun the frozen model and tap tiles for score changes. These are sensitivities, not confirmed parasite locations.",
   evidence: "Evidence explorer. Inspect candidate purple spots and their shape, area and contrast.",
@@ -35,7 +35,7 @@ const guide = {
   challenge:
     "Human vs AI. Choose difficulty, guess five training examples and compare your choices with the label and model.",
   academy: "Academy. Interactive lessons and practice on the pipeline with local progress.",
-  live: "Live competition. On web or mobile select Host a game to generate a QR and six-digit code. Copy invite link or show the QR. Players scan in a browser or use Join a game with a nickname and code. Once players join, host selects Start game, controls voting and reveals each of five cells. Only players score one point per correct answer. Host presents and cannot score. Shared leaderboard. Up to 150 seats per room. Requires a running service.",
+  live: "Live competition. On web or mobile select Host a game to generate a QR and six-digit code. Copy invite link or show the QR. Players scan in a browser or use Join a game with a nickname and code. Once players join, host selects Start game, controls voting and reveals each of five cells. Only players score one point per correct answer. Host presents and cannot score. The app randomly picks the five cells automatically. Voting closes manually. No timer, title, difficulty, cell selection or export in Live. Shared leaderboard. Up to 150 seats per room. Requires a running service.",
   competition:
     "Competition mode. Prepare two saved cases while online. Keep the page open to present the recorded examples offline. Can launch online Live separately.",
   booth:
@@ -47,7 +47,8 @@ Answer the latest question using conversation context, including short follow-up
 You see only text. Never request or interpret patient details, images or individual results, diagnose, recommend treatment, or classify anything. Do not solicit keys. For clinical questions direct the person to a qualified clinician. Discuss only how the educational project works.
 The classifier uses classical processing, not a language model. Groq GPT-OSS 120B is used only for this chat. PlasmoLens uses a FastAPI service, React web client, Expo mobile clients, Cloudflare Pages gateway and WebSocket games. The analysis pipeline uses colour balancing, cell segmentation and erosion, LAB dark purple spot thresholding, morphological opening, connected components, then handcrafted measurements of spots, shape, colour and texture. Only computed features reach scikit-learn, never raw pixels. A Random Forest makes the released prediction at 0.50. SVM is available for comparison.
 NIH/Kaggle dataset: 27,558 cell images from 200 patients. Group by patient to avoid leakage, tune on training folds only. Frozen evaluation: 5,555 test cells from 41 patients, accuracy 96.62%, sensitivity 95.64%, specificity 97.57%, TN 2735, FP 68, FN 120, TP 2632. Cell-level evaluation on one dataset, not a clinical test. Live games use training examples and out-of-fold model decisions. Do not guess unknown facts.
-Feature catalog: ${JSON.stringify(guide)}`;
+Feature catalog: ${JSON.stringify(guide)}
+For navigation, refer directly to the tool card below your answer. Omit menu locations. Use only documented actions from the matching catalog entry. If asked how to open a tool, give one helpful first step. For questions about hosting, use exactly this sequence in the user’s language: Host a game → show QR or Copy invite link → wait for players → Start game → reveal each vote → show leaderboard. For game mechanics, rely on the Live entry only.`;
 const schema = {
   type: "object",
   additionalProperties: false,
