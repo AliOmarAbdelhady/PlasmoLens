@@ -58,3 +58,12 @@ test("the client sends bounded text history and labels offline suggestions", asy
   expect(answer.source).toBe("local");
   expect(answer.topics).toContain("microscope");
 });
+
+test("the gateway does not follow redirects or expose upstream response bodies", async () => {
+  const provider = vi.fn<typeof fetch>().mockResolvedValue(new Response("private", { status: 302 }));
+  vi.stubGlobal("fetch", provider);
+  const response = await send([{ role: "user", content: "Where is Live?" }]);
+  expect(provider.mock.calls[0][1]?.redirect).toBe("manual");
+  expect(response.status).toBe(502);
+  expect(await response.json()).toEqual({});
+});
