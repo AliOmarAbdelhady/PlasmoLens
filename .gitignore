@@ -82,3 +82,9 @@ apps/web/playwright-report/
 *.keystore
 *.pem
 *.xcarchive/
+
+# Public branch excludes Markdown, including local development instructions.
+*.[mM][dD]
+*.[mM][dD][xX]
+*.markdown
+*.mdown
