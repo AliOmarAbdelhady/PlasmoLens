@@ -97,6 +97,6 @@ beforeEach(async () => {
 });
 test("shared home and Studio shortcut opens Copilot", async () => {
   await render(<CopilotLink />);
-  await fireEvent.press(screen.getByText(en.copilot.launch));
+  await fireEvent.press(screen.getByText(en.chat.launch));
   expect(mockPush).toHaveBeenCalledWith("/copilot");
 });
