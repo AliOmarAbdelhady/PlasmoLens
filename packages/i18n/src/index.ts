@@ -2,3 +2,4 @@
 export { ar } from "./ar";
 export { en, type Strings } from "./en";
 export { findTopics, nameFor, topics, type Topic } from "./search";
+export { askGuide, type GuideTurn } from "./chat";

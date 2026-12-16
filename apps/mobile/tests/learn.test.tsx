@@ -56,6 +56,7 @@ test("challenge counts each answer and completes in five", async () => {
   await render(<Learn tool="challenge" />);
   await tap("Higher confidence");
   for (let n = 1; n <= 5; n++) {
+    expect(screen.getByRole("button", { name: "Uninfected" })).toBeDisabled();
     await fireEvent(screen.getByLabelText(`Cell ${n} of 5`), "load");
     await tap("Uninfected");
     await tap(n === 5 ? "See scores" : "Next cell");

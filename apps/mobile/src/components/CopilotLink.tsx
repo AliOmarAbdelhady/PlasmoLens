@@ -10,7 +10,7 @@ export function CopilotLink() {
   return (
     <Button
       kind="secondary"
-      title={t("copilot.launch")}
+      title={t("chat.launch")}
       onPress={() => router.push("/copilot")}
       icon={<Glyph ios="questionmark.bubble" android="help_outline" color={th.c.onTonal} />}
     />

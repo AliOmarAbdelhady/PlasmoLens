@@ -6,7 +6,7 @@ export const screens = {
   history: "/history",
   batch: "/batch",
   settings: "/settings",
-  studio: "/model",
+  studio: "/directory",
   info: "/model/details",
 } as const;
 

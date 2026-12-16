@@ -1,11 +1,15 @@
-import "@/lib/i18n";
+import i18n from "@/lib/i18n";
 import { fireEvent, render, screen } from "@testing-library/react-native";
-import { ar, en } from "@plasmolens/i18n";
+import { ar, en, askGuide } from "@plasmolens/i18n";
 import { icons } from "@/components/Studio";
 import { CopilotLink } from "@/components/CopilotLink";
 import Copilot from "@/app/copilot";
 import { findTopics, nameFor, screens, topics } from "@/lib/copilot";
 
+jest.mock("@plasmolens/i18n", () => ({ ...jest.requireActual("@plasmolens/i18n"), askGuide: jest.fn() }));
+jest.mock("react-native-safe-area-context", () => ({
+  SafeAreaView: jest.requireActual("react-native").View,
+}));
 const mockPush = jest.fn();
 const mockNavigate = jest.fn();
 jest.mock("expo-router", () => ({
@@ -41,19 +45,55 @@ test.each([
   ["عرض بدون انترنت", "competition"],
 ])("%s guides to %s", (q, topic) => expect(findTopics(q)[0]).toBe(topic));
 
-test("guide opens the correct tool or screen and recovers from no matches", async () => {
+test("chat carries context, opens destinations and resets", async () => {
+  const reply = { role: "assistant", content: "Scan a sample", topics: ["booth", "studio"], source: "groq" };
+  const ask = askGuide as jest.Mock;
+  ask
+    .mockResolvedValueOnce(reply)
+    .mockResolvedValueOnce({
+      role: "assistant",
+      content: "Change the theme",
+      topics: ["settings"],
+      source: "local",
+    });
   await render(<Copilot />);
-  const input = screen.getByPlaceholderText(en.copilot.placeholder);
+  const input = screen.getByPlaceholderText(en.chat.placeholder);
   await fireEvent.changeText(input, "qr");
-  await fireEvent.press(screen.getByText(en.lab.booth));
+  await fireEvent.press(screen.getByText(en.chat.send));
+  await fireEvent.press(await screen.findByText(en.lab.booth));
   expect(mockPush).toHaveBeenCalledWith({ pathname: "/tool/[tool]", params: { tool: "booth" } });
+  await fireEvent.press(
+    screen.getByRole("link", { name: en.copilot.open.replace("{{name}}", en.directory.title) }),
+  );
+  expect(mockNavigate).toHaveBeenCalledWith("/directory");
   await fireEvent.changeText(input, "مظهر");
-  await fireEvent.press(screen.getByText(en.mobile.settings));
+  await fireEvent.press(screen.getByText(en.chat.send));
+  await fireEvent.press(await screen.findByText(en.mobile.settings));
   expect(mockNavigate).toHaveBeenCalledWith("/settings");
-  await fireEvent.changeText(input, "xyzxyz");
-  expect(screen.getByText(en.copilot.noMatch)).toBeTruthy();
-  await fireEvent.press(screen.getByText(en.copilot.browse));
-  expect(screen.getByText(en.lab.replay)).toBeTruthy();
+  expect(ask).toHaveBeenLastCalledWith(
+    expect.any(String),
+    "en",
+    [{ role: "user", content: "qr" }, reply, { role: "user", content: "مظهر" }],
+    expect.anything(),
+  );
+  expect(screen.getByText(en.chat.local)).toBeTruthy();
+  expect(screen.getByText(en.chat.groq)).toBeTruthy();
+  await fireEvent.press(screen.getByText(en.chat.reset));
+  expect(screen.queryByText(reply.content)).toBeNull();
+});
+test("Arabic suggestion sends in Arabic and can be cancelled", async () => {
+  await i18n.changeLanguage("ar");
+  const ask = askGuide as jest.Mock;
+  ask.mockReturnValueOnce(new Promise(() => {}));
+  await render(<Copilot />);
+  await fireEvent.press(screen.getByText(ar.lab.microscope));
+  expect(ask.mock.calls.at(-1)[1]).toBe("ar");
+  await fireEvent.press(screen.getByText(ar.chat.cancel));
+  expect(ask.mock.calls.at(-1)[3].aborted).toBe(true);
+  expect(screen.getByDisplayValue(ar.lab.microscope)).toBeTruthy();
+});
+beforeEach(async () => {
+  await i18n.changeLanguage("en");
 });
 test("shared home and Studio shortcut opens Copilot", async () => {
   await render(<CopilotLink />);

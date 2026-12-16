@@ -81,7 +81,6 @@ export function Live(){
   // Server-backed invites go to the public /live route in the browser.
   const [manual,setManual]=useState(()=>/^\d{6}$/.test(code));
   const [page,turn]=useState(0);
-  const [unavailable,missing]=useState(false);
   const {enter,login,member,state:s,error,leave,waiting,send}=useLive();
   const site=useQuery({queryKey:["booth-origin"],enabled:member?.role==="host",queryFn:async()=>{
     const response=await fetch(SITE_URL+"/api/v1/booth/site");
@@ -135,12 +134,7 @@ export function Live(){
         <Txt strong>{t("live.cell",{round:s.round,total:s.total})}</Txt>
         <Txt v="subhead">{t("live.votes",{n:s.answered})}</Txt>
       </Row>
-      {s.file && <Image source={{uri:SITE_URL+"/demo/"+encodeURIComponent(s.file)}} resizeMode="contain"
-        accessibilityLabel={t("live.image")} onLoadStart={()=>missing(false)} onError={()=>missing(true)}
-        style={{height:185,width:"100%",backgroundColor:th.c.specimen,borderRadius:th.radius.well}}/>}
-      {unavailable&&<Txt color={th.c.warn}>{t("live.missing")}</Txt>}
-      {s.answer&&<Txt>{t("learn.locked",{label:label(s.answer)})}</Txt>}
-      {!revealed&&!host&&!s.answer&&choices.map(a=><Button key={a} title={label(a)} kind="secondary" disabled={waiting||unavailable} onPress={()=>send({type:"answer",answer:a})}/>)}
+      <VotingCell key={s.round + "-" + s.file} room={s} host={host} waiting={waiting} send={send} />
       {revealed&&s.label&&s.decision&&<>
         <Txt strong>{t("learn.truth",{label:label(s.label)})}</Txt>
         <Txt>{t("live.model",{label:label(s.decision)})}</Txt>
@@ -164,5 +158,32 @@ export function Live(){
       </Row>}
     </Card>
     {host&&!final&&<Button kind="danger" title={t("live.end")} onPress={()=>Alert.alert(t("live.confirm"),undefined,[{text:t("common.cancel")},{text:t("live.end"),onPress:()=>send({type:"end"})}])}/>}
+  </>;
+}
+
+// https://reactnative.dev/docs/image — onLoad confirms successful display, onLoadEnd also fires on failure.
+// https://react.dev/learn/preserving-and-resetting-state — a new round resets the keyed voting panel.
+function VotingCell({ room, host, waiting, send }: {
+  room: RoomState;
+  host: boolean;
+  waiting: boolean;
+  send: (command: RoomCommand) => void;
+}) {
+  const { t } = useTranslation();
+  const th = useTheme();
+  const [image, setImage] = useState<"loading" | "ready" | "failed">("loading");
+  const label = (a: RoomAnswer) => t(a === "unsure" ? "learn.unsure" : "decision." + a);
+  return <>
+    {image === "failed" ? <>
+      <Txt color={th.c.warn}>{t("live.missing")}</Txt>
+      <Button kind="secondary" title={t("live.retry")} onPress={() => setImage("loading")} />
+    </> : room.file && <Image source={{ uri: SITE_URL + "/demo/" + encodeURIComponent(room.file) }}
+      accessibilityLabel={t("live.image")} resizeMode="contain"
+      onLoad={() => setImage("ready")} onError={() => setImage("failed")}
+      style={{ height: 185, width: "100%", backgroundColor: th.c.specimen, borderRadius: th.radius.well }} />}
+    {room.answer && <Txt>{t("learn.locked", { label: label(room.answer) })}</Txt>}
+    {room.phase === "question" && !host && !room.answer && choices.map(answer =>
+      <Button key={answer} title={label(answer)} kind="secondary" disabled={waiting || image !== "ready"}
+        onPress={() => send({ type: "answer", answer })} />)}
   </>;
 }

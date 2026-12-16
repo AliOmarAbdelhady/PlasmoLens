@@ -49,6 +49,8 @@ export default function Analyse() {
           </Row>
           <Txt v="subhead" color={th.c.onShellSecondary}>{t("lab.intro")}</Txt>
         </Pressable>
+        <Button title={t("directory.title")} onPress={() => router.push("/directory")}
+          icon={<Glyph ios="square.grid.3x3.fill" android="apps" color={th.c.onAccent} />} />
         <CopilotLink />
         <View ref={tipTargets.ref("pick")} collapsable={false}>
         <Card style={{ alignItems: "center", gap: space.md, paddingVertical: space.lg }}>

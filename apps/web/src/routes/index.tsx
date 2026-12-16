@@ -54,7 +54,7 @@ function Home() {
               <Button asChild variant="onShellQuiet" size="lg"><Link to="/studio"><PanelsTopLeft size={19} aria-hidden/>{t("directory.title")}</Link></Button>
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 text-subhead font-semibold">
-              <Link to="/copilot" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-on-shell/10 px-4 ring-1 ring-on-shell/25 hover:bg-on-shell/20"><Sparkles size={18} aria-hidden/>{t("copilot.launch")}</Link>
+              <Link to="/copilot" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-on-shell/10 px-4 ring-1 ring-on-shell/25 hover:bg-on-shell/20"><Sparkles size={18} aria-hidden/>{t("chat.launch")}</Link>
               <Link to="/live" className="inline-flex min-h-11 items-center hover:underline">{t("lab.live")}</Link>
               <Link to="/booth" className="inline-flex min-h-11 items-center hover:underline">{t("booth.link")}</Link>
             </div>

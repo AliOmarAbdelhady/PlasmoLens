@@ -16,7 +16,8 @@ export const en = {
   optics: opticsEn,
   copilot: copilotEn,
   booth: boothEn,
-  directory: {"title": "All features", "short": "Features", "all": "All", "start": "Start here", "more": "More", "history": "Reopen a saved result in this browser and download its PDF report or share card.", "guide": "Search by task in English or Arabic to open a feature.", "filter": "Filter by category", "analyse": "Examine a cell, see the processing steps and download a PDF or share card."},
+  chat: {"launch":"Chat with Copilot","send": "Send", "reset": "New chat", "welcome": "Ask me about PlasmoLens. I can explain a feature, help you present the project or open the right tool.", "placeholder": "Ask a question…", "thinking": "Thinking…", "local": "Local guide", "groq": "Groq · GPT-OSS 120B", "privacy": "Chat text goes to Groq. Keep personal and patient details out of messages. Images and results are never attached.", "cancel": "Cancel", "help": "How can I help?", "error": "Couldn’t send your message. Try again.", "unavailable": "Groq is unavailable. Here’s local help.", "privateText": "Keep keys and images out of chat. Ask about the project in text."},
+  directory: {"title": "All features", "short": "Features", "all": "All", "start": "Start here", "more": "More", "history": "Reopen a saved result in this browser and download its PDF report or share card.", "guide": "Ask questions about the project and open tools from the conversation.", "filter": "Filter by category", "analyse": "Examine a cell, see the processing steps and download a PDF or share card."},
   lab: {
     booth: "Booth QR codes",
     boothHint: "Show and share specimen cards and the poster",

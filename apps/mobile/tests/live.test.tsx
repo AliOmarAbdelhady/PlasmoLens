@@ -39,6 +39,14 @@ test("guest joins with a nickname and leading zero, locks answer, sees shared re
   expect(JSON.parse(ws.send.mock.calls[0][0])).toEqual({type:"join",name:"Ali",code:"012345"});
   const question={...initial,phase:"question" as const,file:"example.png"};
   await ws.dispatch({type:"welcome",code:initial.code,name:"Ali",role:"player",token:"seat"},question);
+  const vote = () => screen.getByRole("button", { name: "Uninfected" });
+  expect(vote()).toBeDisabled();
+  await fireEvent(screen.getByLabelText("Cell to classify"), "error");
+  expect(vote()).toBeDisabled();
+  await tap("Retry");
+  expect(vote()).toBeDisabled();
+  await fireEvent(screen.getByLabelText("Cell to classify"), "load");
+  expect(vote()).toBeEnabled();
   await tap("Uninfected");
   expect(ws.send).toHaveBeenLastCalledWith(JSON.stringify({type:"answer",answer:"Uninfected"}));
   await ws.dispatch({...question,answer:"Uninfected",answered:1});

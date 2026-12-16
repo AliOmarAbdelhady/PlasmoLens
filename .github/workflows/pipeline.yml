@@ -78,6 +78,7 @@ jobs:
         run: |
           test -s release/dist/index.html
           test -s 'release/functions/api/[[path]].ts'
+          test -s 'release/functions/api/v1/copilot.ts'
           mkdir -p release/dist/demo
           while read -r _ filename; do
             [[ "$filename" =~ ^[A-Za-z0-9_.-]+$ ]]

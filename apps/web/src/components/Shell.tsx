@@ -1,10 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Sparkles, PanelsTopLeft, BookOpen, History, Images, LayoutGrid, Monitor, Moon, ScanSearch, Sun } from "lucide-react";
+import { Sparkles, PanelsTopLeft, BookOpen, History, Images, LayoutGrid, Moon, ScanSearch, Sun } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cn";
-import { useTheme, type ThemeChoice } from "@/lib/theme";
+import { useTheme } from "@/lib/theme";
 import { tips } from "@/lib/tips";
 import { LogoMark } from "./Icons";
 
@@ -36,16 +36,15 @@ function LangToggle({ onShell }: { onShell?: boolean }) {
   );
 }
 
-const THEMES: ThemeChoice[] = ["system", "light", "dark"];
 function ThemeToggle({ onShell }: { onShell?: boolean }) {
   const { t } = useTranslation();
-  const [theme, setTheme] = useTheme();
-  const Icon = theme === "light" ? Sun : theme === "dark" ? Moon : Monitor;
-  const next = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+  const { theme, isDark, setTheme } = useTheme();
+  const Icon = isDark ? Sun : Moon;
+  const next = isDark ? "light" : "dark";
   return (
-    <button type="button" onClick={() => setTheme(next)}
+    <button type="button" onClick={(event) => setTheme(next, event.currentTarget)}
       aria-label={t("shell.theme", { current: t(`shell.themes.${theme}`), next: t(`shell.themes.${next}`) })}
-      title={t(`shell.themes.${theme}`)}
+      title={t(`shell.themes.${next}`)}
       className={cn("press grid size-11 place-items-center rounded-control",
         onShell ? "text-on-shell hover:bg-on-shell/10" : "text-ink hover:bg-ink/5")}>
       <Icon size={20} aria-hidden />
@@ -177,6 +176,22 @@ export function Shell({ children }: { children: ReactNode }) {
   }, []);
   return (
     <>
+      <style>{`
+        @media (prefers-reduced-motion: no-preference) {
+          :root[data-reveal="theme"]::view-transition-old(root),
+          :root[data-reveal="theme"]::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+          }
+          :root[data-reveal="theme"]::view-transition-new(root) {
+            animation: theme-reveal 460ms cubic-bezier(.22,.68,.2,1) both;
+          }
+          @keyframes theme-reveal {
+            from { clip-path: circle(0 at var(--theme-center)); }
+            to { clip-path: circle(var(--theme-radius) at var(--theme-center)); }
+          }
+        }
+      `}</style>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-control focus:bg-elevated focus:px-4 focus:py-3 focus:text-ink">
         {t("shell.skip")}
       </a>

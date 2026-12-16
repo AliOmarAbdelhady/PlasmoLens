@@ -76,6 +76,9 @@ function Round({ cells, leave }: { cells: TeachingCase[]; leave: () => void }) {
   const { t } = useTranslation();
   const [index, next] = useState(0);
   const [picks, pick] = useState<string[]>([]);
+  // https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/load_event — wait for this image.
+  // https://react.dev/learn/preserving-and-resetting-state — each new key creates a fresh image.
+  const [loaded, setLoaded] = useState("");
   const [missing, fail] = useState(false);
   const [attempt, retry] = useState(0);
   const cell = cells[index],
@@ -96,10 +99,12 @@ function Round({ cells, leave }: { cells: TeachingCase[]; leave: () => void }) {
         <Button onClick={leave}>{t("learn.again")}</Button>
       </section>
     );
+  const imageKey = cell.file + ":" + attempt;
   return (
     <section className="grid items-center gap-5 rounded-card bg-elevated p-5 md:grid-cols-2">
       <img
-        key={cell.file + attempt}
+        key={imageKey}
+        onLoad={() => setLoaded(imageKey)}
         className="specimen h-[38dvh] w-full rounded-well object-contain md:h-[50dvh]"
         src={"/demo/" + encodeURIComponent(cell.file)}
         alt={t("learn.cell", { n: index + 1 })}
@@ -125,7 +130,7 @@ function Round({ cells, leave }: { cells: TeachingCase[]; leave: () => void }) {
             <h2 className="text-title-2 font-semibold">{t("learn.guess")}</h2>
             <div className={actions}>
               {["Parasitized", "Uninfected", "unsure"].map((a) => (
-                <Button variant="secondary" key={a} onClick={() => pick([...picks, a])}>
+                <Button variant="secondary" disabled={loaded !== imageKey} key={a} onClick={() => pick([...picks, a])}>
                   {label(a)}
                 </Button>
               ))}

@@ -87,6 +87,9 @@ test("each of five guesses is scored against the training label", () => {
   mount("challenge");
   click("Mixed difficulty");
   for (let i = 0; i < 5; i++) {
+    expect(screen.getByRole("button", { name: "Uninfected" })).toBeDisabled();
+    fireEvent.load(screen.getByRole("img"));
+    expect(screen.getByRole("button", { name: "Uninfected" })).toBeEnabled();
     click("Uninfected");
     click(i === 4 ? "See scores" : "Next cell");
   }

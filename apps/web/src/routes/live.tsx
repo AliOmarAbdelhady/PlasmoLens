@@ -97,9 +97,11 @@ function Invite({ code }: { code: string }) {
 
 const options: RoomAnswer[] = ["Parasitized", "Uninfected", "unsure"];
 
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/load_event — enable answers after load.
+// https://react.dev/learn/preserving-and-resetting-state — reset readiness for each keyed cell.
 function Cell({ room, session, host }: { room: RoomState; session: Session; host: boolean }) {
   const { t } = useTranslation();
-  const [failed, setFailed] = useState(false);
+  const [image, setImage] = useState<"loading" | "ready" | "failed">("loading");
   const label = (value: RoomAnswer) => t(value === "unsure" ? "learn.unsure" : `decision.${value}`);
   const reveal = room.phase === "reveal";
   return <div className="grid gap-3 text-center">
@@ -107,11 +109,11 @@ function Cell({ room, session, host }: { room: RoomState; session: Session; host
       {t("live.cell", { round: room.round, total: room.total })}
     </h2>
     <div className="specimen grid place-items-center overflow-hidden rounded-well">
-      {failed ? <div className="space-y-3 p-5 text-on-specimen">
+      {image === "failed" ? <div className="space-y-3 p-5 text-on-specimen">
         <p>{t("live.missing")}</p>
-        <Button variant="secondary" onClick={() => setFailed(false)}>{t("live.retry")}</Button>
+        <Button variant="secondary" onClick={() => setImage("loading")}>{t("live.retry")}</Button>
       </div> : room.file && <img alt={t("live.image")} className="live-cell pixelated object-contain"
-        onError={() => setFailed(true)} src={`/demo/${encodeURIComponent(room.file)}`} />}
+        onLoad={() => setImage("ready")} onError={() => setImage("failed")} src={`/demo/${encodeURIComponent(room.file)}`} />}
     </div>
     {reveal && room.label ? <>
       <div role="status">
@@ -131,7 +133,7 @@ function Cell({ room, session, host }: { room: RoomState; session: Session; host
         room.answer ? <p role="status" className="flex items-center justify-center gap-2 font-semibold text-accent">
           <Check aria-hidden />{t("learn.locked", { label: label(room.answer) })}
         </p> : <div className="grid gap-2 sm:grid-cols-2">
-          {options.map(answer => <Button key={answer} disabled={session.busy || failed}
+          {options.map(answer => <Button key={answer} disabled={session.busy || image !== "ready"}
             size="lg" variant={answer === "unsure" ? "ghost" : "secondary"}
             className={answer === "unsure" ? "sm:col-span-2" : answer === "Parasitized" ? "text-para" : "text-uninf"}
             onClick={() => session.send({ type: "answer", answer })}>
@@ -219,7 +221,7 @@ export function Live({ code }: { code: string }) {
       {!finished && <section className="live-panel grid min-w-0 gap-4">
         {room.phase === "lobby" ? host ? <Invite code={room.code} /> :
           <h2 className="text-title-2 font-semibold" role="status">{t("live.lobby")}</h2> :
-          <Cell key={room.file} room={room} session={session} host={host} />}
+          <Cell key={room.round + "-" + room.file} room={room} session={session} host={host} />}
         {host && <Controls room={room} session={session} />}
       </section>}
       <Board room={room} name={host ? "" : member.name} />

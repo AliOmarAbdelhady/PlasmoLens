@@ -61,6 +61,14 @@ test("scan, answer once, resume the same identity, and wait for the server to re
   vi.useFakeTimers();
   join();
   socket().receive(welcome, question);
+  const vote = () => screen.getByRole("button", { name: "Uninfected" });
+  expect(vote()).toBeDisabled();
+  fireEvent.error(screen.getByAltText("Cell to classify"));
+  expect(vote()).toBeDisabled();
+  click("Retry");
+  expect(vote()).toBeDisabled();
+  fireEvent.load(screen.getByAltText("Cell to classify"));
+  expect(vote()).toBeEnabled();
   click("Uninfected");
   expect(socket().send).toHaveBeenLastCalledWith(JSON.stringify({ type: "answer", answer: "Uninfected" }));
   expect(screen.getByRole("button", { name: "Parasitized" })).toBeDisabled();
@@ -76,6 +84,8 @@ test("scan, answer once, resume the same identity, and wait for the server to re
   socket().receive({ ...locked, phase: "reveal", label: "Uninfected", decision: "Parasitized" });
   expect(screen.getByText(/Dataset · Uninfected/)).toBeInTheDocument();
   expect(screen.getByText(/Model · Parasitized/)).toBeInTheDocument();
+  socket().receive({ ...question, round: 2, file: "next.png" });
+  expect(vote()).toBeDisabled();
   click("Leave room");
   expect(socket().close).toHaveBeenCalled();
   expect(sessionStorage.getItem("plasmolens.live")).toBeNull();

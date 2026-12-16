@@ -90,3 +90,29 @@ test.each([
   await show(tool, data);
   expect(await screen.findByText(expected)).toBeInTheDocument();
 });
+
+test("pinch tracks both axes, clamps zoom and hands panning back to the remaining finger", async () => {
+  await show("microscope", { ...base, preview: "png", deltas: [] });
+  await screen.findByText("Lens");
+  const image = screen.getAllByRole("img")[0];
+  const well = image.parentElement!;
+  well.setPointerCapture = vi.fn();
+  vi.spyOn(well, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 200, 200));
+  const touch = (pointerId: number, clientY: number, clientX = 100) => ({ pointerId, clientX, clientY });
+  fireEvent.pointerDown(well, touch(1, 75));
+  fireEvent.pointerDown(well, touch(2, 125));
+  fireEvent.pointerMove(well, touch(2, 175));
+  expect(image.style.transform).toBe("scale(2)");
+  expect(image.style.transformOrigin).toBe("50% 37.5%");
+  fireEvent.pointerMove(well, touch(2, 900));
+  expect(image.style.transform).toBe("scale(8)");
+  fireEvent.pointerMove(well, touch(2, 80));
+  expect(image.style.transform).toBe("scale(1)");
+  fireEvent.pointerMove(well, touch(2, 175));
+  fireEvent.pointerUp(well, touch(2, 175));
+  fireEvent.pointerMove(well, touch(1, 75, 120));
+  expect(image.style.transformOrigin).toBe("40% 37.5%");
+  fireEvent.pointerCancel(well, touch(1, 75, 120));
+  fireEvent.pointerMove(well, touch(1, 75, 140));
+  expect(image.style.transformOrigin).toBe("40% 37.5%");
+});

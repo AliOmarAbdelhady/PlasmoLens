@@ -4,7 +4,7 @@
 import { type Topic } from "@plasmolens/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft, Monitor, Moon, Sparkles, Sun } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/Shell";
@@ -22,21 +22,38 @@ const Review = lazy(() => import("@/components/lab/Review"));
 
 function Settings() {
   const { t, i18n } = useTranslation();
-  const [theme, setTheme] = useTheme();
+  const { theme, isDark, persisted, setTheme } = useTheme();
+  const Appearance = isDark ? Moon : Sun;
   const [reset, setReset] = useState(false);
   return (
     <div className="space-y-4 rounded-card border border-rule bg-elevated p-5">
-      <div className="flex flex-wrap gap-2">
-        {(["system", "light", "dark"] as const).map((k) => (
-          <Button
-            key={k}
-            variant={theme === k ? "primary" : "secondary"}
-            aria-pressed={theme === k}
-            onClick={() => setTheme(k)}
+      <div className="space-y-3 border-b border-rule pb-4">
+        <div className="flex items-center gap-3">
+          <Appearance aria-hidden className="text-accent" size={22} />
+          <span className="flex-1 font-semibold" id="dark-mode-label">{t("mobile.dark")}</span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isDark}
+            aria-labelledby="dark-mode-label"
+            onClick={(event) => setTheme(isDark ? "light" : "dark", event.currentTarget)}
+            className="group grid min-h-11 place-items-center rounded-full"
           >
-            {t("shell.themes." + k)}
-          </Button>
-        ))}
+            <span className="flex w-14 rounded-full bg-ink-2 p-1 group-aria-checked:bg-accent">
+              <span className="size-6 rounded-full bg-elevated shadow-tile motion-safe:transition-transform group-aria-checked:translate-x-6 rtl:group-aria-checked:-translate-x-6" />
+            </span>
+          </button>
+        </div>
+        <Button
+          variant={theme === "system" ? "primary" : "secondary"}
+          aria-pressed={theme === "system"}
+          className="whitespace-normal"
+          onClick={(event) => setTheme(theme !== "system" ? "system" : isDark ? "dark" : "light", event.currentTarget)}
+        >
+          <Monitor aria-hidden size={18} />
+          {t("mobile.system")}
+        </Button>
+        {!persisted && <p role="status" className="text-footnote text-warn">{t("mobile.unsaved")}</p>}
       </div>
       <Button variant="secondary" onClick={() => void i18n.changeLanguage(i18n.language === "ar" ? "en" : "ar")}>
         {i18n.language === "ar" ? "English" : "العربية"}
@@ -194,7 +211,7 @@ function Studio() {
           <Button asChild variant="onShell">
             <Link to="/copilot">
               <Sparkles size={17} aria-hidden />
-              {t("copilot.launch")}
+              {t("chat.launch")}
             </Link>
           </Button>
           {!tool && (

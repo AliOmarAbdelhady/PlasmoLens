@@ -9,7 +9,7 @@ test("home and navigation expose the entire directory and Copilot",async({page})
   expect(new Set(destinations).size).toBe(24);
   await page.getByRole("combobox").selectOption("learn");
   await expect(cards).toHaveCount(5);
-  await page.getByRole("link",{name:"Find a tool with Copilot"}).click();
+  await page.getByRole("link",{name:"Chat with Copilot"}).click();
   await page.getByRole("searchbox").fill("مجهر");
   await page.getByRole("searchbox").press("Enter");
   await expect(page.getByRole("heading",{level:1})).toHaveText("Virtual microscope");

@@ -1,4 +1,5 @@
 // https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation — pass signal to fetch.
+// https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events/Pinch_zoom_gestures — track pointer pairs by ID.
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture — continue drags outside the well.
 import {
   comparisonApiV1ComparisonPost,
@@ -288,7 +289,11 @@ function Lens({
   const [mode, setMode] = useState("split");
   const [zoom, setZoom] = useState(1);
   const [point, setPoint] = useState(center);
-  const drag = useRef(center);
+  const fingers = useRef(new Map<number, typeof center>());
+  const pinch = useRef<{ distance: number; zoom: number; anchor: typeof center } | null>(null);
+  function release({ pointerId }: { pointerId: number }) {
+    if (fingers.current.delete(pointerId)) pinch.current = null;
+  }
   const lens = mode === "lens";
   const scale = lens ? zoom * 2 : zoom;
   const move = (x: number, y: number) =>
@@ -301,24 +306,55 @@ function Lens({
           dir="ltr"
           className={"relative touch-none cursor-move overflow-hidden select-none " + well}
           onPointerDown={(e) => {
+            const active = fingers.current;
+            if (active.size >= 2) return;
             e.currentTarget.setPointerCapture(e.pointerId);
-            drag.current = { x: e.clientX, y: e.clientY };
-            if (lens) {
-              const b = e.currentTarget.getBoundingClientRect();
+            active.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            const b = e.currentTarget.getBoundingClientRect();
+            if (active.size === 2) {
+              const [first, second] = active.values();
+              const x = ((first.x + second.x - 2 * b.left) * 50) / b.width;
+              const y = ((first.y + second.y - 2 * b.top) * 50) / b.height;
+              // Invert the current transform to keep the specimen under the midpoint.
+              pinch.current = {
+                distance: Math.max(1, Math.hypot(first.x - second.x, first.y - second.y)),
+                zoom,
+                anchor: { x: point.x + (x - point.x) / zoom, y: point.y + (y - point.y) / zoom },
+              };
+              if (lens) move(x, y);
+            } else if (lens) {
               move(((e.clientX - b.left) * 100) / b.width, ((e.clientY - b.top) * 100) / b.height);
             }
           }}
+          onPointerUp={release}
+          onPointerCancel={release}
+          onLostPointerCapture={release}
           onPointerMove={(e) => {
-            const el = e.currentTarget;
-            if (!el.hasPointerCapture(e.pointerId)) return;
-            const b = el.getBoundingClientRect();
-            if (lens) move(((e.clientX - b.left) * 100) / b.width, ((e.clientY - b.top) * 100) / b.height);
-            else if (scale > 1)
+            const active = fingers.current;
+            const prev = active.get(e.pointerId);
+            if (!prev) return;
+            active.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            const b = e.currentTarget.getBoundingClientRect();
+            const start = pinch.current;
+            if (start && active.size === 2) {
+              const [first, second] = active.values();
+              const ratio = Math.hypot(first.x - second.x, first.y - second.y) / start.distance;
+              const next = Math.max(1, Math.min(8, start.zoom * ratio));
+              setZoom(next);
+              const x = ((first.x + second.x - 2 * b.left) * 50) / b.width;
+              const y = ((first.y + second.y - 2 * b.top) * 50) / b.height;
+              if (lens) move(x, y);
+              else if (next > 1) {
+                move((start.anchor.x * next - x) / (next - 1), (start.anchor.y * next - y) / (next - 1));
+              }
+            } else if (lens) {
+              move(((e.clientX - b.left) * 100) / b.width, ((e.clientY - b.top) * 100) / b.height);
+            } else if (scale > 1) {
               move(
-                point.x - ((e.clientX - drag.current.x) * 100) / b.width / (scale - 1),
-                point.y - ((e.clientY - drag.current.y) * 100) / b.height / (scale - 1),
+                point.x - ((e.clientX - prev.x) * 100) / b.width / (scale - 1),
+                point.y - ((e.clientY - prev.y) * 100) / b.height / (scale - 1),
               );
-            drag.current = { x: e.clientX, y: e.clientY };
+            }
           }}
         >
           <img
@@ -378,6 +414,7 @@ function Lens({
           label={(v) => t("optics." + v)}
         />
         <Choices items={[1, 2, 4, 8]} value={zoom} set={setZoom} label={(v) => (lens ? 2 * v : v) + "×"} />
+        {![1, 2, 4, 8].includes(zoom) && <bdi className="font-mono">{scale.toFixed(2)}×</bdi>}
         <p>{t("optics.drag")}</p>
         <div className="flex flex-wrap gap-2" dir="ltr">
           {["left", "up", "down", "right"].map((dir, i) => (
