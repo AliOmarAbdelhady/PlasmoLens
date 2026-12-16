@@ -1,0 +1,10 @@
+{
+  "name": "@plasmolens/i18n",
+  "private": true,
+  "version": "0.1.0",
+  "description": "English and Arabic UI strings shared by apps/web and apps/mobile.",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "devDependencies": { "typescript": "~6.0.3" }
+}

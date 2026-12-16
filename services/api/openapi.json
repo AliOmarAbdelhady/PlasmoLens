@@ -1,0 +1,2949 @@
+{
+  "components": {
+    "schemas": {
+      "AnalysisResult": {
+        "properties": {
+          "borderline": {
+            "title": "Borderline",
+            "type": "boolean"
+          },
+          "decision": {
+            "enum": [
+              "Parasitized",
+              "Uninfected"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          },
+          "features": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Features",
+            "type": "object"
+          },
+          "metrics": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Metrics",
+            "type": "object"
+          },
+          "model_sha256": {
+            "title": "Model Sha256",
+            "type": "string"
+          },
+          "overlay_png_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overlay Png Base64"
+          },
+          "pipeline_hash": {
+            "title": "Pipeline Hash",
+            "type": "string"
+          },
+          "positions": {
+            "items": {
+              "$ref": "#/components/schemas/Position"
+            },
+            "title": "Positions",
+            "type": "array"
+          },
+          "probability_parasitized": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Probability Parasitized",
+            "type": "number"
+          },
+          "quality": {
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            },
+            "title": "Quality",
+            "type": "array"
+          },
+          "reliable": {
+            "description": "False when any quality / out-of-distribution warning.",
+            "title": "Reliable",
+            "type": "boolean"
+          },
+          "similar": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Similar"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Most similar training cells (Random Forest proximity), if built."
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/StepImage"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          }
+        },
+        "required": [
+          "decision",
+          "probability_parasitized",
+          "threshold",
+          "borderline",
+          "reliable",
+          "explanation",
+          "quality",
+          "positions",
+          "features",
+          "metrics",
+          "model_sha256",
+          "pipeline_hash"
+        ],
+        "title": "AnalysisResult",
+        "type": "object"
+      },
+      "Audit": {
+        "properties": {
+          "distance": {
+            "title": "Distance",
+            "type": "number"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "number"
+          },
+          "outliers": {
+            "title": "Outliers",
+            "type": "integer"
+          },
+          "review": {
+            "title": "Review",
+            "type": "boolean"
+          },
+          "second_opinion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Second Opinion"
+          }
+        },
+        "required": [
+          "distance",
+          "limit",
+          "outliers",
+          "second_opinion",
+          "review"
+        ],
+        "title": "Audit",
+        "type": "object"
+      },
+      "BatchItem": {
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FileError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "index",
+          "filename",
+          "ok",
+          "result",
+          "error"
+        ],
+        "title": "BatchItem",
+        "type": "object"
+      },
+      "BatchNote": {
+        "properties": {
+          "code": {
+            "enum": [
+              "few_cells",
+              "unreliable_included",
+              "corrected_interval_approx"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Params",
+            "type": "object"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "text"
+        ],
+        "title": "BatchNote",
+        "type": "object"
+      },
+      "BatchResult": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BatchItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "model_sha256": {
+            "title": "Model Sha256",
+            "type": "string"
+          },
+          "pipeline_hash": {
+            "title": "Pipeline Hash",
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/BatchSummary"
+          }
+        },
+        "required": [
+          "items",
+          "summary",
+          "model_sha256",
+          "pipeline_hash"
+        ],
+        "title": "BatchResult",
+        "type": "object"
+      },
+      "BatchSummary": {
+        "properties": {
+          "corrected_ci95_pct": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Corrected Ci95 Pct",
+            "type": "array"
+          },
+          "corrected_parasitemia_pct": {
+            "description": "Rogan\u2013Gladen estimate corrected for test sensitivity / specificity.",
+            "title": "Corrected Parasitemia Pct",
+            "type": "number"
+          },
+          "n_borderline": {
+            "title": "N Borderline",
+            "type": "integer"
+          },
+          "n_cells": {
+            "description": "Cells analysed successfully.",
+            "title": "N Cells",
+            "type": "integer"
+          },
+          "n_parasitized": {
+            "title": "N Parasitized",
+            "type": "integer"
+          },
+          "n_uninfected": {
+            "title": "N Uninfected",
+            "type": "integer"
+          },
+          "n_unreliable": {
+            "description": "Cells with quality / out-of-distribution warnings.",
+            "title": "N Unreliable",
+            "type": "integer"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/BatchNote"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "parasitemia_ci95_pct": {
+            "description": "Wilson 95% interval.",
+            "items": {
+              "type": "number"
+            },
+            "title": "Parasitemia Ci95 Pct",
+            "type": "array"
+          },
+          "parasitemia_pct": {
+            "description": "Parasitized / analysed \u00d7 100 (CDC thin film).",
+            "title": "Parasitemia Pct",
+            "type": "number"
+          },
+          "sensitivity": {
+            "title": "Sensitivity",
+            "type": "number"
+          },
+          "specificity": {
+            "title": "Specificity",
+            "type": "number"
+          }
+        },
+        "required": [
+          "n_cells",
+          "n_parasitized",
+          "n_uninfected",
+          "n_borderline",
+          "n_unreliable",
+          "parasitemia_pct",
+          "parasitemia_ci95_pct",
+          "corrected_parasitemia_pct",
+          "corrected_ci95_pct",
+          "sensitivity",
+          "specificity",
+          "notes"
+        ],
+        "title": "BatchSummary",
+        "type": "object"
+      },
+      "BestOther": {
+        "properties": {
+          "corrected_t": {
+            "title": "Corrected T",
+            "type": "number"
+          },
+          "cv_accuracy_mean": {
+            "title": "Cv Accuracy Mean",
+            "type": "number"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "p_value": {
+            "title": "P Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "model",
+          "cv_accuracy_mean",
+          "corrected_t",
+          "p_value"
+        ],
+        "title": "BestOther",
+        "type": "object"
+      },
+      "Body_analyse_api_v1_analyses_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "description": "PNG, JPEG or WebP of one cell",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_analyse_api_v1_analyses_post",
+        "type": "object"
+      },
+      "Body_analysis_report_api_v1_analyses_report_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "description": "PNG, JPEG or WebP of one cell",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_analysis_report_api_v1_analyses_report_post",
+        "type": "object"
+      },
+      "Body_batches_api_v1_batches_post": {
+        "properties": {
+          "files": {
+            "description": "Up to BATCH_MAX_FILES images",
+            "items": {
+              "contentMediaType": "application/octet-stream",
+              "format": "binary",
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "title": "Body_batches_api_v1_batches_post",
+        "type": "object"
+      },
+      "Body_comparison_api_v1_comparison_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_comparison_api_v1_comparison_post",
+        "type": "object"
+      },
+      "Body_exploreOptics": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_exploreOptics",
+        "type": "object"
+      },
+      "Body_exports_api_v1_exports_post": {
+        "properties": {
+          "files": {
+            "description": "Up to BATCH_MAX_FILES images",
+            "items": {
+              "contentMediaType": "application/octet-stream",
+              "format": "binary",
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "title": "Body_exports_api_v1_exports_post",
+        "type": "object"
+      },
+      "Body_inspect_cell_api_v1_inspections_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_inspect_cell_api_v1_inspections_post",
+        "type": "object"
+      },
+      "Body_share_card_api_v1_analyses_share_card_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "description": "PNG, JPEG or WebP of one cell",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_share_card_api_v1_analyses_share_card_post",
+        "type": "object"
+      },
+      "Branch": {
+        "properties": {
+          "feature": {
+            "title": "Feature",
+            "type": "string"
+          },
+          "left": {
+            "title": "Left",
+            "type": "boolean"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "feature",
+          "value",
+          "threshold",
+          "left"
+        ],
+        "title": "Branch",
+        "type": "object"
+      },
+      "Comparison": {
+        "properties": {
+          "decision": {
+            "title": "Decision",
+            "type": "string"
+          },
+          "match": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Match"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "probability_parasitized": {
+            "title": "Probability Parasitized",
+            "type": "number"
+          },
+          "reliable": {
+            "title": "Reliable",
+            "type": "boolean"
+          },
+          "svm_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Svm Probability"
+          }
+        },
+        "required": [
+          "decision",
+          "probability_parasitized",
+          "reliable",
+          "svm_probability",
+          "match"
+        ],
+        "title": "Comparison",
+        "type": "object"
+      },
+      "ComparisonRow": {
+        "properties": {
+          "cv_accuracy": {
+            "title": "Cv Accuracy",
+            "type": "number"
+          },
+          "cv_std": {
+            "title": "Cv Std",
+            "type": "number"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "cv_accuracy",
+          "cv_std"
+        ],
+        "title": "ComparisonRow",
+        "type": "object"
+      },
+      "ConfusionMatrix": {
+        "properties": {
+          "fn": {
+            "title": "Fn",
+            "type": "integer"
+          },
+          "fp": {
+            "title": "Fp",
+            "type": "integer"
+          },
+          "tn": {
+            "title": "Tn",
+            "type": "integer"
+          },
+          "tp": {
+            "title": "Tp",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tn",
+          "fp",
+          "fn",
+          "tp"
+        ],
+        "title": "ConfusionMatrix",
+        "type": "object"
+      },
+      "Explanation": {
+        "properties": {
+          "confidence": {
+            "enum": [
+              "high",
+              "moderate",
+              "borderline"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "Parasitized",
+              "Uninfected"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "opposing": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureEvidence"
+            },
+            "title": "Opposing",
+            "type": "array"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Message"
+          },
+          "supporting": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureEvidence"
+            },
+            "title": "Supporting",
+            "type": "array"
+          }
+        },
+        "required": [
+          "decision",
+          "confidence",
+          "reason",
+          "supporting",
+          "opposing",
+          "note"
+        ],
+        "title": "Explanation",
+        "type": "object"
+      },
+      "FamilyImportance": {
+        "properties": {
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "importance": {
+            "title": "Importance",
+            "type": "number"
+          },
+          "std": {
+            "title": "Std",
+            "type": "number"
+          }
+        },
+        "required": [
+          "family",
+          "importance",
+          "std"
+        ],
+        "title": "FamilyImportance",
+        "type": "object"
+      },
+      "FeatureDoc": {
+        "properties": {
+          "meaning": {
+            "title": "Meaning",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "why": {
+            "title": "Why",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "meaning",
+          "why"
+        ],
+        "title": "FeatureDoc",
+        "type": "object"
+      },
+      "FeatureEvidence": {
+        "additionalProperties": true,
+        "properties": {
+          "feature": {
+            "title": "Feature",
+            "type": "string"
+          },
+          "importance": {
+            "title": "Importance",
+            "type": "number"
+          },
+          "meaning": {
+            "title": "Meaning",
+            "type": "string"
+          },
+          "median_pred": {
+            "description": "Training median of the class argued for.",
+            "title": "Median Pred",
+            "type": "number"
+          },
+          "median_true": {
+            "description": "Training median of the class argued against.",
+            "title": "Median True",
+            "type": "number"
+          },
+          "position": {
+            "description": "0 = typical of the other class, 1 = typical of this.",
+            "title": "Position",
+            "type": "number"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "why": {
+            "title": "Why",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feature",
+          "value",
+          "median_true",
+          "median_pred",
+          "position",
+          "importance",
+          "score",
+          "meaning",
+          "why"
+        ],
+        "title": "FeatureEvidence",
+        "type": "object"
+      },
+      "FileError": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ],
+        "title": "FileError",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "inference_mode": {
+            "title": "Inference Mode",
+            "type": "string"
+          },
+          "model_sha256": {
+            "title": "Model Sha256",
+            "type": "string"
+          },
+          "pipeline_hash": {
+            "title": "Pipeline Hash",
+            "type": "string"
+          },
+          "similar_cells": {
+            "description": "Whether the similar-cells index is loaded.",
+            "title": "Similar Cells",
+            "type": "boolean"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "similar_cells",
+          "version",
+          "model_sha256",
+          "pipeline_hash",
+          "inference_mode"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Inspection": {
+        "properties": {
+          "audit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Audit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_sha256": {
+            "title": "Model Sha256",
+            "type": "string"
+          },
+          "pipeline_hash": {
+            "title": "Pipeline Hash",
+            "type": "string"
+          },
+          "probability": {
+            "title": "Probability",
+            "type": "number"
+          },
+          "simulations": {
+            "items": {
+              "$ref": "#/components/schemas/Simulation"
+            },
+            "title": "Simulations",
+            "type": "array"
+          },
+          "spots": {
+            "items": {
+              "$ref": "#/components/schemas/Spot"
+            },
+            "title": "Spots",
+            "type": "array"
+          },
+          "trees": {
+            "items": {
+              "$ref": "#/components/schemas/TreeTrace"
+            },
+            "title": "Trees",
+            "type": "array"
+          }
+        },
+        "required": [
+          "model_sha256",
+          "pipeline_hash",
+          "probability",
+          "trees",
+          "spots",
+          "simulations",
+          "audit"
+        ],
+        "title": "Inspection",
+        "type": "object"
+      },
+      "Match": {
+        "properties": {
+          "differences": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Differences",
+            "type": "object"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "measurements": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Measurements",
+            "type": "object"
+          },
+          "proximity": {
+            "title": "Proximity",
+            "type": "number"
+          },
+          "thumbnail_jpeg_base64": {
+            "title": "Thumbnail Jpeg Base64",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "proximity",
+          "thumbnail_jpeg_base64",
+          "measurements",
+          "differences"
+        ],
+        "title": "Match",
+        "type": "object"
+      },
+      "Message": {
+        "properties": {
+          "code": {
+            "description": "Stable code; the apps translate it (EN / AR).",
+            "title": "Code",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Params",
+            "type": "object"
+          },
+          "text": {
+            "description": "English text.",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "text"
+        ],
+        "title": "Message",
+        "type": "object"
+      },
+      "ModelCard": {
+        "properties": {
+          "best_other": {
+            "$ref": "#/components/schemas/BestOther"
+          },
+          "cv_accuracy_mean": {
+            "title": "Cv Accuracy Mean",
+            "type": "number"
+          },
+          "cv_accuracy_std": {
+            "title": "Cv Accuracy Std",
+            "type": "number"
+          },
+          "cv_scheme": {
+            "title": "Cv Scheme",
+            "type": "string"
+          },
+          "features_config_hash": {
+            "title": "Features Config Hash",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "n_train": {
+            "title": "N Train",
+            "type": "integer"
+          },
+          "n_train_patients": {
+            "title": "N Train Patients",
+            "type": "integer"
+          },
+          "params": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Params",
+            "type": "object"
+          },
+          "selection": {
+            "title": "Selection",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_mb": {
+            "title": "Size Mb",
+            "type": "number"
+          },
+          "test_set_used": {
+            "title": "Test Set Used",
+            "type": "boolean"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          },
+          "versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Versions",
+            "type": "object"
+          }
+        },
+        "required": [
+          "model",
+          "threshold",
+          "sha256",
+          "size_mb",
+          "cv_accuracy_mean",
+          "cv_accuracy_std",
+          "cv_scheme",
+          "selection",
+          "best_other",
+          "params",
+          "n_train",
+          "n_train_patients",
+          "features_config_hash",
+          "versions",
+          "test_set_used"
+        ],
+        "title": "ModelCard",
+        "type": "object"
+      },
+      "ModelInfo": {
+        "properties": {
+          "comparison": {
+            "items": {
+              "$ref": "#/components/schemas/ComparisonRow"
+            },
+            "title": "Comparison",
+            "type": "array"
+          },
+          "family_importance": {
+            "items": {
+              "$ref": "#/components/schemas/FamilyImportance"
+            },
+            "title": "Family Importance",
+            "type": "array"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureDoc"
+            },
+            "title": "Features",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelCard"
+          },
+          "ood_threshold": {
+            "title": "Ood Threshold",
+            "type": "number"
+          },
+          "pipeline": {
+            "$ref": "#/components/schemas/PipelineInfo"
+          },
+          "test": {
+            "$ref": "#/components/schemas/TestMetrics"
+          }
+        },
+        "required": [
+          "model",
+          "test",
+          "comparison",
+          "family_importance",
+          "features",
+          "pipeline",
+          "ood_threshold",
+          "limitations"
+        ],
+        "title": "ModelInfo",
+        "type": "object"
+      },
+      "OpticsResult": {
+        "properties": {
+          "deltas": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Deltas",
+            "type": "array"
+          },
+          "height": {
+            "title": "Height",
+            "type": "integer"
+          },
+          "model_sha256": {
+            "title": "Model Sha256",
+            "type": "string"
+          },
+          "pipeline_hash": {
+            "title": "Pipeline Hash",
+            "type": "string"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview"
+          },
+          "probability": {
+            "title": "Probability",
+            "type": "number"
+          },
+          "width": {
+            "title": "Width",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "model_sha256",
+          "pipeline_hash",
+          "probability",
+          "width",
+          "height",
+          "preview",
+          "deltas"
+        ],
+        "title": "OpticsResult",
+        "type": "object"
+      },
+      "PipelineInfo": {
+        "properties": {
+          "hash": {
+            "title": "Hash",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "hash",
+          "steps"
+        ],
+        "title": "PipelineInfo",
+        "type": "object"
+      },
+      "Position": {
+        "properties": {
+          "feature": {
+            "title": "Feature",
+            "type": "string"
+          },
+          "meaning": {
+            "title": "Meaning",
+            "type": "string"
+          },
+          "median_parasitized": {
+            "title": "Median Parasitized",
+            "type": "number"
+          },
+          "median_uninfected": {
+            "title": "Median Uninfected",
+            "type": "number"
+          },
+          "percentile_parasitized": {
+            "title": "Percentile Parasitized",
+            "type": "number"
+          },
+          "percentile_uninfected": {
+            "title": "Percentile Uninfected",
+            "type": "number"
+          },
+          "quantiles_parasitized": {
+            "description": "p5, p25, p50, p75, p95",
+            "items": {
+              "type": "number"
+            },
+            "title": "Quantiles Parasitized",
+            "type": "array"
+          },
+          "quantiles_uninfected": {
+            "description": "p5, p25, p50, p75, p95",
+            "items": {
+              "type": "number"
+            },
+            "title": "Quantiles Uninfected",
+            "type": "array"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "why": {
+            "title": "Why",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feature",
+          "value",
+          "meaning",
+          "why",
+          "percentile_uninfected",
+          "percentile_parasitized",
+          "median_uninfected",
+          "median_parasitized",
+          "quantiles_uninfected",
+          "quantiles_parasitized"
+        ],
+        "title": "Position",
+        "type": "object"
+      },
+      "Problem": {
+        "additionalProperties": true,
+        "description": "RFC 9457 problem details.",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "instance": {
+            "title": "Instance",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance",
+          "code"
+        ],
+        "title": "Problem",
+        "type": "object"
+      },
+      "Similar": {
+        "properties": {
+          "in_training_pool": {
+            "description": "The uploaded image is itself a pool cell.",
+            "title": "In Training Pool",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SimilarCell"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "k": {
+            "title": "K",
+            "type": "integer"
+          },
+          "n_parasitized": {
+            "title": "N Parasitized",
+            "type": "integer"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "pool_size": {
+            "title": "Pool Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "k",
+          "pool_size",
+          "n_parasitized",
+          "in_training_pool",
+          "items",
+          "note"
+        ],
+        "title": "Similar",
+        "type": "object"
+      },
+      "SimilarCell": {
+        "properties": {
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          },
+          "label": {
+            "enum": [
+              "Parasitized",
+              "Uninfected"
+            ],
+            "title": "Label",
+            "type": "string"
+          },
+          "n_spots": {
+            "title": "N Spots",
+            "type": "number"
+          },
+          "patient_id": {
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "proximity": {
+            "description": "Share of trees with a shared leaf.",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Proximity",
+            "type": "number"
+          },
+          "same_image": {
+            "description": "Bit-identical features: this is the uploaded image.",
+            "title": "Same Image",
+            "type": "boolean"
+          },
+          "spot_area_ratio": {
+            "title": "Spot Area Ratio",
+            "type": "number"
+          },
+          "thumbnail_jpeg_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumbnail Jpeg Base64"
+          }
+        },
+        "required": [
+          "label",
+          "proximity",
+          "filename",
+          "patient_id",
+          "n_spots",
+          "spot_area_ratio",
+          "same_image",
+          "thumbnail_jpeg_base64"
+        ],
+        "title": "SimilarCell",
+        "type": "object"
+      },
+      "Simulation": {
+        "properties": {
+          "changed": {
+            "title": "Changed",
+            "type": "boolean"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "preview": {
+            "title": "Preview",
+            "type": "string"
+          },
+          "probability": {
+            "title": "Probability",
+            "type": "number"
+          },
+          "spots": {
+            "title": "Spots",
+            "type": "integer"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "probability",
+          "changed",
+          "spots",
+          "warnings",
+          "preview"
+        ],
+        "title": "Simulation",
+        "type": "object"
+      },
+      "Spot": {
+        "properties": {
+          "area": {
+            "title": "Area",
+            "type": "integer"
+          },
+          "circularity": {
+            "title": "Circularity",
+            "type": "number"
+          },
+          "contrast": {
+            "title": "Contrast",
+            "type": "number"
+          },
+          "fraction": {
+            "title": "Fraction",
+            "type": "number"
+          },
+          "height": {
+            "title": "Height",
+            "type": "integer"
+          },
+          "width": {
+            "title": "Width",
+            "type": "integer"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height",
+          "area",
+          "fraction",
+          "contrast",
+          "circularity"
+        ],
+        "title": "Spot",
+        "type": "object"
+      },
+      "StepImage": {
+        "properties": {
+          "key": {
+            "enum": [
+              "original",
+              "enhanced",
+              "cell_mask",
+              "eroded_mask",
+              "purple_mask",
+              "opened_mask",
+              "edges",
+              "components"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "png_base64": {
+            "title": "Png Base64",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "png_base64"
+        ],
+        "title": "StepImage",
+        "type": "object"
+      },
+      "Teaching": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TeachingCase"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "Teaching",
+        "type": "object"
+      },
+      "TeachingCase": {
+        "properties": {
+          "decision": {
+            "title": "Decision",
+            "type": "string"
+          },
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "fold": {
+            "title": "Fold",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "n_spots": {
+            "title": "N Spots",
+            "type": "integer"
+          },
+          "probability_parasitized": {
+            "title": "Probability Parasitized",
+            "type": "number"
+          },
+          "spot_area_ratio": {
+            "title": "Spot Area Ratio",
+            "type": "number"
+          }
+        },
+        "required": [
+          "file",
+          "label",
+          "decision",
+          "probability_parasitized",
+          "fold",
+          "n_spots",
+          "spot_area_ratio"
+        ],
+        "title": "TeachingCase",
+        "type": "object"
+      },
+      "TestMetrics": {
+        "properties": {
+          "accuracy": {
+            "title": "Accuracy",
+            "type": "number"
+          },
+          "accuracy_95ci_patient_bootstrap": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Accuracy 95Ci Patient Bootstrap",
+            "type": "array"
+          },
+          "confusion_matrix": {
+            "$ref": "#/components/schemas/ConfusionMatrix"
+          },
+          "cv_accuracy_train": {
+            "title": "Cv Accuracy Train",
+            "type": "number"
+          },
+          "evaluated_at": {
+            "title": "Evaluated At",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "model_sha256": {
+            "title": "Model Sha256",
+            "type": "string"
+          },
+          "n_misclassified": {
+            "title": "N Misclassified",
+            "type": "integer"
+          },
+          "n_test": {
+            "title": "N Test",
+            "type": "integer"
+          },
+          "n_test_patients": {
+            "title": "N Test Patients",
+            "type": "integer"
+          },
+          "precision": {
+            "title": "Precision",
+            "type": "number"
+          },
+          "sensitivity": {
+            "title": "Sensitivity",
+            "type": "number"
+          },
+          "specificity": {
+            "title": "Specificity",
+            "type": "number"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          }
+        },
+        "required": [
+          "model",
+          "model_sha256",
+          "threshold",
+          "n_test",
+          "n_test_patients",
+          "accuracy",
+          "accuracy_95ci_patient_bootstrap",
+          "sensitivity",
+          "specificity",
+          "precision",
+          "confusion_matrix",
+          "n_misclassified",
+          "cv_accuracy_train",
+          "evaluated_at"
+        ],
+        "title": "TestMetrics",
+        "type": "object"
+      },
+      "TreeTrace": {
+        "properties": {
+          "leaf_samples": {
+            "title": "Leaf Samples",
+            "type": "integer"
+          },
+          "path": {
+            "items": {
+              "$ref": "#/components/schemas/Branch"
+            },
+            "title": "Path",
+            "type": "array"
+          },
+          "probability": {
+            "title": "Probability",
+            "type": "number"
+          }
+        },
+        "required": [
+          "probability",
+          "leaf_samples",
+          "path"
+        ],
+        "title": "TreeTrace",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Classical image processing + scikit-learn malaria cell classifier. Research / education only \u2014 not a medical device.",
+    "title": "PlasmoLens API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/analyses": {
+      "post": {
+        "operationId": "analyse_api_v1_analyses_post",
+        "parameters": [
+          {
+            "description": "Return step images",
+            "in": "query",
+            "name": "include_images",
+            "required": false,
+            "schema": {
+              "default": true,
+              "description": "Return step images",
+              "title": "Include Images",
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analyse_api_v1_analyses_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "File or image too large"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unsupported type"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request or undecodable image"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "Analyse one single-cell image",
+        "tags": [
+          "analysis"
+        ]
+      }
+    },
+    "/api/v1/analyses/report": {
+      "post": {
+        "operationId": "analysis_report_api_v1_analyses_report_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analysis_report_api_v1_analyses_report_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "A4 PDF: 2 pages, plus a 3rd with similar training cells when the index is loaded"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "File or image too large"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unsupported type"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request or undecodable image"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "PDF report of one analysis",
+        "tags": [
+          "export"
+        ]
+      }
+    },
+    "/api/v1/analyses/share-card": {
+      "post": {
+        "operationId": "share_card_api_v1_analyses_share_card_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_share_card_api_v1_analyses_share_card_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "1200\u00d7630 PNG"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "File or image too large"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unsupported type"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request or undecodable image"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "Share card image of one analysis",
+        "tags": [
+          "export"
+        ]
+      }
+    },
+    "/api/v1/batches": {
+      "post": {
+        "operationId": "batches_api_v1_batches_post",
+        "parameters": [
+          {
+            "description": "Return step images",
+            "in": "query",
+            "name": "include_images",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Return step images",
+              "title": "Include Images",
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_batches_api_v1_batches_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "File or image too large"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request or undecodable image"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "Analyse many cells + parasitemia summary",
+        "tags": [
+          "analysis"
+        ]
+      }
+    },
+    "/api/v1/booth/site": {
+      "get": {
+        "operationId": "booth_site_api_v1_booth_site_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Booth Site Api V1 Booth Site Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Booth Site",
+        "tags": [
+          "teaching"
+        ]
+      }
+    },
+    "/api/v1/booth/{number}/qr.png": {
+      "get": {
+        "operationId": "card_api_v1_booth__number__qr_png_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "number",
+            "required": true,
+            "schema": {
+              "title": "Number",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid code"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid site configuration"
+          }
+        },
+        "summary": "Card",
+        "tags": [
+          "teaching"
+        ]
+      }
+    },
+    "/api/v1/comparison": {
+      "post": {
+        "operationId": "comparison_api_v1_comparison_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tool",
+            "required": true,
+            "schema": {
+              "enum": [
+                "opinion",
+                "compare"
+              ],
+              "title": "Tool",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_comparison_api_v1_comparison_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comparison"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Comparison",
+        "tags": [
+          "teaching"
+        ]
+      }
+    },
+    "/api/v1/exports": {
+      "post": {
+        "operationId": "exports_api_v1_exports_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "csv",
+              "enum": [
+                "csv",
+                "json",
+                "pdf"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_exports_api_v1_exports_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchResult"
+                }
+              },
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Downloadable export file"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "File or image too large"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request or undecodable image"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "Analyse cells and download CSV, JSON or PDF",
+        "tags": [
+          "export"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/api/v1/inspections": {
+      "post": {
+        "operationId": "inspect_cell_api_v1_inspections_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tool",
+            "required": true,
+            "schema": {
+              "enum": [
+                "trees",
+                "evidence",
+                "stress",
+                "audit"
+              ],
+              "title": "Tool",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "level",
+            "required": false,
+            "schema": {
+              "default": 2,
+              "maximum": 3,
+              "minimum": 1,
+              "title": "Level",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_inspect_cell_api_v1_inspections_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Inspection"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "File or image too large"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unsupported type"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request or undecodable image"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "Inspect a cell with the frozen pipeline",
+        "tags": [
+          "analysis"
+        ]
+      }
+    },
+    "/api/v1/invite/{code}.png": {
+      "get": {
+        "operationId": "invite_api_v1_invite__code__png_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]{6}$",
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request or undecodable image"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "Invite",
+        "tags": [
+          "teaching"
+        ]
+      }
+    },
+    "/api/v1/model": {
+      "get": {
+        "operationId": "model_api_v1_model_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "Model card, test metrics, model comparison and feature table",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/api/v1/optics": {
+      "post": {
+        "operationId": "exploreOptics",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "mode",
+            "required": true,
+            "schema": {
+              "enum": [
+                "heatmap",
+                "microscope"
+              ],
+              "title": "Mode",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "grid",
+            "required": false,
+            "schema": {
+              "default": 4,
+              "maximum": 5,
+              "minimum": 3,
+              "title": "Grid",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "reference",
+            "required": false,
+            "schema": {
+              "default": "blur",
+              "enum": [
+                "blur",
+                "mean"
+              ],
+              "title": "Reference",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "layer",
+            "required": false,
+            "schema": {
+              "default": "original",
+              "enum": [
+                "original",
+                "red",
+                "green",
+                "blue",
+                "enhanced",
+                "overlay",
+                "cell_mask",
+                "eroded_mask",
+                "purple_mask",
+                "opened_mask",
+                "edges",
+                "components"
+              ],
+              "title": "Layer",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "light",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 2,
+              "minimum": -2,
+              "title": "Light",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "defocus",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 3,
+              "minimum": 0,
+              "title": "Defocus",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_exploreOptics"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpticsResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Optics",
+        "tags": [
+          "analysis"
+        ]
+      }
+    },
+    "/api/v1/rooms/{code}/qr.png": {
+      "get": {
+        "operationId": "room_invite_api_v1_rooms__code__qr_png_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid code"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid site configuration"
+          }
+        },
+        "summary": "Room Invite",
+        "tags": [
+          "teaching"
+        ]
+      }
+    },
+    "/api/v1/teaching": {
+      "get": {
+        "operationId": "teaching_api_v1_teaching_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Teaching"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Teaching assets unavailable"
+          }
+        },
+        "summary": "Teaching",
+        "tags": [
+          "teaching"
+        ]
+      }
+    }
+  }
+}

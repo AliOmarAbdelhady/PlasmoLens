@@ -1,0 +1,24 @@
+{
+  "model": "Random Forest",
+  "model_sha256": "5f70c059e079aafb7ccce2b0da4d80938460a51c950d77e82839841ba6c34511",
+  "threshold": 0.5,
+  "n_test": 5555,
+  "n_test_patients": 41,
+  "accuracy": 0.9661566156615662,
+  "accuracy_95ci_patient_bootstrap": [
+    0.9565452554151804,
+    0.9762529737201856
+  ],
+  "sensitivity": 0.9563953488372093,
+  "specificity": 0.9757402782732786,
+  "precision": 0.9748148148148148,
+  "confusion_matrix": {
+    "tn": 2735,
+    "fp": 68,
+    "fn": 120,
+    "tp": 2632
+  },
+  "n_misclassified": 188,
+  "cv_accuracy_train": 0.9595853742926963,
+  "evaluated_at": "2026-12-11T20:35:01.320076+00:00"
+}

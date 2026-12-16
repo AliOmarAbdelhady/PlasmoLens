@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "@plasmolens/tokens/tokens.css";
+
+/* Brand fonts, self-hosted (OFL; licences in /fonts). SF Pro / SF Arabic win on Apple devices. */
+@font-face { font-family: "Inter"; src: url("/fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("/fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("/fonts/IBMPlexSansArabic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/IBMPlexMono-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
+/* Tailwind utilities read the shared tokens (packages/tokens), so light/dark come for free. */
+@theme inline {
+  --color-ground: var(--pl-ground);
+  --color-shell: var(--pl-shell);
+  --color-on-shell: var(--pl-on-shell);
+  --color-on-shell-2: var(--pl-on-shell-secondary);
+  --color-elevated: var(--pl-elevated);
+  --color-ink: var(--pl-text);
+  --color-ink-2: var(--pl-text-secondary);
+  --color-rule: var(--pl-separator);
+  --color-accent: var(--pl-accent);
+  --color-on-accent: var(--pl-on-accent);
+  --color-para: var(--pl-parasitized);
+  --color-uninf: var(--pl-uninfected);
+  --color-warn: var(--pl-warning);
+  --color-warn-wash: var(--pl-warning-wash);
+  --color-danger: var(--pl-danger);
+  --color-specimen: var(--pl-specimen);
+  --color-on-specimen: var(--pl-on-specimen);
+  --color-on-specimen-2: var(--pl-on-specimen-secondary);
+  --color-specimen-frame: var(--pl-specimen-frame);
+  --color-track: var(--pl-track);
+  --color-scrim: rgb(11 22 26 / 0.55);
+  /* The hero "glass slide" illustration is a physical object: same colours in light and dark. */
+  --color-slide-glass: #CFE9EA;
+  --color-slide-label: #FFFFFF;
+  --color-slide-ink: #0E222E;
+  --color-slide-ink-2: #3F5866;
+  --color-slide-edge: rgb(19 52 74 / 0.15);
+  /* Type scale = the iOS ladder from packages/tokens (size + line-height). */
+  --text-large-title: var(--pl-type-large-title);
+  --text-large-title--line-height: var(--pl-type-large-title-leading);
+  --text-title-1: var(--pl-type-title1);
+  --text-title-1--line-height: var(--pl-type-title1-leading);
+  --text-title-2: var(--pl-type-title2);
+  --text-title-2--line-height: var(--pl-type-title2-leading);
+  --text-title-3: var(--pl-type-title3);
+  --text-title-3--line-height: var(--pl-type-title3-leading);
+  --text-body: var(--pl-type-body);
+  --text-body--line-height: var(--pl-type-body-leading);
+  --text-subhead: var(--pl-type-subheadline);
+  --text-subhead--line-height: var(--pl-type-subheadline-leading);
+  --text-footnote: var(--pl-type-footnote);
+  --text-footnote--line-height: var(--pl-type-footnote-leading);
+  --text-caption: var(--pl-type-caption1);
+  --text-caption--line-height: var(--pl-type-caption1-leading);
+  --text-caption-2: var(--pl-type-caption2);
+  --text-caption-2--line-height: var(--pl-type-caption2-leading);
+  /* Web-only display sizes for the hero numbers. */
+  --text-display: 52px;
+  --text-display--line-height: 58px;
+  --text-display-sm: 40px;
+  --text-display-sm--line-height: 46px;
+  /* Nested radii (inside cards) and display tracking. */
+  --radius-slide: 18px;
+  --radius-thumb: 10px;
+  --radius-small: 8px;
+  --tracking-display: -0.02em;
+  --tracking-title: -0.01em;
+  /* Elevation. */
+  --shadow-card: 0 1px 0 rgb(19 52 74 / 0.06), 0 8px 24px rgb(19 52 74 / 0.10);
+  --shadow-tile: 0 1px 0 rgb(19 52 74 / 0.06), 0 4px 14px rgb(19 52 74 / 0.08);
+  --shadow-dialog: 0 24px 64px rgb(11 22 26 / 0.35);
+  --shadow-slide: 0 18px 48px rgb(0 0 0 / 0.35);
+  --font-sans: var(--pl-font-sans);
+  --font-mono: var(--pl-font-mono);
+  --radius-card: var(--pl-radius-card);
+  --radius-well: var(--pl-radius-well);
+  --radius-control: var(--pl-radius-control);
+  --ease-interface: var(--pl-ease-interface);
+}
+
+:root {
+  /* Ladder from the iOS type scale (tokens.ios.typography), used as the web scale. */
+  font-family: var(--pl-font-sans);
+  font-size: 100%;
+  line-height: 1.375;
+  color: var(--pl-text);
+  background: var(--pl-ground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--pl-accent);
+  caret-color: var(--pl-accent);
+  scrollbar-color: color-mix(in oklab, var(--pl-text-secondary) 55%, transparent) transparent;
+}
+:root:lang(ar) { font-family: var(--pl-font-arabic), var(--pl-font-sans); }
+:root { --pl-bar-track: color-mix(in oklab, var(--pl-separator) 65%, var(--pl-ground)); }
+
+body { min-height: 100dvh; background: var(--pl-ground); }
+::selection { background: color-mix(in oklab, var(--pl-accent) 28%, transparent); color: var(--pl-text); }
+:focus-visible { outline: 2px solid var(--pl-accent); outline-offset: 2px; border-radius: 6px; }
+/* On the ink shell the accent is only 2:1 in light mode; use the on-shell colour (WCAG 1.4.11). */
+.bg-shell :focus-visible { outline-color: var(--pl-on-shell); }
+a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* The frosted label of a glass slide: the verdict plate's signature surface (content, not glass). */
+.frost-label {
+  background: repeating-linear-gradient(115deg,
+    color-mix(in oklab, var(--pl-elevated) 96%, var(--pl-text)) 0 2px,
+    var(--pl-elevated) 2px 5px);
+}
+
+/* Cell images: never filtered, tinted or blurred. Nearest-neighbour when zoomed. */
+.specimen { background: var(--pl-specimen); }
+.specimen img { display: block; }
+.pixelated { image-rendering: pixelated; }
+
+/* Glass bars from tokens (.pl-glass) plus a light rim and soft drop shadow. */
+@media (prefers-contrast: no-preference) {
+  .glass-bar { border: 0.5px solid color-mix(in oklab, var(--pl-glass-rim) 70%, transparent); }
+}
+.glass-bar {
+  box-shadow: inset 0 1px 0 var(--pl-glass-rim), inset 0 -1px 0 color-mix(in oklab, var(--pl-shell) 8%, transparent),
+    0 8px 28px color-mix(in oklab, var(--pl-shell) 18%, transparent);
+}
+
+.press { transition: transform var(--pl-press-duration) ease-out, background-color 150ms ease-out, color 150ms ease-out; }
+.press:active:not(:disabled) { transform: scale(var(--pl-press-scale)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active:not(:disabled) { transform: none; }
+}
+
+/* Coach-mark spotlight: the scrim is the hole's own shadow, so the explained element stays clear. */
+/* The accent ring keeps the highlight visible in dark mode, where the scrim is subtle. */
+.coach-hole { box-shadow: 0 0 0 2px var(--pl-accent), 0 0 0 200vmax var(--color-scrim); pointer-events: none; }
+@media (forced-colors: active) {
+  .coach-hole { outline: 3px solid CanvasText; }
+  .coach-card { border: 1px solid CanvasText; } /* the ring is a box-shadow, which forced colours remove */
+}
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes sheet-in { from { opacity: 0; scale: 0.96; } }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes sheet-in { from { opacity: 0; } }
+}

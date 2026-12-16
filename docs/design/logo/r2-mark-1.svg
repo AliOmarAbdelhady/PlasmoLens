@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PlasmoLens Glass Slide and Cover Slip mark">
+  <!-- World A: Glass Slide & Frosted Label (exact 3 flat colours: #13344A, #42CBD2, #FFFFFF; zero opacity tricks) -->
+  <rect width="512" height="512" fill="#13344A"/>
+
+  <!-- Microscope slide tilted gently at -15 degrees -->
+  <g transform="rotate(-15 256 256)">
+    <!-- Full borosilicate slide body in optical celadon-teal -->
+    <rect x="76" y="168" width="360" height="176" rx="26" fill="#42CBD2"/>
+
+    <!-- Frosted white specimen label zone at the left end of the slide -->
+    <path d="M 102 168 H 188 V 344 H 102 A 26 26 0 0 1 76 318 V 194 A 26 26 0 0 1 102 168 Z" fill="#FFFFFF"/>
+
+    <!-- Square glass cover slip frame centered over the specimen well -->
+    <rect x="242" y="190" width="132" height="132" rx="18" fill="#13344A"/>
+    <rect x="256" y="204" width="104" height="104" rx="10" fill="#FFFFFF"/>
+
+    <!-- Centered circular red-blood-cell silhouette inside the cover slip -->
+    <circle cx="308" cy="256" r="32" fill="#13344A"/>
+  </g>
+</svg>

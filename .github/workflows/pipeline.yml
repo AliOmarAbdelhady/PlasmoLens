@@ -1,0 +1,95 @@
+name: PlasmoLens
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  clients:
+    uses: ./.github/workflows/clients.yml
+  python:
+    name: Python, API and ML contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: "0.13.10"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --frozen
+      - name: Check project rules and generated contracts
+        run: |
+          uv run --frozen python ml/tools/check_banned.py
+          uv run --frozen python packages/tokens/build.py --check
+          uv run --frozen python -m plasmolens_api.export_openapi
+          git diff --exit-code -- services/api/openapi.json
+      - name: Lint and type check
+        run: |
+          uv run --frozen ruff check ml/src ml/tests services/api scripts/ci
+          uv run --frozen mypy --no-incremental ml/src services/api/src
+      - name: Run ML and API tests without private artifacts
+        run: |
+          uv run --frozen pytest -q ml/tests
+          uv run --frozen python scripts/ci/api_without_models.py
+
+  deploy:
+    name: Release verified site
+    needs: [clients, python]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'AliOmarAbdelhady/PlasmoLens'
+    environment:
+      name: production
+      url: https://plasmolens.pages.dev
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: pages-site
+          path: release
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Restore the training gallery and verify every file
+        run: |
+          test -s release/dist/index.html
+          test -s 'release/functions/api/[[path]].ts'
+          mkdir -p release/dist/demo
+          while read -r _ filename; do
+            [[ "$filename" =~ ^[A-Za-z0-9_.-]+$ ]]
+            curl -fsS --retry 3 --max-time 20 "https://plasmolens.pages.dev/demo/$filename" -o "release/dist/demo/$filename"
+          done < scripts/ci/demo.sha256
+          (cd release/dist/demo && sha256sum -c ../../../scripts/ci/demo.sha256)
+          curl -fsS --retry 2 --max-time 15 https://plasmolens.pages.dev/api/v1/health | jq -e '.status == "ok"'
+      - name: Install pinned Pages CLI outside the release
+        working-directory: ${{ runner.temp }}
+        run: npm install --no-fund --no-audit --prefix "$RUNNER_TEMP/cf" wrangler@4.174.0
+      - name: Publish production assets and gateway
+        working-directory: release
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          "$RUNNER_TEMP/cf/node_modules/.bin/wrangler" pages deploy dist --project-name plasmolens --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=true --commit-message "Verified release $GITHUB_SHA"
+      - name: Check public deployment, API and live WebSocket
+        run: node scripts/ci/smoke.mjs release/dist/index.html

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PlasmoLens Brightfield Aperture and Signet Ring mark">
+  <!-- Direction 2: Giemsa Assay (3 colours: #F5F4F8, #553C7A, #B34600) -->
+  <rect width="512" height="512" fill="#F5F4F8"/>
+
+  <!-- Outer optical condenser lens arcs (symmetric split aperture framing the focal axis) -->
+  <g fill="none" stroke="#553C7A" stroke-width="32" stroke-linecap="round">
+    <!-- Upper-left to lower-left major lens arc (130 deg to 310 deg) -->
+    <path d="M 154 377 A 158 158 0 0 1 358 135"/>
+    <!-- Lower-right balancing lens arc (350 deg to 95 deg) -->
+    <path d="M 412 229 A 158 158 0 0 1 242 413"/>
+  </g>
+
+  <!-- Inner red-blood-cell / signet ring contour -->
+  <circle cx="256" cy="256" r="84" fill="none" stroke="#553C7A" stroke-width="24"/>
+
+  <!-- Cutout clearance ring for 29px legibility -->
+  <circle cx="315" cy="197" r="44" fill="#F5F4F8"/>
+
+  <!-- Chromatin ring-form focal dot aligned with the upper-right aperture opening -->
+  <circle cx="315" cy="197" r="29" fill="#B34600"/>
+</svg>

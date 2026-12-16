@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Round 3 Candidate 2 (Winner): PlasmoLens P Monogram — Glass Slide Stem and Giemsa Rose Blood Cell Bowl with Violet Signet Ring">
+  <!-- Flat colours only (zero opacity): #13344A tile, #42CBD2 slide glass, #FFFFFF frosted foot & rim, #D9A0AA Giemsa rose cell, #56167A violet signet ring -->
+  <rect width="512" height="512" fill="#13344A"/>
+
+  <!-- Bowl of P: crisp white optical rim wrapping the Giemsa-rose red blood cell disc -->
+  <circle cx="278" cy="206" r="120" fill="#FFFFFF"/>
+  <circle cx="278" cy="206" r="102" fill="#D9A0AA"/>
+
+  <!-- Inside the rose erythrocyte: Plasmodium signet ring (crisp violet ring + chromatin bead ON the ring) -->
+  <circle cx="290" cy="206" r="46" fill="none" stroke="#56167A" stroke-width="18"/>
+  <circle cx="323" cy="173" r="24" fill="#56167A"/>
+
+  <!-- Upright borosilicate glass slide stem overlapping cleanly to form a unified architectural P -->
+  <rect x="116" y="86" width="76" height="340" rx="22" fill="#42CBD2"/>
+
+  <!-- Frosted-white specimen label foot at base of slide stem -->
+  <path d="M 116 336 H 192 V 404 A 22 22 0 0 1 170 426 H 138 A 22 22 0 0 1 116 404 Z" fill="#FFFFFF"/>
+  <!-- Crisp etched groove line separating frosted label from clear slide glass -->
+  <rect x="116" y="330" width="76" height="8" fill="#13344A"/>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "svm": {
+    "C": 10,
+    "gamma": 0.003
+  },
+  "rf": {
+    "n_estimators": 300,
+    "min_samples_leaf": 2,
+    "max_features": 0.2,
+    "max_depth": 30,
+    "class_weight": "balanced_subsample"
+  },
+  "knn": {
+    "n_neighbors": 11
+  },
+  "lr": {
+    "C": 0.1
+  },
+  "dt": {
+    "max_depth": 4,
+    "min_samples_leaf": 1
+  }
+}

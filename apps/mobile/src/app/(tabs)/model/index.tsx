@@ -1,0 +1,19 @@
+import { CopilotLink } from "@/components/CopilotLink";
+import { router } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { Button, Screen, Txt } from "@/components/ui";
+import { ToolList } from "@/components/Studio";
+import { useTheme } from "@/lib/theme";
+
+export default function Studio() {
+  const { t } = useTranslation();
+  const th = useTheme();
+  return (
+    <Screen>
+      <Txt color={th.c.text2}>{t("lab.intro")}</Txt>
+      <CopilotLink />
+      <ToolList />
+      <Button kind="secondary" title={t("lab.info")} onPress={() => router.push("/model/details")} />
+    </Screen>
+  );
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@plasmolens/tokens",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PlasmoLens design tokens (generated from tokens.json by build.py)",
+  "type": "module",
+  "exports": {
+    ".": "./dist/tokens.ts",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./tokens.json"
+  },
+  "files": ["dist", "tokens.json"]
+}

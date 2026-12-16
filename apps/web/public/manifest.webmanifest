@@ -1,0 +1,13 @@
+{
+  "name": "PlasmoLens",
+  "short_name": "PlasmoLens",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#13344A",
+  "background_color": "#13344A",
+  "icons": [
+    { "src": "/app-icon.png", "sizes": "1024x1024", "type": "image/png" }
+  ]
+}

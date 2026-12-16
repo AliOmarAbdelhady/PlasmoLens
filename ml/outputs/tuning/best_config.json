@@ -1,0 +1,75 @@
+{
+  "config": {
+    "erode_kernel": 5,
+    "erode_iterations": 1,
+    "k_dark": 3.0,
+    "k_blue": 1.0,
+    "k_red": 3.0,
+    "mad_floor_l": 2.0,
+    "mad_floor_b": 1.5,
+    "mad_floor_a": 1.5,
+    "open_kernel": 3,
+    "min_spot_area": 8,
+    "canny_low": 30,
+    "canny_high": 90
+  },
+  "cv_bal_acc": 0.9570486299675863,
+  "cv_std": 0.0113427685790536,
+  "n_train_images": 4000,
+  "grids": {
+    "coarse": {
+      "k_dark": [
+        1.5,
+        2.0,
+        2.5,
+        3.0
+      ],
+      "k_blue": [
+        0.0,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "k_red": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "min_spot_area": [
+        4,
+        8,
+        12,
+        20
+      ]
+    },
+    "fine": {
+      "k_dark": [
+        2.75,
+        3.0,
+        3.5,
+        4.0,
+        4.5
+      ],
+      "k_blue": [
+        0.5,
+        1.0
+      ],
+      "k_red": [
+        2.5,
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ],
+      "min_spot_area": [
+        6,
+        8,
+        10,
+        14
+      ]
+    }
+  },
+  "selected_on": "train rows only (R7)",
+  "note": "min_spot_area 6 and 8 tie exactly: after 3x3 elliptical opening no component has 6-7 px, so both keep the same spots. 8 is used (matches PipelineConfig)."
+}

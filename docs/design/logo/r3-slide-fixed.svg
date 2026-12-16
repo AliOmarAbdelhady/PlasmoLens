@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Round 3 Candidate 4: Fixed 3:1 Top-Down Microscope Slide with Round Cover Slip and Giemsa Rose Cell">
+  <!-- World A (#13344A, #42CBD2, #FFFFFF) + Giemsa cell (#D9A0AA rose, #56167A violet) -->
+  <rect width="512" height="512" fill="#13344A"/>
+
+  <!-- True 3:1 microscope slide (426 x 142) angled at -30 deg to fit generously inside squircle -->
+  <g transform="rotate(-30 256 256)">
+    <!-- Slender 3:1 borosilicate celadon glass slide body -->
+    <rect x="43" y="185" width="426" height="142" rx="16" fill="#42CBD2"/>
+
+    <!-- Frosted white label end on the left (27% of slide length) -->
+    <path d="M 59 185 H 158 V 327 H 59 A 16 16 0 0 1 43 311 V 201 A 16 16 0 0 1 59 185 Z" fill="#FFFFFF"/>
+    <rect x="154" y="185" width="8" height="142" fill="#13344A"/>
+
+    <!-- Round glass cover-slip rim (no square-in-square, no camera look) -->
+    <circle cx="314" cy="256" r="60" fill="#FFFFFF"/>
+    <circle cx="314" cy="256" r="50" fill="#D9A0AA"/>
+
+    <!-- Plasmodium signet ring inside the rose erythrocyte (thin ring + chromatin bead ON ring) -->
+    <circle cx="314" cy="256" r="24" fill="none" stroke="#56167A" stroke-width="9"/>
+    <circle cx="331" cy="239" r="13" fill="#56167A"/>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="PlasmoLens Winner Mark — iOS 26 Light, Dark, and Tinted app icon variants">
+  <defs>
+    <filter id="shw" x="-15%" y="-10%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0E222E" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="rimW1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#42CBD2" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="rimW2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#42CBD2" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="400" fill="#E6F0EE"/>
+
+  <!-- 1. LIGHT / DEFAULT iOS 26 ICON -->
+  <g transform="translate(60, 56)">
+    <g filter="url(#shw)">
+      <rect width="240" height="240" rx="54" fill="#13344A"/>
+      <g transform="scale(0.46875)">
+        <circle cx="278" cy="206" r="120" fill="#FFFFFF"/>
+        <circle cx="278" cy="206" r="102" fill="#D9A0AA"/>
+        <circle cx="290" cy="206" r="46" fill="none" stroke="#56167A" stroke-width="18"/>
+        <circle cx="323" cy="173" r="24" fill="#56167A"/>
+        <rect x="116" y="86" width="76" height="340" rx="22" fill="#42CBD2"/>
+        <path d="M 116 336 H 192 V 404 A 22 22 0 0 1 170 426 H 138 A 22 22 0 0 1 116 404 Z" fill="#FFFFFF"/>
+        <rect x="116" y="330" width="76" height="8" fill="#13344A"/>
+      </g>
+      <rect x="1.5" y="1.5" width="237" height="237" rx="52.5" fill="none" stroke="url(#rimW1)" stroke-width="3"/>
+    </g>
+    <text x="120" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="18" font-weight="600" fill="#0E222E">Light (Default)</text>
+    <text x="120" y="308" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" fill="#3F5866">#13344A · #42CBD2 · #D9A0AA</text>
+  </g>
+
+  <!-- 2. DARK APPEARANCE iOS 26 ICON -->
+  <g transform="translate(360, 56)">
+    <g filter="url(#shw)">
+      <rect width="240" height="240" rx="54" fill="#0B161A"/>
+      <g transform="scale(0.46875)">
+        <circle cx="278" cy="206" r="120" fill="#ECF4F5"/>
+        <circle cx="278" cy="206" r="102" fill="#D9A0AA"/>
+        <circle cx="290" cy="206" r="46" fill="none" stroke="#56167A" stroke-width="18"/>
+        <circle cx="323" cy="173" r="24" fill="#56167A"/>
+        <rect x="116" y="86" width="76" height="340" rx="22" fill="#132B34" stroke="#42CBD2" stroke-width="14"/>
+        <path d="M 116 336 H 192 V 404 A 22 22 0 0 1 170 426 H 138 A 22 22 0 0 1 116 404 Z" fill="#42CBD2"/>
+        <rect x="109" y="330" width="90" height="10" fill="#0B161A"/>
+      </g>
+      <rect x="1.5" y="1.5" width="237" height="237" rx="52.5" fill="none" stroke="url(#rimW2)" stroke-width="3"/>
+    </g>
+    <text x="120" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="18" font-weight="600" fill="#0E222E">Dark appearance</text>
+    <text x="120" y="308" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" fill="#3F5866">#0B161A · #42CBD2 · #D9A0AA</text>
+  </g>
+
+  <!-- 3. TINTED (MONOCHROME) iOS 26 ICON -->
+  <g transform="translate(660, 56)">
+    <g filter="url(#shw)">
+      <rect width="240" height="240" rx="54" fill="#172428"/>
+      <g transform="scale(0.46875)">
+        <!-- Monochrome ring bowl -->
+        <circle cx="278" cy="206" r="108" fill="none" stroke="#85D6DC" stroke-width="26"/>
+        <!-- Monochrome signet ring + chromatin dot ON the ring -->
+        <circle cx="290" cy="206" r="46" fill="none" stroke="#85D6DC" stroke-width="18"/>
+        <circle cx="323" cy="173" r="24" fill="#85D6DC"/>
+        <!-- Monochrome slide stem (outlined glass upper + solid frosted foot) -->
+        <rect x="116" y="86" width="76" height="340" rx="22" fill="#172428" stroke="#85D6DC" stroke-width="16"/>
+        <path d="M 116 336 H 192 V 404 A 22 22 0 0 1 170 426 H 138 A 22 22 0 0 1 116 404 Z" fill="#85D6DC"/>
+        <rect x="108" y="328" width="92" height="10" fill="#172428"/>
+      </g>
+      <rect x="1.5" y="1.5" width="237" height="237" rx="52.5" fill="none" stroke="#85D6DC" stroke-opacity="0.35" stroke-width="3"/>
+    </g>
+    <text x="120" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="18" font-weight="600" fill="#0E222E">Tinted (Monochrome)</text>
+    <text x="120" y="308" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" fill="#3F5866">Single-channel tint mask</text>
+  </g>
+</svg>

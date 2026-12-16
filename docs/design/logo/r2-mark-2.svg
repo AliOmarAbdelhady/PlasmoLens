@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PlasmoLens Optical Lens Refracting Cell into Pipeline Layers mark">
+  <!-- World B: Optical Bench / Darkroom (exact 3 flat colours: #0A101D, #4DC8EC, #EDF2FA; zero opacity tricks) -->
+  <rect width="512" height="512" fill="#0A101D"/>
+
+  <!-- Raw single red blood cell on the left -->
+  <circle cx="118" cy="256" r="46" fill="#EDF2FA"/>
+
+  <!-- Vertical biconvex optical lens in luminous cyan -->
+  <path d="M 244 108 C 296 168, 296 344, 244 404 C 192 344, 192 168, 244 108 Z" fill="#4DC8EC"/>
+
+  <!-- Three stepped curved classical-pipeline mask slices emerging on the right -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 314 176 A 142 142 0 0 1 314 336" stroke="#4DC8EC" stroke-width="26"/>
+    <path d="M 360 150 A 188 188 0 0 1 360 362" stroke="#EDF2FA" stroke-width="26"/>
+    <path d="M 408 124 A 236 236 0 0 1 408 388" stroke="#4DC8EC" stroke-width="26"/>
+  </g>
+</svg>

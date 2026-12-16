@@ -1,0 +1,11 @@
+{
+  "name": "@plasmolens/domain",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Pure result/format helpers shared by apps/web and apps/mobile (no image processing).",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": { "@plasmolens/api-client": "workspace:*" },
+  "devDependencies": { "typescript": "~6.0.3" }
+}

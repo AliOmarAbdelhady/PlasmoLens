@@ -1,0 +1,84 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data & large artifacts (never commit the dataset)
+ml/data/*
+!ml/data/.gitkeep
+ml/outputs/models/*
+!ml/outputs/models/.gitkeep
+!ml/outputs/models/model_card.json
+!ml/outputs/models/reference.json
+*.zip
+
+# JS (for future apps)
+node_modules/
+dist/
+!packages/tokens/dist/
+build/
+.next/
+.expo/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Kaggle credentials (safety net — they live in ~/.kaggle, never in the repo)
+.kaggle/
+kaggle.json
+access_token
+
+# Pilot outputs (contain dataset cell crops; regenerate with ml/scripts/pilot.py)
+ml/outputs/figures/pilot/
+ml/outputs/pilot_features.csv
+
+# Large generated outputs (regenerate with ml/scripts/*.py)
+ml/outputs/features/features.csv
+ml/outputs/tuning/*.csv
+
+# Phase 3 generated results (model files are delivered via GitHub Releases later)
+ml/outputs/results/tuning_*.csv
+
+# Phase 3 failure analysis: one figure per misclassified cell (regenerate with the script)
+ml/outputs/figures/failures/
+
+# Impeccable design scratch (decision mocks)
+.impeccable/
+
+# Demo gallery: training-split dataset cells (regenerate with ml/scripts/build_demo.py)
+apps/web/public/demo/
+
+# Playwright
+apps/web/test-results/
+apps/web/playwright-report/
+.turbo/
+
+# Cloudflare local development state
+.wrangler/
+.dev.vars*
+
+# Local signing and release outputs
+*.ipa
+*.apk
+*.aab
+*.mobileprovision
+*.p12
+*.p8
+*.key
+*.jks
+*.keystore
+*.pem
+*.xcarchive/

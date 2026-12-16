@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Round 3 Candidate 5 Wildcard: Optical Magnifying Lens Inspecting a Giemsa Blood Cell">
+  <!-- World A (#13344A, #42CBD2, #FFFFFF) + Giemsa cell (#D9A0AA rose, #56167A violet) -->
+  <rect width="512" height="512" fill="#13344A"/>
+
+  <!-- Precision optical loupe handle (45 deg down-right) in anodized celadon-teal -->
+  <line x1="322" y1="318" x2="412" y2="408" stroke="#42CBD2" stroke-width="46" stroke-linecap="round"/>
+
+  <!-- Subtle frosted white ferrule collar where handle joins the lens ring -->
+  <line x1="316" y1="312" x2="342" y2="338" stroke="#FFFFFF" stroke-width="46" stroke-linecap="butt"/>
+
+  <!-- Circular optical lens outer rim in crisp white -->
+  <circle cx="222" cy="218" r="134" fill="#FFFFFF"/>
+
+  <!-- Inner optical stage recess framing the magnified blood cell -->
+  <circle cx="222" cy="218" r="106" fill="#13344A"/>
+
+  <!-- Magnified Giemsa-rose red blood cell inside the lens -->
+  <circle cx="222" cy="218" r="92" fill="#D9A0AA"/>
+
+  <!-- Bold Plasmodium signet ring (thin deep-violet ring + chromatin dot seated ON the ring) -->
+  <circle cx="224" cy="218" r="44" fill="none" stroke="#56167A" stroke-width="14"/>
+  <circle cx="255" cy="187" r="22" fill="#56167A"/>
+</svg>

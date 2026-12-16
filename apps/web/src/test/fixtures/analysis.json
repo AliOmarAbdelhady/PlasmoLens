@@ -1,0 +1,404 @@
+{
+ "decision": "Parasitized",
+ "probability_parasitized": 0.9323493583248373,
+ "threshold": 0.5,
+ "borderline": false,
+ "reliable": true,
+ "explanation": {
+  "decision": "Parasitized",
+  "confidence": "high",
+  "reason": {
+   "code": "spots_found",
+   "text": "2 dark-purple spot(s) were found inside the cell, covering 3.6% of it. Parasite chromatin stains dark purple with Giemsa, so this looks like an infected cell.",
+   "params": {
+    "n_spots": 2,
+    "spot_area_ratio": 0.0365
+   }
+  },
+  "supporting": [
+   {
+    "feature": "hist_lab_a_5",
+    "value": 0.007210548001648125,
+    "median_true": 0.0,
+    "median_pred": 0.004799666110183639,
+    "position": 1.5023020010390356,
+    "importance": 0.0020456771616854264,
+    "score": 0.0030732248934798707,
+    "meaning": "Share of cell pixels with a* in [23.8, 32.5)",
+    "why": "Colour distribution, robust to spot segmentation errors"
+   },
+   {
+    "feature": "hist_lab_a_4",
+    "value": 0.012566955088586733,
+    "median_true": 0.0,
+    "median_pred": 0.007764477515367195,
+    "position": 1.618519090784233,
+    "importance": 0.0017256223955343407,
+    "score": 0.0027929527906571513,
+    "meaning": "Share of cell pixels with a* in [15.0, 23.8)",
+    "why": "Colour distribution, robust to spot segmentation errors"
+   },
+   {
+    "feature": "spot_area_ratio",
+    "value": 0.036485974222896136,
+    "median_true": 0.0,
+    "median_pred": 0.02905777166437414,
+    "position": 1.25563565728026,
+    "importance": 0.00048696020114872505,
+    "score": 0.000611444592238707,
+    "meaning": "Total spot area / cell area",
+    "why": "How much of the cell the parasite occupies"
+   },
+   {
+    "feature": "largest_spot_area",
+    "value": 377.0,
+    "median_true": 0.0,
+    "median_pred": 255.0,
+    "position": 1.4784313725490197,
+    "importance": 0.0004044135073220323,
+    "score": 0.0005978976167074752,
+    "meaning": "Area of the largest spot (px)",
+    "why": "Real parasites are bigger than noise specks"
+   }
+  ],
+  "opposing": [
+   {
+    "feature": "hist_lab_a_6",
+    "value": 0.0,
+    "median_true": 0.0036841581200836404,
+    "median_pred": 0.0,
+    "position": 1.0,
+    "importance": 0.0008673015559537412,
+    "score": 0.0008673015559537412,
+    "meaning": "Share of cell pixels with a* in [32.5, 41.2)",
+    "why": "Colour distribution, robust to spot segmentation errors"
+   },
+   {
+    "feature": "hist_lab_a_7",
+    "value": 0.0,
+    "median_true": 0.005878423513694055,
+    "median_pred": 0.0,
+    "position": 1.0,
+    "importance": 0.0003098353098128115,
+    "score": 0.0003098353098128115,
+    "meaning": "Share of cell pixels with a* in [41.2, 50.0)",
+    "why": "Colour distribution, robust to spot segmentation errors"
+   },
+   {
+    "feature": "glcm_contrast",
+    "value": 0.17022904072694148,
+    "median_true": 0.3528502937654089,
+    "median_pred": 0.20076162447402565,
+    "position": 1.200755150856028,
+    "importance": 0.0002555032898243681,
+    "score": 0.0003067968913172705,
+    "meaning": "GLCM contrast: weighted squared grey-level difference of neighbours",
+    "why": "Sharp dark parasite dots on a smooth cell raise local contrast"
+   }
+  ],
+  "note": "Typical values are medians of training cells of each class."
+ },
+ "quality": [],
+ "positions": [
+  {
+   "feature": "n_spots",
+   "value": 2.0,
+   "meaning": "Number of purple spots (connected components)",
+   "why": "Parasites appear as 1+ dark purple spots; healthy cells have none",
+   "percentile_uninfected": 98.5,
+   "percentile_parasitized": 50.0,
+   "median_uninfected": 0.0,
+   "median_parasitized": 2.0,
+   "quantiles_uninfected": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "quantiles_parasitized": [
+    1.0,
+    1.0,
+    2.0,
+    3.0,
+    6.0
+   ]
+  },
+  {
+   "feature": "spot_area_ratio",
+   "value": 0.036485974222896136,
+   "meaning": "Total spot area / cell area",
+   "why": "How much of the cell the parasite occupies",
+   "percentile_uninfected": 100.0,
+   "percentile_parasitized": 62.0,
+   "median_uninfected": 0.0,
+   "median_parasitized": 0.02905777166437414,
+   "quantiles_uninfected": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.006797707592900005
+   ],
+   "quantiles_parasitized": [
+    0.0033370481668808056,
+    0.01715054929064204,
+    0.02905777166437414,
+    0.04803414524576271,
+    0.09927840009820485
+   ]
+  },
+  {
+   "feature": "largest_spot_area",
+   "value": 377.0,
+   "meaning": "Area of the largest spot (px)",
+   "why": "Real parasites are bigger than noise specks",
+   "percentile_uninfected": 99.0,
+   "percentile_parasitized": 73.0,
+   "median_uninfected": 0.0,
+   "median_parasitized": 255.0,
+   "quantiles_uninfected": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    76.0
+   ],
+   "quantiles_parasitized": [
+    33.0,
+    174.0,
+    255.0,
+    398.0,
+    844.0
+   ]
+  },
+  {
+   "feature": "darkest_value",
+   "value": 112.0,
+   "meaning": "Darkest grey value inside the cell",
+   "why": "Parasites create the darkest pixels in a cell",
+   "percentile_uninfected": 6.0,
+   "percentile_parasitized": 94.0,
+   "median_uninfected": 152.0,
+   "median_parasitized": 65.0,
+   "quantiles_uninfected": [
+    111.0,
+    139.0,
+    152.0,
+    160.0,
+    169.0
+   ],
+   "quantiles_parasitized": [
+    40.0,
+    50.0,
+    65.0,
+    84.0,
+    117.0
+   ]
+  },
+  {
+   "feature": "std_lab_a",
+   "value": 4.258332311128767,
+   "meaning": "Standard deviation of green-magenta a* (CIELAB) inside the cell",
+   "why": "Parasites make the cell's colour less uniform",
+   "percentile_uninfected": 92.0,
+   "percentile_parasitized": 17.0,
+   "median_uninfected": 1.8846893529417934,
+   "median_parasitized": 6.125407675585469,
+   "quantiles_uninfected": [
+    0.7081277129390678,
+    1.329309505879838,
+    1.8846893529417934,
+    2.6348307545925445,
+    5.690087054378886
+   ],
+   "quantiles_parasitized": [
+    2.839876694906241,
+    4.880188599516339,
+    6.125407675585469,
+    7.481375873056581,
+    10.408898684201368
+   ]
+  },
+  {
+   "feature": "hist_lab_a_5",
+   "value": 0.007210548001648125,
+   "meaning": "Share of cell pixels with a* in [23.8, 32.5)",
+   "why": "Colour distribution, robust to spot segmentation errors",
+   "percentile_uninfected": 100.0,
+   "percentile_parasitized": 70.0,
+   "median_uninfected": 0.0,
+   "median_parasitized": 0.004799666110183639,
+   "quantiles_uninfected": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quantiles_parasitized": [
+    0.0,
+    0.0030026437052700734,
+    0.004799666110183639,
+    0.008221408118506128,
+    0.019227899234306078
+   ]
+  }
+ ],
+ "features": {
+  "n_spots": 2.0,
+  "spot_area_ratio": 0.036485974222896136,
+  "largest_spot_area": 377.0,
+  "largest_spot_ratio": 0.03572782410917362,
+  "cell_area": 10552.0,
+  "spot_dL": -11.086872100830078,
+  "spot_da": 15.847200393676758,
+  "spot_db": -11.906087875366211,
+  "largest_spot_solidity": 0.8055555555555556,
+  "largest_spot_eccentricity": 0.7634013435971774,
+  "spot_border_fraction": 0.0,
+  "mean_bgr_B": 164.85784919653895
+ },
+ "metrics": {
+  "border_black_fraction": 0.8622881355932204,
+  "cell_fraction": 0.7597926267281107,
+  "n_large_objects": 1.0,
+  "sharpness": 2.140286333569355,
+  "height": 124.0,
+  "width": 112.0
+ },
+ "model_sha256": "5f70c059e079aafb7ccce2b0da4d80938460a51c950d77e82839841ba6c34511",
+ "pipeline_hash": "ae6f40e3c80de446",
+ "similar": {
+  "k": 8,
+  "pool_size": 8000,
+  "n_parasitized": 8,
+  "in_training_pool": false,
+  "items": [
+   {
+    "label": "Parasitized",
+    "proximity": 0.36666666666666664,
+    "filename": "C39P4thinF_original_IMG_20150622_111723_cell_85.png",
+    "patient_id": "C39P4",
+    "n_spots": 1.0,
+    "spot_area_ratio": 0.025991950184106827,
+    "same_image": false,
+    "thumbnail_jpeg_base64": null
+   },
+   {
+    "label": "Parasitized",
+    "proximity": 0.31666666666666665,
+    "filename": "C39P4thinF_original_IMG_20150622_112119_cell_22.png",
+    "patient_id": "C39P4",
+    "n_spots": 1.0,
+    "spot_area_ratio": 0.01731046661734581,
+    "same_image": false,
+    "thumbnail_jpeg_base64": null
+   },
+   {
+    "label": "Parasitized",
+    "proximity": 0.31333333333333335,
+    "filename": "C144P105ThinF_IMG_20151015_160908_cell_289.png",
+    "patient_id": "C144P105",
+    "n_spots": 2.0,
+    "spot_area_ratio": 0.02192220278084278,
+    "same_image": false,
+    "thumbnail_jpeg_base64": null
+   },
+   {
+    "label": "Parasitized",
+    "proximity": 0.30666666666666664,
+    "filename": "C142P103ThinF_IMG_20151005_223257_cell_188.png",
+    "patient_id": "C142P103",
+    "n_spots": 1.0,
+    "spot_area_ratio": 0.04661154747009277,
+    "same_image": false,
+    "thumbnail_jpeg_base64": null
+   },
+   {
+    "label": "Parasitized",
+    "proximity": 0.29,
+    "filename": "C182P143NThinF_IMG_20151201_172257_cell_192.png",
+    "patient_id": "C182P143N",
+    "n_spots": 1.0,
+    "spot_area_ratio": 0.06437378376722336,
+    "same_image": false,
+    "thumbnail_jpeg_base64": null
+   },
+   {
+    "label": "Parasitized",
+    "proximity": 0.28,
+    "filename": "C99P60ThinF_IMG_20150918_141351_cell_114.png",
+    "patient_id": "C99P60",
+    "n_spots": 2.0,
+    "spot_area_ratio": 0.042842522263526917,
+    "same_image": false,
+    "thumbnail_jpeg_base64": null
+   },
+   {
+    "label": "Parasitized",
+    "proximity": 0.26,
+    "filename": "C182P143NThinF_IMG_20151201_172759_cell_42.png",
+    "patient_id": "C182P143N",
+    "n_spots": 1.0,
+    "spot_area_ratio": 0.03665498271584511,
+    "same_image": false,
+    "thumbnail_jpeg_base64": null
+   },
+   {
+    "label": "Parasitized",
+    "proximity": 0.25333333333333335,
+    "filename": "C180P141NThinF_IMG_20151201_163702_cell_187.png",
+    "patient_id": "C180P141N",
+    "n_spots": 2.0,
+    "spot_area_ratio": 0.03665127232670784,
+    "same_image": false,
+    "thumbnail_jpeg_base64": null
+   }
+  ],
+  "note": "Examples, not a vote: the model has seen these cells during training, so their proximities are optimistic."
+ },
+ "steps": [
+  {
+   "key": "original",
+   "title": "original",
+   "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+  },
+  {
+   "key": "enhanced",
+   "title": "enhanced (Gray World)",
+   "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+  },
+  {
+   "key": "cell_mask",
+   "title": "cell mask (Otsu)",
+   "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+  },
+  {
+   "key": "eroded_mask",
+   "title": "eroded mask",
+   "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+  },
+  {
+   "key": "purple_mask",
+   "title": "purple mask (LAB)",
+   "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+  },
+  {
+   "key": "opened_mask",
+   "title": "opened mask",
+   "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+  },
+  {
+   "key": "edges",
+   "title": "edges (Canny)",
+   "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+  },
+  {
+   "key": "components",
+   "title": "components: 2",
+   "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+  }
+ ],
+ "overlay_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+}

@@ -1,0 +1,45 @@
+.live-stage {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+.live-stage:fullscreen {
+  max-width: none;
+  padding: clamp(1rem, 2vw, 3rem) 4vw;
+  background: var(--pl-ground);
+  overflow: auto;
+  font-size: var(--pl-type-title2);
+}
+.live-panel {
+  border-radius: var(--pl-radius-card);
+  background: var(--pl-elevated);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  box-shadow: var(--shadow-card);
+}
+.live-field {
+  display: block;
+  margin-top: .5rem;
+  width: 100%;
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid var(--pl-text-secondary);
+  border-radius: var(--pl-radius-control);
+  font-weight: 400;
+}
+.live-qr, .live-cell {
+  width: min(100%, 42dvh, 24rem);
+  aspect-ratio: 1;
+}
+.live-qr { image-rendering: pixelated; }
+.live-stage:fullscreen .live-cell { width: min(100%, 45dvh); }
+.live-stage:fullscreen .live-qr { width: min(100%, 48dvh); }
+@media (max-height: 800px) and (min-width: 768px) {
+  .live-stage .live-cell, .live-stage .live-qr { width: min(100%, 34dvh); }
+  .live-stage .live-panel { padding: .875rem; }
+  .live-stage:fullscreen { padding-block: .75rem; }
+  .live-stage:fullscreen .live-cell, .live-stage:fullscreen .live-qr { width: min(100%, 38dvh); }
+}
+@media (max-width: 767px) {
+  /* Reserve the bottom tab bar and keep voting controls in reach. */
+  .live-stage .live-cell { width: min(100%, 28dvh); }
+}

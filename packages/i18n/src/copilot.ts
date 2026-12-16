@@ -1,0 +1,88 @@
+export const copilotEn = {
+  title: "Copilot",
+  launch: "Find a tool with Copilot",
+  prompt: "What would you like to do?",
+  placeholder: "Try “zoom in” or “export PDF”",
+  local: "Search in English or Arabic. Your question stays on this device.",
+  clear: "Clear search",
+  noMatch: "I couldn’t match that to a feature. Try a shorter phrase or browse all tools.",
+  browse: "Browse all features",
+  common: "Common tasks",
+  open: "Open {{name}}",
+  results: "Best matches",
+  guide: {
+    analyse:
+      "Pick a photo of one red blood cell. The analysis shows a score, an explanation and the image processing steps.",
+    demo: "Choose a training example to try the analysis without using a personal photo.",
+    history:
+      "Reopen saved results on this phone. Choose Export options for a report or press and hold a history entry to delete it.",
+    batch:
+      "Pick multiple cell images to see a summary and individual scores. Export the batch as CSV, PDF or JSON.",
+    settings: "Switch languages, choose a light or dark appearance, or reset the guided tips.",
+    studio: "Browse the tools for exploring a cell, running experiments, checking results or learning.",
+    info: "Read about the pipeline, model performance and limitations.",
+    microscope:
+      "Magnify a cell, adjust focus and light, or compare the original with a colour channel or mask.",
+    heatmap:
+      "Cover one tile at a time to see how much the model score changes. Tap a tile to read its effect.",
+    evidence: "Select a purple spot to inspect its size, shape and contrast.",
+    trees: "Choose a tree in the forest and follow the measurements and thresholds behind its vote.",
+    replay: "Play or pause the processing steps to follow an image from the original cell to the prediction.",
+    stress: "Simulate blur, lighting changes or noise and see how the score responds.",
+    compare:
+      "Compare a cell with a similar example from the opposite class to see which measurements differ.",
+    discovery:
+      "Explore model experiments and see how removing a group of features affected validation accuracy.",
+    opinion: "Compare the Random Forest and SVM predictions for the same cell.",
+    audit: "Check image quality, unusual measurements and whether small changes can flip the prediction.",
+    queue:
+      "Run a batch first. Then review warnings and uncertain results, add notes and mark cells as reviewed.",
+    passport: "Rerun a saved analysis to check reproducibility and export a JSON record of the experiment.",
+    challenge: "Guess the class of a sample before revealing the label and model decision.",
+    academy: "Work through interactive lessons on the pipeline and practise with a sample cell.",
+    live: "Host a room or join with a code to play the same rounds with friends.",
+    competition: "Present a demo, replay a saved cell offline or start a live competition.",
+    booth: "Share a specimen QR code with visitors or print cards and the scientific poster.",
+  },
+};
+
+export const copilotAr: typeof copilotEn = {
+  title: "المساعد",
+  launch: "ابحث عن أداة مع المساعد",
+  prompt: "ماذا تريد أن تفعل؟",
+  placeholder: "جرّب «تكبير» أو «تصدير PDF»",
+  local: "ابحث بالعربية أو الإنجليزية. يبقى سؤالك على هذا الجهاز.",
+  clear: "مسح البحث",
+  noMatch: "لم أجد ميزة مطابقة. جرّب عبارة أقصر أو تصفح كل الأدوات.",
+  browse: "تصفح كل الميزات",
+  common: "مهام شائعة",
+  open: "فتح {{name}}",
+  results: "أفضل النتائج",
+  guide: {
+    analyse: "اختر صورة لخلية دم حمراء واحدة لعرض الدرجة والتفسير ومراحل معالجة الصورة.",
+    demo: "جرّب التحليل على عينة تدريب دون استخدام صورة شخصية.",
+    history:
+      "افتح النتائج المحفوظة على هذا الهاتف. اختر خيارات التصدير للحصول على تقرير، أو اضغط مطولًا على نتيجة لحذفها.",
+    batch: "اختر عدة صور لعرض ملخص ودرجة كل خلية. يمكنك تصدير المجموعة بصيغة CSV أو PDF أو JSON.",
+    settings: "غيّر اللغة، أو اختر المظهر الفاتح أو الداكن، أو أعد ضبط الإرشادات.",
+    studio: "تصفح أدوات فحص الخلايا وإجراء التجارب ومراجعة النتائج والتعلم.",
+    info: "اقرأ عن مراحل المعالجة وأداء النموذج وحدوده.",
+    microscope: "كبّر الخلية واضبط التركيز والإضاءة، أو قارن الأصل بقناة لونية أو قناع.",
+    heatmap: "غطِّ كل مربع على حدة لمعرفة مقدار تغيّر درجة النموذج. اضغط على مربع لقراءة أثره.",
+    evidence: "اختر بقعة بنفسجية لفحص حجمها وشكلها وتباينها.",
+    trees: "اختر شجرة في الغابة وتتبّع القياسات والعتبات التي حدّدت تصويتها.",
+    replay: "شغّل مراحل المعالجة وأوقفها لتتبّع الخلية من الصورة الأصلية حتى التنبؤ.",
+    stress: "حاكِ الضبابية وتغيّر الإضاءة والتشويش وراقب أثرها على الدرجة.",
+    compare: "قارن الخلية بعينة مشابهة من الفئة الأخرى لاكتشاف الفروق في القياسات.",
+    discovery: "استكشف تجارب النماذج وأثر حذف مجموعة من الخصائص على دقة التحقق.",
+    opinion: "قارن تنبؤات الغابة العشوائية وآلة المتجهات الداعمة للخلية نفسها.",
+    audit: "تحقّق من جودة الصورة والقياسات غير المعتادة وهل يتبدل التنبؤ مع تغييرات بسيطة.",
+    queue: "حلّل دفعة أولًا، ثم راجع التحذيرات والنتائج غير المؤكدة ودوّن ملاحظاتك وحدّد الخلايا التي راجعتها.",
+    passport: "أعد تحليل خلية محفوظة للتحقق من إمكانية تكرار النتيجة وصدّر سجل التجربة بصيغة JSON.",
+    challenge: "خمّن فئة العينة قبل كشف الإجابة وقرار النموذج.",
+    academy: "تعلّم مراحل المعالجة عبر دروس تفاعلية وتدرّب على خلية نموذجية.",
+    live: "أنشئ غرفة أو انضم برمز لتلعب الجولات نفسها مع أصدقائك.",
+    competition: "قدّم عرضًا توضيحيًا، أو أعد تشغيل خلية محفوظة دون إنترنت، أو ابدأ مسابقة مباشرة.",
+    booth: "شارك رمز الاستجابة السريعة للعينة مع الزوار أو اطبع البطاقات والملصق العلمي.",
+  },
+};

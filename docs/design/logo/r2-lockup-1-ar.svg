@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" width="720" height="180" role="img" aria-label="PlasmoLens Arabic RTL horizontal wordmark lockup">
+  <rect width="720" height="180" fill="#E6F0EE"/>
+
+  <!-- Rounded-square brand mark positioned on the RIGHT for Arabic RTL, with mirrored slide tilt (+15 deg) so frosted label sits on the leading (right) edge -->
+  <g transform="translate(560, 28)">
+    <rect width="124" height="124" rx="28" fill="#13344A"/>
+    <g transform="translate(124, 0) scale(-0.2421875, 0.2421875)">
+      <g transform="rotate(-15 256 256)">
+        <rect x="76" y="168" width="360" height="176" rx="26" fill="#42CBD2"/>
+        <path d="M 102 168 H 188 V 344 H 102 A 26 26 0 0 1 76 318 V 194 A 26 26 0 0 1 102 168 Z" fill="#FFFFFF"/>
+        <rect x="242" y="190" width="132" height="132" rx="18" fill="#13344A"/>
+        <rect x="256" y="204" width="104" height="104" rx="10" fill="#FFFFFF"/>
+        <circle cx="308" cy="256" r="32" fill="#13344A"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Arabic RTL Wordmark: in SVG with direction=rtl, text-anchor=start aligns to the right edge at x=530 and flows leftward -->
+  <text x="530" y="98" text-anchor="start" direction="rtl" unicode-bidi="bidi-override" font-family="'SF Arabic', 'IBM Plex Sans Arabic', 'Geeza Pro', sans-serif" font-size="62" font-weight="700" fill="#0E222E">بلازمو<tspan fill="#0A6970">لينس</tspan></text>
+  <text x="530" y="138" text-anchor="start" direction="rtl" font-family="'SF Arabic', 'IBM Plex Sans Arabic', 'Geeza Pro', sans-serif" font-size="19" font-weight="500" fill="#3F5866">فحص خلايا الملاريا بالمعالجة الكلاسيكية</text>
+</svg>

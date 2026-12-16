@@ -1,0 +1,56 @@
+name: Clients
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      # https://pnpm.io/continuous-integration — use the packageManager pin in package.json.
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+      - name: Install the frozen workspace without dependency lifecycle scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check shared packages and both clients
+        run: |
+          pnpm -r typecheck
+          pnpm -r lint
+          pnpm -C apps/web test
+          pnpm -C apps/mobile test --runInBand
+      - name: Build the production website
+        run: pnpm -C apps/web build
+      - name: Export production Expo bundles for iOS and Android
+        run: pnpm -C apps/mobile exec expo export --platform ios --platform android --max-workers 2
+      # https://playwright.dev/docs/ci — install the project's Chromium and Linux dependencies.
+      - name: Exercise Studio without a model or dataset
+        working-directory: apps/web
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright test e2e/studio.spec.ts --grep "Arabic feature links"
+          test -f dist/index.html
+          test -f 'functions/api/[[path]].ts'
+          test ! -e dist/demo
+      # https://github.com/actions/upload-artifact — multiple paths preserve their common root.
+      - name: Package the site and Pages Functions without runtime configuration
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pages-site
+          if-no-files-found: error
+          include-hidden-files: false
+          path: |
+            apps/web/dist/
+            apps/web/functions/
+            !apps/web/dist/demo/**

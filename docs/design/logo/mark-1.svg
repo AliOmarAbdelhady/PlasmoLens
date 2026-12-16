@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PlasmoLens Optical Reticle and Signet Ring mark">
+  <!-- Direction 1: Crown Glass & Reticle (3 colours: #0E1318, #3CC4CE, #F29148) -->
+  <rect width="512" height="512" fill="#0E1318"/>
+
+  <!-- Outer microscope reticle ring -->
+  <circle cx="256" cy="256" r="158" fill="none" stroke="#3CC4CE" stroke-width="28"/>
+
+  <!-- Four cardinal reticle alignment ticks (12, 3, 6, 9 o'clock) -->
+  <g stroke="#3CC4CE" stroke-width="24" stroke-linecap="butt">
+    <line x1="256" y1="98" x2="256" y2="140"/>
+    <line x1="414" y1="256" x2="372" y2="256"/>
+    <line x1="256" y1="414" x2="256" y2="372"/>
+    <line x1="98" y1="256" x2="140" y2="256"/>
+  </g>
+
+  <!-- Inner erythrocyte / signet-ring contour -->
+  <circle cx="256" cy="256" r="84" fill="none" stroke="#3CC4CE" stroke-width="24" opacity="0.58"/>
+
+  <!-- Crisp optical clearance halo behind chromatin dot for 29px legibility -->
+  <circle cx="315" cy="197" r="44" fill="#0E1318"/>
+
+  <!-- Plasmodium signet-ring chromatin bead at 1:30 o'clock -->
+  <circle cx="315" cy="197" r="29" fill="#F29148"/>
+</svg>

@@ -1,0 +1,19 @@
+# Allow-list: only what the API image needs. The dataset never enters the image (RULES §4).
+*
+!pyproject.toml
+!uv.lock
+!ml/pyproject.toml
+!ml/src/
+!services/api/pyproject.toml
+!services/api/src/
+!ml/outputs/models/model.joblib
+!ml/outputs/models/model_card.json
+!ml/outputs/models/reference.json
+!ml/outputs/models/similar.npz
+!ml/outputs/results/test_metrics.json
+!ml/outputs/results/model_comparison.csv
+!ml/outputs/results/permutation_importance_families.csv
+**/__pycache__
+
+!ml/outputs/models/opinion.joblib
+!ml/outputs/models/teaching.json

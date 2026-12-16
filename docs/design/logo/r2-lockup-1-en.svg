@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" width="720" height="180" role="img" aria-label="PlasmoLens horizontal wordmark lockup — Slide and Cover Slip">
+  <rect width="720" height="180" fill="#E6F0EE"/>
+
+  <g transform="translate(36, 28)">
+    <rect width="124" height="124" rx="28" fill="#13344A"/>
+    <g transform="scale(0.2421875)">
+      <g transform="rotate(-15 256 256)">
+        <rect x="76" y="168" width="360" height="176" rx="26" fill="#42CBD2"/>
+        <path d="M 102 168 H 188 V 344 H 102 A 26 26 0 0 1 76 318 V 194 A 26 26 0 0 1 102 168 Z" fill="#FFFFFF"/>
+        <rect x="242" y="190" width="132" height="132" rx="18" fill="#13344A"/>
+        <rect x="256" y="204" width="104" height="104" rx="10" fill="#FFFFFF"/>
+        <circle cx="308" cy="256" r="32" fill="#13344A"/>
+      </g>
+    </g>
+  </g>
+
+  <text x="190" y="100" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, sans-serif" font-size="68" font-weight="600" letter-spacing="-1.6" fill="#0E222E">Plasmo<tspan fill="#0A6970">Lens</tspan></text>
+  <text x="193" y="136" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="18" font-weight="500" fill="#3F5866">Classical malaria cell microscopy</text>
+</svg>
