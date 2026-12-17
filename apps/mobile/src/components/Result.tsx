@@ -183,7 +183,7 @@ export function StepRail({ steps, initialOpen = null }: { steps: StepImage[]; in
               <Pressable onPress={() => setOpen(null)} accessibilityRole="button" accessibilityLabel={t("common.close")} hitSlop={8}
                 android_ripple={{ color: th.c.ripple, borderless: true }}
                 style={{ width: th.minTarget, height: th.minTarget, alignItems: "center", justifyContent: "center", borderRadius: th.radius.capsule, backgroundColor: th.c.tonal }}>
-                <Glyph ios="xmark" android="close" size={18} color={th.c.onTonal} />
+                <Glyph name="x" size={18} color={th.c.onTonal} />
               </Pressable>
             </Row>
             <Txt v="title2" accessibilityRole="header">{t(`steps.${cur.key}.name`)}</Txt>
@@ -312,11 +312,11 @@ export function Exports({ entry, initialExport }: { entry: HistoryEntry; initial
   return (
     <View style={{ gap: space.sm }}>
       <Button kind="secondary" title={t("downloads.pdf")} busy={busy === "pdf"} disabled={!!busy} onPress={() => run("pdf")}
-        icon={<Glyph ios="doc.text" android="description" size={18} color={th.c.onTonal} />} />
+        icon={<Glyph name="file-text" size={18} color={th.c.onTonal} />} />
       <Button kind="secondary" title={t("downloads.card")} busy={busy === "png"} disabled={!!busy} onPress={() => run("png")}
-        icon={<Glyph ios="photo" android="image" size={18} color={th.c.onTonal} />} />
+        icon={<Glyph name="image" size={18} color={th.c.onTonal} />} />
       <Button kind="secondary" title={t("downloads.json")} busy={busy === "json"} disabled={!!busy} onPress={() => run("json")}
-        icon={<Glyph ios="square.and.arrow.up" android="share" size={18} color={th.c.onTonal} />} />
+        icon={<Glyph name="share-2" size={18} color={th.c.onTonal} />} />
       {error && <Txt v="subhead" color={th.c.danger} accessibilityRole="alert">{t("mobile.shareError")}</Txt>}
       <Txt v="footnote" color={th.c.text2}>{t("downloads.note")}</Txt>
     </View>

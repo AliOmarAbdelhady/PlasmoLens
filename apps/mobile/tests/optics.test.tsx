@@ -69,6 +69,7 @@ test("lens changes locally and channel changes request the server preview", asyn
   await screen.findByLabelText("Move the view");
   await fireEvent.press(screen.getByText("Lens"));
   expect(screen.getByText("16×")).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText("Viewing layer"));
   await fireEvent.press(screen.getByText("Red"));
   expect(api).toHaveBeenLastCalledWith(
     expect.anything(),
@@ -80,4 +81,18 @@ test("mismatched model blocks comparison", async () => {
   await show("heatmap", "other");
   expect(await screen.findByText(/This result has changed/)).toBeTruthy();
   expect(screen.queryByText(/percentage points/)).toBeNull();
+});
+
+test("the illumination and defocus menus keep numeric values when switching controls", async () => {
+  await show("microscope");
+  await screen.findByLabelText("Move the view");
+  await fireEvent.press(screen.getByLabelText("Illumination"));
+  await fireEvent.press(screen.getByRole("radio", { name: "80%" }));
+  await fireEvent.press(screen.getByLabelText("Defocus"));
+  await fireEvent.press(screen.getByRole("radio", { name: "2" }));
+  expect(api).toHaveBeenLastCalledWith(
+    expect.anything(),
+    expect.objectContaining({ light: -1, defocus: 2 }),
+    expect.anything(),
+  );
 });

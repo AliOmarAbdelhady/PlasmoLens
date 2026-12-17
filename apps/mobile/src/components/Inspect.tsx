@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 // Pressable delivers coordinates relative to its target. Keep the image and marker
 // non-interactive so the same origin is used throughout the specimen well.
 // https://reactnative.dev/docs/pressable and https://reactnative.dev/docs/pressevent
@@ -113,6 +114,8 @@ function Trees({ data }: Pick<Content, "data">) {
             total: data.trees.length,
           })}
         </Txt>
+        <Select title={t("lab.trees")} values={data.trees.map((_,i)=>i)} current={index} label={label}
+          onSelect={i=>{select(i);setPage(0);}}/>
         <FlatList
           horizontal
           contentContainerStyle={styles.options}
@@ -264,7 +267,7 @@ function Evidence({ entry, data }: Content) {
         </Txt>
         {spot && (
           <>
-            <SectionTitle>{t("inspect.spot", { n: index + 1, total: data.spots.length })}</SectionTitle>
+            <Select title={t("lab.evidence")} values={data.spots.map((_,i)=>i)} current={index} label={i=>t("inspect.spot",{n:i+1,total:data.spots.length})} onSelect={select}/>
             <Txt>{t("inspect.size", { area: spot.area, p: pct(spot.fraction, i18n.language, 3) })}</Txt>
             <Txt>{t("inspect.box", { w: spot.width, h: spot.height })}</Txt>
             <Txt>{t("inspect.contrast", { v: spot.contrast.toFixed(2) })}</Txt>

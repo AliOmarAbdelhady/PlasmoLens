@@ -1,3 +1,4 @@
+import { Select } from "@/components/ui/select";
 // https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation — pass signal to fetch.
 // https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events/Pinch_zoom_gestures — track pointer pairs by ID.
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture — continue drags outside the well.
@@ -23,7 +24,6 @@ const png = (s: string) => "data:image/png;base64," + s;
 const panel = "min-w-0 space-y-3 rounded-card bg-elevated p-4 shadow-card";
 const columns = "grid items-start gap-4 md:grid-cols-2";
 const well = "mx-auto w-full max-w-sm rounded-well bg-specimen object-contain";
-const field = "min-h-11 w-full rounded-control border border-rule bg-ground px-3 text-ink";
 type Props = { tool: string; entry: HistoryEntry };
 function Choices<T extends number | string>({
   items,
@@ -128,38 +128,9 @@ function Workspace({ tool, entry }: Props) {
       )}
       {tool === "microscope" && (
         <div className="grid gap-4 rounded-card bg-elevated p-4 shadow-card lg:grid-cols-3">
-          <label>
-            {t("optics.layer")}
-            <select
-              className={field}
-              value={layer}
-              onChange={(e) => select(e.target.value as ExploreOpticsLayer)}
-            >
-              {Object.values(ExploreOpticsLayer).map((v) => (
-                <option key={v} value={v}>
-                  {name(v)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            {t("optics.light")}
-            <select className={field} value={light} onChange={(e) => illuminate(+e.target.value)}>
-              {[-2, -1, 0, 1, 2].map((v) => (
-                <option value={v} key={v}>
-                  {100 + 20 * v}%
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            {t("optics.defocus")}
-            <select className={field} value={defocus} onChange={(e) => focus(+e.target.value)}>
-              {[0, 1, 2, 3].map((v) => (
-                <option key={v}>{v}</option>
-              ))}
-            </select>
-          </label>
+          <Select label={t("optics.layer")} value={layer} options={Object.values(ExploreOpticsLayer)} onChange={select} format={name} />
+          <Select label={t("optics.light")} value={light} options={[-2,-1,0,1,2]} onChange={illuminate} format={v=>(100+20*v)+"%"} />
+          <Select label={t("optics.defocus")} value={defocus} options={[0,1,2,3]} onChange={focus} />
         </div>
       )}
       {error || isPaused ? (
@@ -468,18 +439,7 @@ function Details({ entry, tool, data, level }: Props & { data: Inspection; level
               total: trees.length,
             })}
           </p>
-          <select
-            className={field}
-            value={index}
-            aria-label={t("lab.trees")}
-            onChange={(e) => select(+e.target.value)}
-          >
-            {trees.map((_, i) => (
-              <option key={i} value={i}>
-                {title(i)}
-              </option>
-            ))}
-          </select>
+          <Select hideLabel label={t("lab.trees")} value={index} options={trees.map((_,i)=>i)} onChange={select} format={title} />
           <div className="grid grid-cols-10 gap-1 overflow-y-auto max-h-72">
             {trees.map((tree, i) => (
               <button
@@ -577,18 +537,7 @@ function Details({ entry, tool, data, level }: Props & { data: Inspection; level
           {s ? (
             <>
               <p>{t("inspect.tap")}</p>
-              <select
-                className={field}
-                value={index}
-                aria-label={t("lab.evidence")}
-                onChange={(e) => select(+e.target.value)}
-              >
-                {spots.map((_, i) => (
-                  <option value={i} key={i}>
-                    {spot(i)}
-                  </option>
-                ))}
-              </select>
+              <Select hideLabel label={t("lab.evidence")} value={index} options={spots.map((_,i)=>i)} onChange={select} format={spot} />
               <div className="space-y-3" aria-live="polite">
                 <h3 className="font-semibold">{spot(index)}</h3>
                 <p>{t("inspect.size", { area: s.area, p: percent(s.fraction) })}</p>

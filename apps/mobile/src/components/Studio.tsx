@@ -1,3 +1,4 @@
+
 // https://docs.expo.dev/router/basics/navigation/ — pass IDs, keep photos in local storage.
 // https://reactnative.dev/docs/accessibility — expose selected state and native roles.
 import { router } from "expo-router";
@@ -17,23 +18,23 @@ const groups = {
   learn: ["challenge", "academy", "live", "competition", "booth"],
 } as const;
 export const icons = {
-  booth:["qrcode","qr_code"],
-  microscope:["magnifyingglass.circle","biotech"],
-  heatmap:["square.grid.3x3.fill","grid_on"],
-  replay:["play.rectangle","movie"],
-  competition:["rectangle.on.rectangle","present_to_all"],
-  trees: ["point.3.connected.trianglepath.dotted", "account_tree"],
-  evidence: ["viewfinder.circle", "center_focus_strong"],
-  compare: ["rectangle.split.2x1", "compare"],
-  stress: ["slider.horizontal.3", "tune"],
-  opinion: ["bubble.left.and.bubble.right", "forum"],
-  audit: ["checkmark.shield", "verified_user"],
-  queue: ["checklist", "checklist"],
-  passport: ["doc.text.magnifyingglass", "fact_check"],
-  challenge: ["person.2", "group"],
-  academy: ["graduationcap", "school"],
-  live: ["trophy", "emoji_events"],
-  discovery: ["chart.bar", "bar_chart"],
+  booth:"qr-code",
+  microscope:"microscope",
+  heatmap:"grid-3x3",
+  replay:"video",
+  competition:"presentation",
+  trees: "network",
+  evidence: "fingerprint-pattern",
+  compare: "split",
+  stress: "activity",
+  opinion: "file-search",
+  audit: "shield-check",
+  queue: "clipboard-check",
+  passport: "file-braces",
+  challenge: "trophy",
+  academy: "graduation-cap",
+  live: "radio",
+  discovery: "chart-column",
 } as const;
 export type Tool = keyof typeof icons;
 export function openTool(tool: Tool, id?: string) {
@@ -158,7 +159,7 @@ export function ToolList({ id }: { id?: string }) {
         {items
           .filter((k) => !id || (k !== "queue" && k!=="discovery"))
           .map((k, i) => {
-            const [ios, android] = icons[k];
+            const name = icons[k];
             return (
               <Pressable
                 key={k}
@@ -181,11 +182,12 @@ export function ToolList({ id }: { id?: string }) {
                     width: 44,
                     borderRadius: th.radius.well,
                     backgroundColor: th.c.tonal,
+
                     justifyContent: "center",
                     alignItems: "center",
                   }}
                 >
-                  <Glyph ios={ios} android={android} color={th.c.onTonal} size={23} />
+                  <Glyph name={name} color={th.c.accent} size={23} />
                 </View>
                 <View style={{ flex: 1, gap: space.xs }}>
                   <Txt v="headline">{t("lab." + k)}</Txt>

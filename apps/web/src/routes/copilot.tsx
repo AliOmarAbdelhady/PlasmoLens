@@ -4,7 +4,7 @@
 import { ar, askGuide, en, findTopics, nameFor, type GuideTurn, type Topic } from "@plasmolens/i18n";
 import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUp, RotateCcw, Search, Sparkles, Square } from "lucide-react";
+import { ArrowRight, ArrowUp, RotateCcw, Search, MessageCircle, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/Shell";
@@ -166,7 +166,7 @@ function Chat() {
           ) : (
             <div key={i} className="space-y-2">
               <div className="flex items-center gap-2 text-footnote font-semibold text-accent">
-                <Sparkles size={16} aria-hidden />
+                <MessageCircle size={16} aria-hidden />
                 {t("copilot.title")} · {t(turn.source === "groq" ? "chat.groq" : "chat.local")}
               </div>
               <p dir="auto" className="whitespace-pre-wrap [overflow-wrap:anywhere]">
@@ -255,7 +255,7 @@ function Copilot() {
       <PageHeader
         title={
           <span className="flex items-center gap-3">
-            <Sparkles aria-hidden />
+            <MessageCircle aria-hidden />
             {t("copilot.title")}
           </span>
         }

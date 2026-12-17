@@ -1,3 +1,5 @@
+import { Select } from "@/components/Select";
+
 // https://docs.expo.dev/router/basics/navigation/ — navigate to tabs, push tool screens.
 // https://reactnative.dev/docs/textinput — controlled, bilingual local search.
 // https://reactnative.dev/docs/accessibility — announce the active category and each destination.
@@ -5,7 +7,7 @@ import { ar, en, findTopics, nameFor, type Topic } from "@plasmolens/i18n";
 import { router, Stack } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, TextInput, View } from "react-native";
+import { Pressable, TextInput, View } from "react-native";
 import { Disclosure, Glyph } from "@/components/Icons";
 import { icons, openTool } from "@/components/Studio";
 import { Button, Card, Row, Screen, Txt } from "@/components/ui";
@@ -23,13 +25,13 @@ const groups = {
 } as const satisfies Record<string, readonly Destination[]>;
 const glyphs = {
   ...icons,
-  copilot: ["questionmark.bubble", "help_outline"],
-  analyse: ["viewfinder.circle", "center_focus_strong"],
-  batch: ["square.stack", "layers"],
-  demo: ["photo.on.rectangle", "photo_library"],
-  history: ["clock.arrow.circlepath", "history"],
-  info: ["book", "menu_book"],
-  settings: ["gearshape", "settings"],
+  copilot: "message-circle",
+  analyse: "scan-search",
+  batch: "layout-grid",
+  demo: "images",
+  history: "rotate-ccw-clock",
+  info: "book-open",
+  settings: "settings",
 } as const;
 function go(item: Destination) {
   if (item === "copilot") router.push("/copilot");
@@ -74,7 +76,7 @@ export default function Directory() {
         <Row
           style={{ backgroundColor: th.c.card, borderRadius: th.radius.field, paddingHorizontal: space.md }}
         >
-          <Glyph ios="magnifyingglass" android="search" color={th.c.text2} />
+          <Glyph name="search" color={th.c.text2} />
           <TextInput
             accessibilityLabel={t("directory.guide")}
             placeholder={t("copilot.placeholder")}
@@ -107,27 +109,11 @@ export default function Directory() {
                 justifyContent: "center",
               }}
             >
-              <Glyph ios="xmark.circle.fill" android="cancel" color={th.c.text2} />
+              <Glyph name="circle-x" color={th.c.text2} />
             </Pressable>
           )}
         </Row>
-        <ScrollView
-          horizontal
-          accessibilityLabel={t("directory.filter")}
-          showsHorizontalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ gap: space.sm }}
-        >
-          {["all", ...Object.keys(groups)].map((key) => (
-            <Button
-              key={key}
-              title={label(key)}
-              onPress={() => select(key)}
-              accessibilityState={{ selected: key === category }}
-              kind={key === category ? "primary" : "secondary"}
-            />
-          ))}
-        </ScrollView>
+        <Select title={t("directory.filter")} current={category} values={["all",...Object.keys(groups)]} label={label} onSelect={select}/>
         {!sections.length && (
           <>
             <Txt accessibilityLiveRegion="polite">{t("copilot.noMatch")}</Txt>
@@ -154,7 +140,7 @@ export default function Directory() {
                     : item in icons
                       ? t("lab." + item + "Hint")
                       : t("copilot.guide." + item);
-                const [ios, android] = glyphs[item];
+                const name = glyphs[item];
                 return (
                   <Pressable
                     key={item}
@@ -180,9 +166,10 @@ export default function Directory() {
                           justifyContent: "center",
                           backgroundColor: th.c.tonal,
                           borderRadius: th.radius.thumb,
+
                         }}
                       >
-                        <Glyph ios={ios} android={android} color={th.c.onTonal} />
+                        <Glyph name={name} color={th.c.accent} />
                       </View>
                       <View style={{ flex: 1, gap: space.xxs }}>
                         <Txt v="subhead" strong>

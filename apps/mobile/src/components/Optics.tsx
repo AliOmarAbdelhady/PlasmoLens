@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 // https://reactnative.dev/docs/panresponder — relative gesture displacement.
 // https://reactnative.dev/docs/image — contain preserves the specimen aspect ratio.
 import {
@@ -297,22 +298,19 @@ function Microscope({ entry }: { entry: HistoryEntry }) {
         <Button title={t("optics.reset")} kind="plain" onPress={reset} />
       </Card>
       <Card style={styles.stack}>
-        <SectionTitle>{t("optics.layer")}</SectionTitle>
-        <Choices
+        <Select title={t("optics.layer")}
           values={Object.values(ExploreOpticsLayer)}
           current={layer}
           onSelect={setLayer}
           label={label}
         />
-        <Txt strong>{t("optics.light")}</Txt>
-        <Choices
+        <Select title={t("optics.light")}
           values={[-2, -1, 0, 1, 2]}
           current={light}
           onSelect={setLight}
           label={(v) => 100 + v * 20 + "%"}
         />
-        <Txt strong>{t("optics.defocus")}</Txt>
-        <Choices values={[0, 1, 2, 3]} current={defocus} onSelect={setDefocus} />
+        <Select title={t("optics.defocus")} values={[0, 1, 2, 3]} current={defocus} onSelect={setDefocus} />
         <Txt v="footnote" color={th.c.text2}>
           {t("optics.preview")}
         </Txt>

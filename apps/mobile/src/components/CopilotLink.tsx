@@ -12,7 +12,7 @@ export function CopilotLink() {
       kind="secondary"
       title={t("chat.launch")}
       onPress={() => router.push("/copilot")}
-      icon={<Glyph ios="questionmark.bubble" android="help_outline" color={th.c.onTonal} />}
+      icon={<Glyph name="message-circle" color={th.c.onTonal} />}
     />
   );
 }

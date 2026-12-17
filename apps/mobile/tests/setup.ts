@@ -3,8 +3,18 @@ jest.mock("react-native-reanimated", () => {
   const { View } = jest.requireActual("react-native");
   return {
     __esModule: true,
-    default: { View },
-    useSharedValue: (v: unknown) => ({ value: v }),
+    FadeInDown: { duration: () => undefined },
+    default: {
+      View,
+      createAnimatedComponent: (component: unknown) => component,
+    },
+    useReducedMotion: () => true,
+    useSharedValue: (v: unknown) => ({
+      value: v,
+      set(next: unknown) {
+        this.value = next;
+      },
+    }),
     useAnimatedStyle: (fn: () => object) => fn(),
     withSpring: (v: unknown) => v,
   };

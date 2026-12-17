@@ -1,3 +1,4 @@
+import { Select } from "@/components/ui/select";
 // https://react.dev/reference/react/useEffect — pause and remove timers when playback stops.
 // https://www.radix-ui.com/primitives/docs/components/dialog — modal focus and Escape handling.
 import { analyse, getHealth } from "@plasmolens/api-client";
@@ -171,20 +172,7 @@ export function Playback({ entry, show = false }: { entry: HistoryEntry; show?: 
           </bdi>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 text-subhead">
-          <label>
-            {t("replay.speed")}{" "}
-            <select
-              className="min-h-11 rounded-small bg-ground px-2"
-              value={speed}
-              onChange={(e) => rate(Number(e.target.value))}
-            >
-              {[0.5, 1, 1.5, 2].map((v) => (
-                <option key={v} value={v}>
-                  {v}×
-                </option>
-              ))}
-            </select>
-          </label>
+          <Select inline label={t("replay.speed")} value={speed} options={[0.5,1,1.5,2]} onChange={rate} format={v=>v+"×"} />
           <label className="flex min-h-11 items-center gap-2">
             <input
               className="size-5 accent-accent"

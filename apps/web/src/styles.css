@@ -148,3 +148,40 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 @media (prefers-reduced-motion: reduce) {
   @keyframes sheet-in { from { opacity: 0; } }
 }
+
+/* Keep the optical scale outside the reading column and the image viewer. */
+#root { isolation: isolate; }
+.optical-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 90% 28%, color-mix(in srgb, var(--pl-accent) 8%, transparent), transparent 54%),
+    linear-gradient(140deg, transparent 28%, color-mix(in srgb, var(--pl-elevated) 56%, transparent) 60%, transparent);
+}
+.optical-field span {
+  position: absolute;
+  width: clamp(20rem, 35vw, 38rem);
+  aspect-ratio: 1;
+  background: var(--pl-accent);
+  opacity: .13;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+.optical-field span:first-child { inset-inline-end: 0; top: 28%; translate: 53% -25%; }
+.optical-field span:last-child { inset-inline-start: 0; bottom: 0; translate: -55% 31%; }
+.optical-field:dir(rtl) { transform: scaleX(-1); direction:ltr; }
+@media print { .optical-field { display:none; } }
+.select-menu {
+  min-width: min(var(--radix-select-trigger-width), calc(100vw - 24px));
+  max-width: min(30rem, calc(100vw - 24px));
+  max-height: min(21rem, var(--radix-select-content-available-height));
+  transform-origin: var(--radix-select-content-transform-origin);
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .select-menu[data-state="open"] { animation: open-menu 155ms ease-out; }
+  @keyframes open-menu { from { opacity: 0; transform: scale(.97); } }
+}

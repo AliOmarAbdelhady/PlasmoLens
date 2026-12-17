@@ -1,5 +1,6 @@
+import { field } from "@plasmolens/tokens/field";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Sparkles, PanelsTopLeft, BookOpen, History, Images, LayoutGrid, Moon, ScanSearch, Sun } from "lucide-react";
+import { MessageCircle, PanelsTopLeft, BookOpen, History, Images, LayoutGrid, Moon, ScanSearch, Sun } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,7 +13,7 @@ const NAV = [
   { to: "/analyse", key: "analyse", icon: ScanSearch },
   { to: "/batch", key: "batch", icon: LayoutGrid },
   { to: "/studio", key: "studio", icon: PanelsTopLeft },
-  { to: "/copilot", key: "copilot", icon: Sparkles },
+  { to: "/copilot", key: "copilot", icon: MessageCircle },
   { to: "/demo", key: "demo", icon: Images },
   { to: "/history", key: "history", icon: History },
   { to: "/model", key: "model", icon: BookOpen },
@@ -134,7 +135,7 @@ function TabBar() {
         <Link key={to} to={to} aria-current={active(to) ? "page" : undefined}
           className={cn("press flex min-h-11 min-w-14 flex-col items-center justify-center gap-0.5 rounded-full text-caption-2 font-semibold",
             active(to) ? "text-accent" : "text-ink-2")}>
-          <Icon size={22} strokeWidth={active(to) ? 2.2 : 1.8} aria-hidden />
+          <Icon size={22} aria-hidden />
           <span>{t(key === "studio" ? "directory.short" : key === "copilot" ? "copilot.title" : `nav.short.${key}`)}</span>
         </Link>
       ))}
@@ -162,6 +163,8 @@ function Footer() {
     </footer>
   );
 }
+
+const scaleMask = `url("data:image/svg+xml,${encodeURIComponent(field)}")`;
 
 export function Shell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
@@ -192,6 +195,10 @@ export function Shell({ children }: { children: ReactNode }) {
           }
         }
       `}</style>
+      <div className="optical-field" aria-hidden="true">
+        <span style={{maskImage:scaleMask}} />
+        <span style={{maskImage:scaleMask}} />
+      </div>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-control focus:bg-elevated focus:px-4 focus:py-3 focus:text-ink">
         {t("shell.skip")}
       </a>

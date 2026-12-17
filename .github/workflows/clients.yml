@@ -43,7 +43,7 @@ jobs:
           PLAYWRIGHT_CHANNEL: chrome
         run: |
           google-chrome --version
-          pnpm exec playwright test e2e/studio.spec.ts e2e/copilot.spec.ts --grep "Arabic feature links|Copilot follows up"
+          pnpm exec playwright test e2e/studio.spec.ts e2e/copilot.spec.ts --grep "Arabic feature links|Copilot follows up|Category menu"
           test -f dist/index.html
           test -f 'functions/api/[[path]].ts'
           test ! -e dist/demo

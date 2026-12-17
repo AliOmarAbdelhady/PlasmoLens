@@ -1,10 +1,11 @@
+import { Select } from "@/components/ui/select";
 // https://tanstack.com/router/latest/docs/framework/react/guide/search-params — validate shared links.
 // https://react.dev/learn/preserving-and-resetting-state — key tools by cell and mode.
 
 import { type Topic } from "@plasmolens/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, Monitor, Moon, Sparkles, Sun } from "lucide-react";
+import { ArrowLeft, Monitor, Moon, MessageCircle, Sun } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/Shell";
@@ -84,22 +85,8 @@ function Catalog({ id }: { id?: string }) {
   const label = (key: string) => t((key in groups ? "lab." : "directory.") + key);
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-rule bg-elevated px-4 py-3">
-        <label htmlFor="studio-category" className="text-subhead font-semibold">
-          {t("directory.filter")}
-        </label>
-        <select
-          id="studio-category"
-          className="min-h-11 rounded-control border border-rule bg-ground px-4 font-semibold text-ink"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          {["all", ...Object.keys(sections)].map((k) => (
-            <option value={k} key={k}>
-              {label(k)}
-            </option>
-          ))}
-        </select>
+      <div className="mb-4 rounded-card border border-rule bg-elevated px-4 py-3">
+        <Select inline label={t("directory.filter")} value={category} options={["all", ...Object.keys(sections)]} onChange={setCategory} format={label} />
       </div>
       <div className={category === "all" ? "grid gap-5 md:grid-cols-2" : "mx-auto max-w-3xl"}>
         {Object.entries(sections)
@@ -114,7 +101,7 @@ function Catalog({ id }: { id?: string }) {
                   className="press flex items-center gap-3 rounded-control p-3 hover:bg-accent/5"
                 >
                   <span className="grid size-11 shrink-0 place-items-center rounded-well bg-accent/10 text-accent">
-                    <Sparkles aria-hidden size={22} />
+                    <MessageCircle aria-hidden size={22} />
                   </span>
                   <span>
                     <strong className="block font-semibold">{t("copilot.title")}</strong>
@@ -210,7 +197,7 @@ function Studio() {
           )}
           <Button asChild variant="onShell">
             <Link to="/copilot">
-              <Sparkles size={17} aria-hidden />
+              <MessageCircle size={17} aria-hidden />
               {t("chat.launch")}
             </Link>
           </Button>

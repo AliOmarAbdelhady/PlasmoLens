@@ -102,8 +102,7 @@ export default function Settings() {
         <Card>
           <View style={{ flexDirection: "row", alignItems: "center", gap: space.md, minHeight: th.minTarget }}>
             <Glyph
-              ios={dark ? "moon.stars.fill" : "sun.max.fill"}
-              android={dark ? "dark_mode" : "light_mode"}
+              name={dark ? "moon" : "sun"}
               color={th.c.accent}
             />
             <Txt v="headline" style={{ flex: 1 }}>
@@ -152,7 +151,7 @@ export default function Settings() {
                   }}
                 >
                   <Txt v="body">{l.name}</Txt>
-                  {on && <Glyph ios="checkmark" android="check" size={18} color={th.c.accent} />}
+                  {on && <Glyph name="check" size={18} color={th.c.accent} />}
                 </Pressable>
               );
             })}

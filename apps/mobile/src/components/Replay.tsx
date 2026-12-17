@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { getHealth } from "@plasmolens/api-client";
 import { isolateLtr, pct, reasonKey, when, type HistoryEntry } from "@plasmolens/domain";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -86,9 +87,7 @@ function usePlayback(present: boolean) {
     speed,
     repeat,
     setRepeat,
-    cycle() {
-      setSpeed(speeds[(speeds.indexOf(speed) + 1) % speeds.length]);
-    },
+    setSpeed,
     seek(value: number) {
       interacted.current = true;
       setPlaying(false);
@@ -105,7 +104,7 @@ function usePlayback(present: boolean) {
 function Controls({ player }: { player: ReturnType<typeof usePlayback> }) {
   const { t } = useTranslation();
   const th = useTheme();
-  const { ms, running, speed, repeat, setRepeat, toggle, cycle, seek } = player;
+  const { ms, running, speed, repeat, setRepeat, toggle, setSpeed, seek } = player;
   const width = useRef(0);
   const index = chapterAt(ms);
   const step = (delta: number) => seek((index + delta) * interval);
@@ -184,29 +183,13 @@ function Controls({ player }: { player: ReturnType<typeof usePlayback> }) {
               })}
             >
               <Glyph
-                ios={
-                  delta
-                    ? back
-                      ? "backward.end.fill"
-                      : "forward.end.fill"
-                    : running
-                      ? "pause.fill"
-                      : "play.fill"
-                }
-                android={delta ? (back ? "skip_previous" : "skip_next") : running ? "pause" : "play_arrow"}
+                name={delta ? (back ? "skip-back" : "skip-forward") : running ? "pause" : "play"}
                 color={delta ? th.c.onTonal : th.c.onAccent}
               />
             </Pressable>
           );
         })}
-        <Button
-          title={isolateLtr(speed + "×")}
-          kind="plain"
-          accessibilityLabel={t("replay.speed")}
-          accessibilityValue={{ text: speed + "×" }}
-          onPress={cycle}
-          style={{ minWidth: th.minTarget }}
-        />
+        <Select compact title={t("replay.speed")} current={speed} values={speeds} label={v=>isolateLtr(v+"×")} onSelect={setSpeed}/>
       </Row>
       <Row style={{ flexWrap: "wrap", minHeight: th.minTarget }}>
         <Txt v="footnote" mono style={{ flexGrow: 1 }}>

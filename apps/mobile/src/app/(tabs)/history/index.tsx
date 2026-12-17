@@ -70,7 +70,7 @@ export default function History() {
         <Txt v="body" color={th.c.text2}>{t("mobile.historySub")}</Txt>
         {rows.length === 0 ? (
           <Card style={{ alignItems: "center", gap: space.md, paddingVertical: space.x3l }}>
-            <Glyph ios="clock" android="history" size={36} color={th.c.text2} />
+            <Glyph name="rotate-ccw-clock" size={36} color={th.c.text2} />
             <Txt v="headline">{t("history.emptyTitle")}</Txt>
             <Txt v="subhead" color={th.c.text2} style={{ textAlign: "center" }}>{t("history.emptyBody")}</Txt>
             <Row style={{ flexWrap: "wrap", justifyContent: "center", marginTop: space.sm }}>

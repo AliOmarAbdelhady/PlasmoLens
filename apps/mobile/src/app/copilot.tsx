@@ -1,3 +1,4 @@
+import { Field } from "@/components/Field";
 // https://reactnative.dev/docs/keyboardavoidingview — keep the composer above the iOS keyboard.
 // https://reactnative.dev/docs/scrollview — scroll the conversation as new messages arrive.
 // https://react.dev/reference/react/useEffect — abort requests when the screen unmounts.
@@ -46,7 +47,7 @@ function Bubble({ turn }: { turn: GuideTurn }) {
     >
       {!user && (
         <Row>
-          <Glyph ios="questionmark.bubble" android="help_outline" color={th.c.accent} />
+          <Glyph name="message-circle" color={th.c.accent} />
           <Txt v="footnote" strong color={th.c.accent}>
             {t("copilot.title")}
           </Txt>
@@ -156,6 +157,7 @@ export default function Copilot() {
       behavior={isIOS ? "padding" : undefined}
       style={{ flex: 1, backgroundColor: th.c.ground }}
     >
+      <Field />
       <Stack.Screen options={{ title: t("copilot.title"), headerBackButtonDisplayMode: "minimal" }} />
       <SafeAreaView edges={["bottom", "left", "right"]} style={{ flex: 1 }}>
         <ScrollView

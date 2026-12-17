@@ -1,43 +1,11 @@
+import { CircleCheck, CircleDot, TriangleAlert } from "lucide-react";
 import type { SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement> & { size?: number };
-const base = (size: number) => ({
-  width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
-  strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const,
-  "aria-hidden": true,
-});
 
-/** Ring with a chromatin dot: Parasitized (always shown with the word, never colour alone). */
-export function RingSpot({ size = 24, ...p }: P) {
-  return (
-    <svg {...base(size)} {...p}>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="15.6" cy="8.6" r="2.6" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-/** Ring with a check: Uninfected. */
-export function CheckRing({ size = 24, ...p }: P) {
-  return (
-    <svg {...base(size)} {...p}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M8 12.4l2.7 2.6L16.2 9.4" />
-    </svg>
-  );
-}
-
-/** Triangle: borderline / quality warning. */
-export function Caution({ size = 24, ...p }: P) {
-  const labelled = p["aria-label"] ? { role: "img", "aria-hidden": undefined } : {};
-  return (
-    <svg {...base(size)} {...labelled} {...p}>
-      <path d="M12 3.8L21.2 19.6H2.8Z" />
-      <path d="M12 10v4.4" />
-      <circle cx="12" cy="17" r="0.6" fill="currentColor" />
-    </svg>
-  );
-}
+export const RingSpot = ({size=24,...props}:P) => <CircleDot size={size} aria-hidden {...props}/>;
+export const CheckRing = ({size=24,...props}:P) => <CircleCheck size={size} aria-hidden {...props}/>;
+export const Caution = ({size=24,...props}:P) => <TriangleAlert size={size} aria-hidden={props["aria-label"] ? undefined : true} {...props}/>;
 
 export function VerdictIcon({ decision, size = 24, ...p }: P & { decision: string }) {
   return decision === "Parasitized" ? <RingSpot size={size} {...p} /> : <CheckRing size={size} {...p} />;

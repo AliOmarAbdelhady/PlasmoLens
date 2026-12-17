@@ -16,6 +16,7 @@ export const headerMaterial=isIOS && parseInt(String(Platform.Version),10)<26 ? 
 export function useTabStackOptions() {
   const th = useTheme();
   return {
+    headerShadowVisible:false,
     headerLargeTitle: isIOS && !I18nManager.isRTL,
     headerTransparent: isIOS,
     headerBlurEffect: headerMaterial,

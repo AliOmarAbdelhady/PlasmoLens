@@ -112,7 +112,7 @@ export default function Batch() {
           <View style={{ gap: space.sm }}>
             {(["csv", "json", "pdf"] as const).map((f) => (
               <Button key={f} kind="secondary" title={t(`batch.export.${f}`)} disabled={exp.isPending} busy={exp.isPending && exp.variables === f}
-                onPress={() => exp.mutate(f)} icon={<Glyph ios="square.and.arrow.up" android="share" size={18} color={th.c.onTonal} />} />
+                onPress={() => exp.mutate(f)} icon={<Glyph name="share-2" size={18} color={th.c.onTonal} />} />
             ))}
             {exp.isError && <Txt v="subhead" color={th.c.danger} accessibilityRole="alert">{t("mobile.shareError")}</Txt>}
           </View>

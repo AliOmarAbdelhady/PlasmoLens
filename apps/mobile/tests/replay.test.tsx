@@ -86,6 +86,7 @@ test("play, pause, step, speed and replay operate on the real analysis", async (
   expect(screen.getByText("Original")).toBeTruthy();
   await press("Next step");
   await press("Playback speed");
+  await fireEvent.press(screen.getByRole("radio",{name:/1.5×/}));
   await press("Play");
   await tick(12000);
   expect(screen.getByText("Parasitized")).toBeTruthy();

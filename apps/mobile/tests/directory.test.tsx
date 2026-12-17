@@ -36,12 +36,27 @@ test.each(["en", "ar"])("directory routes all 24 named features in %s", async (l
 test("combine category and cross-language search then recover from empty results", async () => {
   await i18n.changeLanguage("en");
   await render(<Directory />);
+  await fireEvent.press(screen.getByLabelText(en.directory.filter));
   await fireEvent.press(screen.getByText(en.lab.learn));
   expect(screen.getAllByRole("link")).toHaveLength(5);
   await fireEvent.changeText(screen.getByLabelText(en.directory.guide), "مجهر");
   expect(screen.getByText(en.copilot.noMatch)).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText(en.directory.filter));
   await fireEvent.press(screen.getByText(en.directory.all));
   expect(screen.getByText(en.lab.microscope)).toBeTruthy();
   await fireEvent.press(screen.getByLabelText(en.copilot.clear));
   expect(screen.getAllByRole("link")).toHaveLength(24);
+});
+
+test("closing the category menu preserves the current filter", async () => {
+  await i18n.changeLanguage("en");
+  await render(<Directory />);
+  const open = () => fireEvent.press(screen.getByLabelText(en.directory.filter));
+  await open();
+  await fireEvent.press(screen.getByRole("radio", {name:en.lab.learn}));
+  await open();
+  expect(screen.getByRole("radio", {name:en.lab.learn, checked:true})).toBeTruthy();
+  await fireEvent.press(screen.getByRole("button", {name:en.common.close}));
+  expect(screen.queryByRole("radio")).toBeNull();
+  expect(screen.getAllByRole("link")).toHaveLength(5);
 });

@@ -29,7 +29,7 @@ function Model() {
       <PageHeader title={t("model.title")} sub={t("model.sub")} />
       <div className="mx-auto -mt-6 max-w-4xl space-y-6 px-4 sm:px-6">
         {q.isError && <ProblemMessage error={q.error} />}
-        {q.isPending && <div className="h-40 animate-pulse rounded-card bg-elevated motion-reduce:animate-none" aria-label={t("common.loading")} />}
+        {q.isPending && <div role="status" className="h-40 animate-pulse rounded-card bg-elevated motion-reduce:animate-none" aria-label={t("common.loading")} />}
 
         <section aria-labelledby="pipeline" className="rounded-card bg-elevated p-5 sm:p-6">
           <H2 id="pipeline">{t("model.pipelineTitle")}</H2>

@@ -42,7 +42,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={navTheme}>
-          <Stack screenOptions={{ headerTransparent: Platform.OS==="ios", headerBlurEffect: headerMaterial, headerTintColor: th.c.accent, headerTitleStyle: { color: th.c.text } }}>
+          <Stack screenOptions={{ headerShadowVisible:false, headerTransparent: Platform.OS==="ios", headerBlurEffect: headerMaterial, headerTintColor: th.c.accent, headerTitleStyle: { color: th.c.text } }}>
             <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t("common.appName") }} />
             <Stack.Screen name="result/[id]" options={{ title: t("result.title"), headerBackButtonDisplayMode: "minimal" }} />
             <Stack.Screen name="settings" options={{ title: t("mobile.settings"), presentation: "formSheet", headerTransparent:false, sheetAllowedDetents: [0.8, 1], sheetGrabberVisible: true }} />

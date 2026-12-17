@@ -24,7 +24,7 @@ import {
   Settings,
   ShieldCheck,
   Split,
-  TreePine,
+  Network,
   Trophy,
   Video,
 } from "lucide-react";
@@ -49,7 +49,7 @@ const icons = {
   microscope: Microscope,
   heatmap: Grid3X3,
   evidence: Fingerprint,
-  trees: TreePine,
+  trees: Network,
   replay: Video,
   stress: Activity,
   compare: Split,
