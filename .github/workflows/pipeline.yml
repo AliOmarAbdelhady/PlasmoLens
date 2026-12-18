@@ -91,7 +91,9 @@ jobs:
       - name: Restore the failure gallery and verify every file
         run: |
           base=https://plasmolens.pages.dev/failures
-          if ! curl -fsS --retry 3 --max-time 20 "$base/manifest.json" -o /dev/null; then
+          # Pages answers unknown paths with the app's index.html (200), so test for the JSON manifest itself.
+          probe=$(curl -fsS --retry 3 --max-time 20 "$base/manifest.json" | head -c 1 || true)
+          if [[ "$probe" != "{" ]]; then
             echo "::warning::The failure gallery is not on the live site yet. Publish it once with exhibition.command."
             exit 0
           fi
