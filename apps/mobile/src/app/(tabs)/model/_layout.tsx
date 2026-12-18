@@ -9,6 +9,7 @@ export default function Layout() {
     <Stack screenOptions={options}>
       <Stack.Screen name="index" options={{ title: t("lab.studio") }} />
       <Stack.Screen name="details" options={{ title: t("titles.model"), headerLargeTitle: false }} />
+      <Stack.Screen name="failures" options={{ title: t("failures.short"), headerLargeTitle: false }} />
     </Stack>
   );
 }

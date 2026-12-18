@@ -6,10 +6,12 @@ import { replayAr } from "./replay";
 import { compareAr } from "./compare";
 import { inspectAr } from "./inspect";
 import { learnAr } from "./learn";
+import { failuresAr } from "./failures";
 // Arabic strings (full RTL). Numbers use Western digits, as in lab reports (see @plasmolens/domain format.ts).
 // Feature names, meanings and server-made PDFs stay in English (marked lang="en" in the UI).
 export const ar = {
   learn: learnAr,
+  failures: failuresAr,
   inspect: inspectAr,
   compare: compareAr,
   replay: replayAr,
@@ -251,7 +253,7 @@ export const ar = {
     empty: "الخلايا التجريبية غير مثبّتة على هذا الخادم.",
     analyseOne: "حلّل خلية «{{label}}» من المريض {{patient}}",
     patient: "المريض {{id}}",
-    note: "تُعرض خلايا التدريب فقط: لا تستخدم التطبيقات مجموعة الاختبار المعزولة أبدًا. التصنيف هو اسم مجلد البيانات، وقد دُرّب النموذج على خلايا مثلها.",
+    note: "تُعرض هنا خلايا التدريب فقط. لا تظهر خلايا الاختبار المعزولة إلا في حالات الخطأ، مع نتائجها المحفوظة. التصنيف هو اسم مجلد البيانات، وقد دُرّب النموذج على خلايا مثلها.",
   },
   history: {
     title: "السجل",
@@ -309,7 +311,7 @@ export const ar = {
     metric: { sensitivity: "الحساسية", specificity: "النوعية", precision: "الدقة الإيجابية", cv: "التحقق المتقاطع (التدريب)" },
     cmCaption: "مصفوفة الالتباس لمجموعة الاختبار",
     cm: { predP: "متوقَّعة مصابة", predU: "متوقَّعة غير مصابة", trueP: "مصابة", trueU: "غير مصابة" },
-    failures: "صُنّفت {{n}} خلية اختبار خطأً. تُعرض كل منها في تقرير PDF مع أقنعتها وقيم خصائصها المضلِّلة وسبب مكتوب، ومنها أشكال حلقية باهتة أو مبكرة، وبقايا صبغة تشبه كروماتين الطفيلي.",
+    failures: "صُنّفت {{n}} خلية اختبار خطأً. تُعرض كل منها في تقرير PDF مع أقنعتها وقيم خصائصها المضلِّلة وسبب مكتوب، وتجد عيّنة منها في حالات الخطأ. ومنها أشكال حلقية باهتة أو مبكرة، وبقايا صبغة تشبه كروماتين الطفيلي.",
     compareTitle: "مقارنة النماذج",
     compareIntro: "تحقق متقاطع مجمّع حسب المريض على بيانات التدريب فقط. اختيرت الغابة العشوائية لأنها أبسط نموذج تعادل مع أفضل نتيجة (p = {{p}} مقابل نموذج التكديس).",
     col: { model: "النموذج", cv: "دقة التحقق المتقاطع" },

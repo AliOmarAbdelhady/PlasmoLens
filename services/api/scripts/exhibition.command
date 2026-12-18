@@ -24,8 +24,8 @@ if [[ ! -x "$binary" ]]; then binary=$(command -v cloudflared); fi
 wrangler() { npx --yes wrangler@4.174.0 "$@"; }
 echo "Checking your Cloudflare login and the demo files..."
 wrangler pages project list --json | grep -q '"plasmolens"' || { echo "Sign in using npx wrangler login first."; exit 1; }
-[[ -f apps/web/dist/index.html && -f apps/web/dist/demo/manifest.json && -f ml/outputs/models/teaching.json ]] || {
-  echo "Restore the exhibition web build and teaching data first."; exit 1
+[[ -f apps/web/dist/index.html && -f apps/web/dist/demo/manifest.json && -f apps/web/dist/failures/manifest.json && -f ml/outputs/models/teaching.json ]] || {
+  echo "Restore the exhibition web build (build_demo.py, build_failures.py, web build) and teaching data first."; exit 1
 }
 work=$(mktemp -d)
 api=''

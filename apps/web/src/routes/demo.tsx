@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { VerdictIcon } from "@/components/Icons";
 import { ProblemMessage } from "@/components/ProblemMessage";
@@ -45,7 +45,9 @@ function Demo() {
             );
           })}
         </ul>
-        <p className="max-w-[65ch] text-footnote text-ink-2">{t("demo.note")}</p>
+        <p className="max-w-[65ch] text-footnote text-ink-2">{t("demo.note")}{" "}
+          <Link to="/failures" className="font-semibold text-accent underline-offset-2 hover:underline">{t("failures.title")}</Link>
+        </p>
       </div>
     </>
   );

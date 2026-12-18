@@ -32,6 +32,49 @@ export interface DemoItem {
   patient_id: string;
 }
 
+/** The 7 failure types of the test-set failure analysis (plasmolens.explain), as stable codes. */
+export const FAILURE_TYPES = [
+  "no_spot", "faint_spot", "outweighed", "false_object", "false_edge", "colour_texture", "segmentation",
+] as const;
+export type FailureType = (typeof FAILURE_TYPES)[number];
+
+/**
+ * One misclassified TEST cell in the failure gallery (ml/scripts/build_failures.py). Every value
+ * comes from the saved one-time test evaluation; the apps never run the model on these cells (R7).
+ */
+export interface FailureItem {
+  file: string;
+  patient_id: string;
+  truth: Label;
+  predicted: Label;
+  probability_parasitized: number;
+  type: FailureType;
+  /** English category and reason, as written by the failure analysis. */
+  category: string;
+  reason: string;
+  label_recheck: boolean;
+  misleading: { feature: string; value: number; median_true: number; median_pred: number }[];
+  /** The 8 pipeline images; `file` is relative to the gallery folder. */
+  steps: { key: StepKey; title: string; file: string }[];
+}
+
+export interface FailureManifest {
+  split: "test";
+  n_misclassified: number;
+  n_test: number;
+  items: FailureItem[];
+}
+
+/** Model confidence in its (wrong) answer. */
+export const failureConfidence = (it: FailureItem): number =>
+  it.predicted === "Parasitized" ? it.probability_parasitized : 1 - it.probability_parasitized;
+
+/** Gallery items in a fixed order: by failure type, then file name. */
+export function sortFailures(items: FailureItem[]): FailureItem[] {
+  const rank = (t: FailureType) => FAILURE_TYPES.indexOf(t);
+  return [...items].sort((a, b) => rank(a.type) - rank(b.type) || a.file.localeCompare(b.file));
+}
+
 /**
  * The plain-language reason as an i18n key + options, from the API's stable code + params.
  * Callers pass it to their own `t()` (i18next on both apps).

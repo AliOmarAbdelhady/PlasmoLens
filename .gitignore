@@ -88,3 +88,6 @@ apps/web/playwright-report/
 *.[mM][dD][xX]
 *.markdown
 *.mdown
+
+# Failure gallery: 13 misclassified TEST cells + saved reasons (regenerate with ml/scripts/build_failures.py)
+apps/web/public/failures/

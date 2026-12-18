@@ -1,6 +1,6 @@
 import { getModelInfo } from "@plasmolens/api-client";
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ProblemMessage } from "@/components/ProblemMessage";
@@ -79,6 +79,9 @@ function Model() {
                 </table>
               </div>
               <p className="mt-4 max-w-[65ch] text-subhead text-ink-2">{t("model.failures", { n: num(d.test.n_misclassified, l) })}</p>
+              <Link to="/failures" className="press mt-3 inline-flex min-h-11 items-center rounded-control bg-accent px-4 text-subhead font-semibold text-on-accent">
+                {t("failures.see")}
+              </Link>
             </section>
 
             <section aria-labelledby="compare" className="rounded-card bg-elevated p-5 sm:p-6">

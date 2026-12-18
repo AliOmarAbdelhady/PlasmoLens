@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Image, Pressable, useWindowDimensions, View } from "react-native";
 import { VerdictIcon } from "@/components/Icons";
-import { Disclaimer, ProblemMessage, Row, Screen, Txt } from "@/components/ui";
+import { Button, Disclaimer, ProblemMessage, Row, Screen, Txt } from "@/components/ui";
 import { useAnalyse } from "@/lib/analyse";
 import { demoFile, demoUrl, loadDemoManifest, type DemoItem } from "@/lib/demo";
 import { useTheme, space } from "@/lib/theme";
@@ -59,6 +59,7 @@ export default function Demo() {
         })}
       </View>
       <Txt v="footnote" color={th.c.text2}>{t("demo.note")}</Txt>
+      <Button kind="secondary" title={t("failures.see")} onPress={() => router.push("/model/failures")} />
       <Disclaimer />
     </Screen>
   );

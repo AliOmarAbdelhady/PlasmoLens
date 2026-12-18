@@ -1,6 +1,6 @@
 /**
  * One origin, as on the web (DECISIONS 2026-12-11 gateway): `${SITE}/api/v1/...` for the API and
- * `${SITE}/demo/...` for the 20 training-split demo cells. Locally the Vite dev server proxies
+ * `${SITE}/demo/...` for the 20 training-split demo cells and `${SITE}/failures/...` for the failure gallery. Locally the Vite dev server proxies
  * /api to FastAPI, so EXPO_PUBLIC_SITE_URL defaults to it. The app never processes images:
  * it uploads the picked file unchanged (RULES §3, §8).
  */

@@ -47,6 +47,7 @@ jobs:
           test -f dist/index.html
           test -f 'functions/api/[[path]].ts'
           test ! -e dist/demo
+          test ! -e dist/failures
       # https://github.com/actions/upload-artifact — multiple paths preserve their common root.
       - name: Package the site and Pages Functions without runtime configuration
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -58,3 +59,4 @@ jobs:
             apps/web/dist/
             apps/web/functions/
             !apps/web/dist/demo/**
+            !apps/web/dist/failures/**

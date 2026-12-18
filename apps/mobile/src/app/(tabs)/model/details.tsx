@@ -156,6 +156,7 @@ export default function Model() {
               <Txt v="subhead" color={th.c.text2} style={{ marginTop: space.md }}>
                 {t("model.failures", { n: num(d.test.n_misclassified, l) })}
               </Txt>
+              <Button title={t("failures.see")} onPress={() => router.push("/model/failures")} style={{ marginTop: space.md }} />
             </Card>
           )}
           {page === "models" && (

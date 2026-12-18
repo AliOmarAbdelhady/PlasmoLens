@@ -6,9 +6,11 @@ import { replayEn } from "./replay";
 import { compareEn } from "./compare";
 import { inspectEn } from "./inspect";
 import { learnEn } from "./learn";
+import { failuresEn } from "./failures";
 // English strings. Sentence case everywhere (HIG + Material agree for running UI text).
 export const en = {
   learn: learnEn,
+  failures: failuresEn,
   inspect: inspectEn,
   compare: compareEn,
   replay: replayEn,
@@ -240,7 +242,7 @@ export const en = {
     empty: "The demo cells are not installed on this server.",
     analyseOne: "Analyse a {{label}} cell from patient {{patient}}",
     patient: "Patient {{id}}",
-    note: "Only training cells are shown: the held-out test set is never used by the apps. The label is the dataset folder; the model was trained on cells like these.",
+    note: "Only training cells are shown here. The held-out test cells appear only in the failure cases, with their saved results. The label is the dataset folder; the model was trained on cells like these.",
   },
   history: {
     title: "History",
@@ -295,7 +297,7 @@ export const en = {
     metric: { sensitivity: "Sensitivity", specificity: "Specificity", precision: "Precision", cv: "Cross-validation (training)" },
     cmCaption: "Test-set confusion matrix",
     cm: { predP: "Predicted parasitized", predU: "Predicted uninfected", trueP: "Parasitized", trueU: "Uninfected" },
-    failures: "{{n}} test cells were misclassified. Each one is shown with its masks, its misleading feature values and a written reason in the PDF report; they include faint or early ring forms and stain debris that looks like parasite chromatin.",
+    failures: "{{n}} test cells were misclassified. Each one is shown with its masks, its misleading feature values and a written reason in the PDF report, and a sample is in the failure cases. They include faint or early ring forms and stain debris that looks like parasite chromatin.",
     compareTitle: "Models compared",
     compareIntro: "Patient-grouped cross-validation on the training set only. The Random Forest was chosen as the simplest model tied with the best score (p = {{p}} against the stacking ensemble).",
     col: { model: "Model", cv: "CV accuracy" },

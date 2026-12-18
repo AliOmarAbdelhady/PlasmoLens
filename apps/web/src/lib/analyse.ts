@@ -38,3 +38,15 @@ export async function loadDemoFile(item: DemoItem): Promise<Blob> {
   if (!res.ok) throw new Error("demo file missing");
   return res.blob();
 }
+
+export type { FailureItem, FailureManifest } from "@plasmolens/domain";
+import type { FailureManifest } from "@plasmolens/domain";
+
+/** The failure gallery (ml/scripts/build_failures.py): saved test results, never re-analysed (R7). */
+export async function loadFailures(): Promise<FailureManifest | null> {
+  const res = await fetch("/failures/manifest.json");
+  if (!res.ok) return null;
+  return (await res.json()) as FailureManifest;
+}
+
+export const failureUrl = (file: string) => `/failures/${file.split("/").map(encodeURIComponent).join("/")}`;

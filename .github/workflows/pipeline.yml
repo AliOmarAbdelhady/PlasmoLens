@@ -85,6 +85,22 @@ jobs:
             curl -fsS --retry 3 --max-time 20 "https://plasmolens.pages.dev/demo/$filename" -o "release/dist/demo/$filename"
           done < scripts/ci/demo.sha256
           (cd release/dist/demo && sha256sum -c ../../../scripts/ci/demo.sha256)
+      # The failure gallery (ml/scripts/build_failures.py) holds 13 test cells, so it is never in git
+      # (RULES §4). Like the demo cells it is restored from the live site and verified file by file.
+      # Before its first publication (services/api/scripts/exhibition.command) it is skipped with a warning.
+      - name: Restore the failure gallery and verify every file
+        run: |
+          base=https://plasmolens.pages.dev/failures
+          if ! curl -fsS --retry 3 --max-time 20 "$base/manifest.json" -o /dev/null; then
+            echo "::warning::The failure gallery is not on the live site yet. Publish it once with exhibition.command."
+            exit 0
+          fi
+          mkdir -p release/dist/failures/steps
+          while read -r _ filename; do
+            [[ "$filename" =~ ^(steps/)?[A-Za-z0-9_.-]+$ ]]
+            curl -fsS --retry 3 --max-time 20 "$base/$filename" -o "release/dist/failures/$filename"
+          done < scripts/ci/failures.sha256
+          (cd release/dist/failures && sha256sum -c ../../../scripts/ci/failures.sha256)
           curl -fsS --retry 2 --max-time 15 https://plasmolens.pages.dev/api/v1/health | jq -e '.status == "ok"'
       - name: Install pinned Pages CLI outside the release
         working-directory: ${{ runner.temp }}

@@ -13,6 +13,9 @@ import { dataUrlToBlob } from "@/lib/history";
 
 const spring = { type: "spring", bounce: 0, duration: 0.5 } as const;
 const png = (b64: string) => `data:image/png;base64,${b64}`;
+/** A step image from the API (base64) or a static file (the failure gallery). */
+export type StepSource = StepImage | { key: string; title: string; url: string };
+const stepSrc = (s: StepSource) => ("url" in s ? s.url : png(s.png_base64));
 
 function verdictColor(decision: string) {
   return decision === "Parasitized" ? "text-para" : "text-uninf";
@@ -135,13 +138,13 @@ export function QualityWarnings({ result }: { result: AnalysisResult }) {
 }
 
 /** All 8 intermediate images (RULES §5) in a black specimen well; each opens a zoom viewer. */
-export function StepRail({ steps }: { steps: StepImage[] }) {
+export function StepRail({ steps }: { steps: StepSource[] }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState<number | null>(null);
   const [last, setLast] = useState(0); // keeps the dialog content during its close
   const tiles = useRef<(HTMLButtonElement | null)[]>([]);
   const show = (i: number) => { setLast(i); setOpen(i); };
-  const ordered = STEP_KEYS.map((k) => steps.find((s) => s.key === k)).filter((s): s is StepImage => !!s);
+  const ordered = STEP_KEYS.map((k) => steps.find((s) => s.key === k)).filter((s): s is StepSource => !!s);
   const idx = open ?? last;
   const cur = ordered[idx];
   return (
@@ -153,7 +156,7 @@ export function StepRail({ steps }: { steps: StepImage[] }) {
             <button type="button" ref={(el) => { tiles.current[i] = el; }} onClick={() => show(i)} className="press block w-full rounded-md text-start"
               aria-label={t("steps.open", { name: t(`steps.${s.key}.name`) })}>
               <span className="grid aspect-square place-items-center bg-specimen ring-1 ring-specimen-frame">
-                <img src={png(s.png_base64)} alt="" className="pixelated max-h-full max-w-full" />
+                <img src={stepSrc(s)} alt="" className="pixelated max-h-full max-w-full" />
               </span>
               <span className="mt-1.5 block text-caption text-on-specimen">
                 <span className="me-1 text-on-specimen-2">{i + 1}</span>{t(`steps.${s.key}.name`)}
@@ -167,7 +170,7 @@ export function StepRail({ steps }: { steps: StepImage[] }) {
           onCloseAutoFocus={(e) => { e.preventDefault(); tiles.current[idx]?.focus(); }}
           title={`${idx + 1} · ${t(`steps.${cur.key}.name`)}`} description={t(`steps.${cur.key}.what`)}>
           <div className="specimen grid place-items-center rounded-well p-3">
-            <img src={png(cur.png_base64)} alt={t(`steps.${cur.key}.name`)} className="pixelated aspect-square w-full max-w-[480px] object-contain" />
+            <img src={stepSrc(cur)} alt={t(`steps.${cur.key}.name`)} className="pixelated aspect-square w-full max-w-[480px] object-contain" />
           </div>
           <p className="mt-3 text-footnote text-ink-2">
             {t("steps.serverTitle")} <bdi lang="en" className="font-mono">{cur.title}</bdi>

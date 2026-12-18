@@ -15,6 +15,7 @@ import { Route as BatchRouteImport } from './routes/batch'
 import { Route as BoothRouteImport } from './routes/booth'
 import { Route as CopilotRouteImport } from './routes/copilot'
 import { Route as DemoRouteImport } from './routes/demo'
+import { Route as FailuresRouteImport } from './routes/failures'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as LiveRouteImport } from './routes/live'
 import { Route as ModelRouteImport } from './routes/model'
@@ -51,6 +52,11 @@ const DemoRoute = DemoRouteImport.update({
   path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FailuresRoute = FailuresRouteImport.update({
+  id: '/failures',
+  path: '/failures',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/booth': typeof BoothRoute
   '/copilot': typeof CopilotRoute
   '/demo': typeof DemoRoute
+  '/failures': typeof FailuresRoute
   '/history': typeof HistoryRoute
   '/live': typeof LiveRoute
   '/model': typeof ModelRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/booth': typeof BoothRoute
   '/copilot': typeof CopilotRoute
   '/demo': typeof DemoRoute
+  '/failures': typeof FailuresRoute
   '/history': typeof HistoryRoute
   '/live': typeof LiveRoute
   '/model': typeof ModelRoute
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/booth': typeof BoothRoute
   '/copilot': typeof CopilotRoute
   '/demo': typeof DemoRoute
+  '/failures': typeof FailuresRoute
   '/history': typeof HistoryRoute
   '/live': typeof LiveRoute
   '/model': typeof ModelRoute
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/booth'
     | '/copilot'
     | '/demo'
+    | '/failures'
     | '/history'
     | '/live'
     | '/model'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/booth'
     | '/copilot'
     | '/demo'
+    | '/failures'
     | '/history'
     | '/live'
     | '/model'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/booth'
     | '/copilot'
     | '/demo'
+    | '/failures'
     | '/history'
     | '/live'
     | '/model'
@@ -166,6 +178,7 @@ export interface RootRouteChildren {
   BoothRoute: typeof BoothRoute
   CopilotRoute: typeof CopilotRoute
   DemoRoute: typeof DemoRoute
+  FailuresRoute: typeof FailuresRoute
   HistoryRoute: typeof HistoryRoute
   LiveRoute: typeof LiveRoute
   ModelRoute: typeof ModelRoute
@@ -217,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/failures': {
+      id: '/failures'
+      path: '/failures'
+      fullPath: '/failures'
+      preLoaderRoute: typeof FailuresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/history': {
       id: '/history'
       path: '/history'
@@ -262,6 +282,7 @@ const rootRouteChildren: RootRouteChildren = {
   BoothRoute: BoothRoute,
   CopilotRoute: CopilotRoute,
   DemoRoute: DemoRoute,
+  FailuresRoute: FailuresRoute,
   HistoryRoute: HistoryRoute,
   LiveRoute: LiveRoute,
   ModelRoute: ModelRoute,

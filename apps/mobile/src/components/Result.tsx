@@ -21,6 +21,9 @@ import { Caution, Glyph, VerdictIcon } from "./Icons";
 import { Button, Card, EnText, Row, SectionTitle, Txt } from "./ui";
 
 const png = (b64: string) => `data:image/png;base64,${b64}`;
+/** A step image from the API (base64) or a remote file (the failure gallery). */
+export type StepSource = StepImage | { key: string; title: string; url: string };
+const stepSrc = (s: StepSource) => ("url" in s ? s.url : png(s.png_base64));
 const verdictColor = (th: Theme, d: string) => (d === "Parasitized" ? th.c.para : th.c.uninf);
 // Spring from tokens (th.spring = ios.spring.default): critically damped, no overshoot; Reduce Motion skips it.
 
@@ -145,12 +148,12 @@ export function QualityWarnings({ result }: { result: AnalysisResult }) {
 }
 
 /** The 8 intermediate images (RULES §5); each opens a native page sheet. */
-export function StepRail({ steps, initialOpen = null }: { steps: StepImage[]; initialOpen?: number | null }) {
+export function StepRail({ steps, initialOpen = null }: { steps: StepSource[]; initialOpen?: number | null }) {
   const { t } = useTranslation();
   const th = useTheme();
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState<number | null>(initialOpen);
-  const ordered = STEP_KEYS.map((k) => steps.find((s) => s.key === k)).filter((s): s is StepImage => !!s);
+  const ordered = STEP_KEYS.map((k) => steps.find((s) => s.key === k)).filter((s): s is StepSource => !!s);
   if (!ordered.length) return <Txt v="subhead" color={th.c.text2}>{t("steps.none")}</Txt>;
   const cur = open === null ? null : ordered[open];
   return (
@@ -164,7 +167,7 @@ export function StepRail({ steps, initialOpen = null }: { steps: StepImage[]; in
             android_ripple={{ color: th.c.ripple }}
             style={({ pressed }) => ({ width: 84, opacity: pressed ? th.opacity.pressed : 1 })}>
             <View style={{ width: 84, height: 84, borderWidth: 1, borderColor: th.c.specimenFrame, alignItems: "center", justifyContent: "center" }}>
-              <Image source={{ uri: png(s.png_base64) }} style={{ width: 82, height: 82 }} resizeMode="contain" />
+              <Image source={{ uri: stepSrc(s) }} style={{ width: 82, height: 82 }} resizeMode="contain" />
             </View>
             <Txt v="caption" color={th.c.onSpecimen} numberOfLines={2} style={{ marginTop: space.sm }}>
               <Txt v="caption" color={th.c.onSpecimenSecondary}>{i + 1} </Txt>{t(`steps.${s.key}.name`)}
@@ -189,7 +192,7 @@ export function StepRail({ steps, initialOpen = null }: { steps: StepImage[]; in
             <Txt v="title2" accessibilityRole="header">{t(`steps.${cur.key}.name`)}</Txt>
             <Txt v="subhead" color={th.c.text2}>{t(`steps.${cur.key}.what`)}</Txt>
             <View style={{ flex: 1, backgroundColor: th.c.specimen, borderRadius: th.radius.well, padding: space.md, alignItems: "center", justifyContent: "center" }}>
-              <Image source={{ uri: png(cur.png_base64) }} style={{ width: "100%", height: "100%" }} resizeMode="contain"
+              <Image source={{ uri: stepSrc(cur) }} style={{ width: "100%", height: "100%" }} resizeMode="contain"
                 accessibilityLabel={t(`steps.${cur.key}.name`)} />
             </View>
             <Txt v="footnote" color={th.c.text2}>{t("steps.serverTitle")} <Txt v="footnote" color={th.c.text2} mono>{isolateLtr(cur.title)}</Txt></Txt>
