@@ -10,7 +10,10 @@ const bundle = readFileSync(process.argv[2], "utf8").match(/src="(\/assets\/inde
 assert.ok(bundle, "Missing app entry");
 async function get(path) {
   const response = await fetch(site + path, {signal: AbortSignal.timeout(15000)});
-  assert.equal(response.status, 200, path);
+  if (response.status !== 200) {
+    const body = (await response.text()).slice(0, 600);
+    assert.fail(`${path} returned ${response.status} (cf-ray ${response.headers.get("cf-ray")}, cf-mitigated ${response.headers.get("cf-mitigated")}): ${body}`);
+  }
   return response;
 }
 for (let i = 0; i < 20; i++) {
