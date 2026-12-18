@@ -53,9 +53,56 @@ jobs:
           uv run --frozen pytest -q ml/tests
           uv run --frozen python scripts/ci/api_without_models.py
 
+  # Backend on the roben server (docs/DECISIONS.md 2026-12-18): the API source goes over SSH to a
+  # key that may only run /opt/plasmolens/deploy.sh, which rebuilds and restarts that project alone.
+  # Models stay on the server (never in git). Runs when backend files change, or on manual dispatch.
+  backend:
+    name: Deploy backend to roben
+    needs: [python]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'AliOmarAbdelhady/PlasmoLens'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: backend-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Find backend changes
+        id: changes
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          paths='^(ml/src/|services/api/|pyproject\.toml$|uv\.lock$|ml/pyproject\.toml$|\.python-version$|\.dockerignore$)'
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qE "$paths"; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "No backend changes; roben is left as it is."
+          fi
+      - name: Send the API source to roben and rebuild
+        if: steps.changes.outputs.deploy == 'true'
+        env:
+          SSH_KEY: ${{ secrets.ROBEN_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.ROBEN_KNOWN_HOSTS }}
+          HOST: ${{ vars.ROBEN_HOST }}
+        run: |
+          test -n "$SSH_KEY" && test -n "$KNOWN_HOSTS" && test -n "$HOST"
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/roben && chmod 600 ~/.ssh/roben
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          trap 'rm -f ~/.ssh/roben' EXIT
+          tar -czf - --exclude=__pycache__ pyproject.toml uv.lock .python-version .dockerignore \
+            ml/pyproject.toml ml/src services/api/pyproject.toml services/api/Dockerfile services/api/src |
+            ssh -i ~/.ssh/roben -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes "root@$HOST"
+
   deploy:
     name: Release verified site
-    needs: [clients, python]
+    needs: [clients, python, backend]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'AliOmarAbdelhady/PlasmoLens'
     environment:
       name: production

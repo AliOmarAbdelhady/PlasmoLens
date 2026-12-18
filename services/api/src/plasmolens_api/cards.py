@@ -25,7 +25,7 @@ PNG: dict[int | str, dict[str, Any]] = {
 
 
 def site() -> str:
-    origin = os.environ.get("PUBLIC_SITE_URL", "http://127.0.0.1:5173").rstrip("/")
+    origin = os.environ.get("PUBLIC_SITE_URL", "https://plasmolens.pages.dev").rstrip("/")
     url = urlsplit(origin)
     if (
         url.scheme not in {"http", "https"}
