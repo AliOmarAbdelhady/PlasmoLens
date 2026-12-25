@@ -1,0 +1,9 @@
+Launch-screen art, rendered from the website mark (apps/web/public/logo-mark.svg) without its
+navy tile. The mark is 100 x 120 dp/pt on every platform (same as src/components/Intro.tsx).
+
+  mark.svg          the mark, cropped to its bounds (viewBox 116 86 282 340)
+  android-icon.svg  the mark centred on a 288 dp canvas (Android 12+ splash icon rules)
+
+Regenerate:
+  for d in mdpi:288 hdpi:432 xhdpi:576 xxhdpi:864 xxxhdpi:1152; do rsvg-convert -w ${d#*:} -h ${d#*:} -o android-${d%:*}.png android-icon.svg; done
+  for s in 1 2 3; do rsvg-convert -w $((100*s)) -h $((120*s)) --keep-aspect-ratio -o ios@${s}x.png mark.svg; done

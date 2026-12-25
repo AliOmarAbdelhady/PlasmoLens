@@ -1,0 +1,15 @@
+PASS 594 x 841 mm, portrait, 1 page
+PASS all fonts embedded
+PASS names, headings and evaluation
+PASS 90 dpi QR 1  https://plasmolens.pages.dev/studio?tool=microscope
+PASS 90 dpi QR 2  https://plasmolens.pages.dev/studio?tool=replay
+PASS 90 dpi QR 3  https://plasmolens.pages.dev/live
+PASS 90 dpi QR 4  https://plasmolens.pages.dev/
+PASS 150 dpi QR 1  https://plasmolens.pages.dev/studio?tool=microscope
+PASS 150 dpi QR 2  https://plasmolens.pages.dev/studio?tool=replay
+PASS 150 dpi QR 3  https://plasmolens.pages.dev/live
+PASS 150 dpi QR 4  https://plasmolens.pages.dev/
+PASS 300 dpi QR 1  https://plasmolens.pages.dev/studio?tool=microscope
+PASS 300 dpi QR 2  https://plasmolens.pages.dev/studio?tool=replay
+PASS 300 dpi QR 3  https://plasmolens.pages.dev/live
+PASS 300 dpi QR 4  https://plasmolens.pages.dev/

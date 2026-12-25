@@ -83,11 +83,13 @@ apps/web/playwright-report/
 *.pem
 *.xcarchive/
 
-# Public branch excludes Markdown, including local development instructions.
+# Public branch excludes Markdown except the root README.md and AGENTS.md.
 *.[mM][dD]
 *.[mM][dD][xX]
 *.markdown
 *.mdown
+!/README.md
+!/AGENTS.md
 
 # Failure gallery: 13 misclassified TEST cells + saved reasons (regenerate with ml/scripts/build_failures.py)
 apps/web/public/failures/

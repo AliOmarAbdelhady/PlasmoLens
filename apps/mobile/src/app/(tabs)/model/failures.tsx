@@ -2,9 +2,10 @@
 // https://reactnative.dev/docs/images#network-images — remote images need explicit dimensions.
 import { failureConfidence, featureValue, num, pct, sortFailures, type FailureItem } from "@plasmolens/domain";
 import { useQuery } from "@tanstack/react-query";
-import { router, Stack, useLocalSearchParams } from "expo-router";
+import { router, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Image, Pressable, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, BackHandler, Image, Pressable, useWindowDimensions, View } from "react-native";
 import { Caution, Disclosure, VerdictIcon } from "@/components/Icons";
 import { StepRail } from "@/components/Result";
 import { Button, Card, Disclaimer, EnText, Row, Screen, SectionTitle, Txt } from "@/components/ui";
@@ -111,6 +112,16 @@ export default function Failures() {
   const q = useQuery({ queryKey: ["failures"], queryFn: loadFailures, staleTime: Infinity });
   const items = sortFailures(q.data?.items ?? []);
   const open = items.find((x) => x.file === cell);
+  // Android system back on a cell returns to the list (the cell is a param, not a pushed screen).
+  const hasOpen = !!open;
+  useFocusEffect(useCallback(() => {
+    if (!hasOpen) return;
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      router.setParams({ cell: "" });
+      return true;
+    });
+    return () => sub.remove();
+  }, [hasOpen]));
   return (
     <>
       <Stack.Screen options={{ title: t("failures.short") }} />

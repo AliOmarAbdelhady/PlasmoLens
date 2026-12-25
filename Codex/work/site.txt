@@ -1,0 +1,156 @@
+home 200 https://plasmolens.pages.dev/ Skip to content
+PlasmoLens
+العربية
+One red blood cell. Is the malaria parasite inside?
+
+PlasmoLens looks for the dark-purple parasite with classical image processing and a Random Forest — no neural networks — and shows you every step it took.
+
+Analyse a cell
+Try a demo cell
+All features
+Chat with Copilot
+Live competition
+Open the booth
+PlasmoLens
+Giemsa · thin film · training cell
+Every step, shown
+
+No black box: the
+scope 200 https://plasmolens.pages.dev/studio?tool=microscope Skip to content
+PlasmoLens
+العربية
+Virtual microscope
+
+Magnify a cell, adjust focus and light, or compare the original with a colour channel or mask.
+
+All features
+Chat with Copilot
+Try a training example
+Analyse a cell
+
+Not a medical diagnosis. PlasmoLens is a university project that classifies single cell images. Do not use it to diagnose, treat or rule out malaria.
+
+Classical image processing (OpenCV, scikit-image
+Skip to content
+PlasmoLens
+العربية
+Virtual microscope
+
+Magnify a cell, adjust focus and light, or compare the original with a colour channel or mask.
+
+All features
+Chat with Copilot
+C115P76ThinF_IMG_20150930_162315_cell_256.png
+Change cell
+Viewing layer
+Enhanced
+Illumination
+100%
+Defocus
+0
+Full view
+Split
+Lens
+1×
+2×
+4×
+8×
+
+Pinch to zoom and drag to pan. The original stays on the left in split view. Drag the lens to inspect a detail.
+
+←
+↑
+↓
+→
+Reset view
+
+Focus and light affect the preview only. The score stays unchanged.
+
+Not a medical diagnosis. PlasmoLens is a university project that classifies single cell images. Do not use it to diagnose, treat or rule out malaria.
+
+Cl
+rewind 200 https://plasmolens.pages.dev/studio?tool=replay Skip to content
+PlasmoLens
+العربية
+AI Rewind
+
+Play or pause the processing steps to follow an image from the original cell to the prediction.
+
+All features
+Chat with Copilot
+Try a training example
+Analyse a cell
+
+Not a medical diagnosis. PlasmoLens is a university project that classifies single cell images. Do not use it to diagnose, treat or rule out malaria.
+
+Classical image processing (OpenCV, scikit-image) and a 
+Skip to content
+PlasmoLens
+العربية
+AI Rewind
+
+Play or pause the processing steps to follow an image from the original cell to the prediction.
+
+All features
+Chat with Copilot
+C115P76ThinF_IMG_20150930_162315_cell_256.png
+Change cell
+
+1 / 10
+
+Original
+
+The image exactly as uploaded.
+
+112 × 124 pixels
+
+0:00 / 0:20
+Playback speed
+1×
+Repeat
+
+Not a medical diagnosis. PlasmoLens is a university project that classifies single cell images. Do not use it to diagnose, treat or rule out malaria.
+
+Classical image processing (OpenCV, scikit-image) and a scikit-learn Random Forest. No neural networks. Your images are analysed and not stored on the server.
+
+Show tips again
+Analyse
+Batch
+
+live 200 https://plasmolens.pages.dev/live Skip to content
+PlasmoLens
+العربية
+PlasmoLens Live
+
+Five cells, one point per correct answer. Everyone sees the same cell and the host reveals the results.
+
+Join a game
+Room code
+Nickname
+
+Choose a nickname everyone in the room can see.
+
+Join a game
+Host a game
+
+Show the QR code on a shared screen. You control when each cell appears and when voting closes.
+
+Host a game
+
+Not a medical diagnosis. PlasmoLens is a univer
+error 200 https://plasmolens.pages.dev/failures?cell=C118P79ThinF_IMG_20151002_110834_cell_137.png Skip to content
+PlasmoLens
+العربية
+Where the model failed
+
+13 of the 188 test cells the model got wrong, up to two of each failure type. Each one shows the 8 pipeline steps, the values that misled the model and the reason.
+
+All failure cases
+
+Failure type
+
+Missed: spot too small or faint
+
+A spot was found, but it was small or pale, so its measurements looked like a healthy cell’s.
+
+Truth: Parasitized · Model said: Un

@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlasmoLens · Technical discussion</title>
+<!--
+  PlasmoLens technical discussion deck. One static file, no build step, no libraries.
+  Theme: the shared design tokens (packages/tokens/dist/tokens.css) used by the
+  website, the mobile app and the PDF report. Open it in a browser from this folder:
+  figures load from ../../ml/outputs/figures and fonts from ../../apps/web/public/fonts.
+  Keys: ← → / Space (move), Home / End, T (light/dark), F (full screen).
+-->
+<style>
+@font-face { font-family: "Inter"; src: url("../../apps/web/public/fonts/Inter-Regular.ttf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../../apps/web/public/fonts/Inter-SemiBold.ttf"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../../apps/web/public/fonts/Inter-Bold.ttf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../../apps/web/public/fonts/IBMPlexMono-Regular.ttf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../../apps/web/public/fonts/IBMPlexMono-SemiBold.ttf"); font-weight: 600; font-display: swap; }
+
+/* Tokens copied from packages/tokens/dist/tokens.css (light + dark "sub-stage"). */
+:root {
+  --ground: #E6F0EE; --shell: #13344A; --on-shell: #FFFFFF; --on-shell-2: #B9CCD6;
+  --elevated: #FFFFFF; --text: #0E222E; --text-2: #3F5866; --rule: #C3D2D0;
+  --accent: #0A6970; --on-accent: #FFFFFF; --para: #B24008; --uninf: #155B8A;
+  --warn: #845400; --warn-wash: #FBF3DE; --tonal: #D7E9E8; --on-tonal: #08545A; --track: #D5E2E0;
+  --specimen: #000000; --logo-cell: #D9A0AA; --logo-ring: #56167A; --logo-glass: #42CBD2;
+  --glass-tint: rgb(236 246 245 / 0.88);
+  --font-sans: "SF Pro", -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --r-card: 22px; --r-well: 14px; --r-ctl: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 1px 0 rgb(19 52 74 / 0.06), 0 8px 24px rgb(19 52 74 / 0.10);
+  --dur: 560ms;
+}
+[data-theme="dark"] {
+  --ground: #0B161A; --shell: #10252C; --on-shell: #ECF4F5; --on-shell-2: #94B0B8;
+  --elevated: #132229; --text: #ECF4F5; --text-2: #94B0B8; --rule: #2A3D44;
+  --accent: #42CBD2; --on-accent: #0B161A; --para: #F59449; --uninf: #65B5F0;
+  --warn: #ECC34E; --warn-wash: #261E0B; --tonal: #17343A; --on-tonal: #9FE3E7; --track: #1C3038;
+  --glass-tint: rgb(16 37 44 / 0.82);
+  --shadow-card: 0 1px 0 rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-sans); color: var(--text); background: var(--ground);
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+  overflow: hidden; transition: background-color 400ms var(--ease), color 400ms var(--ease);
+}
+code, .mono { font-family: var(--font-mono); }
+
+/* 16:9 stage, scaled to fit the window */
+#viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+#stage { position: relative; width: 1280px; height: 720px; transform-origin: center; }
+
+.slide {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateX(48px) scale(0.985);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility 0s linear var(--dur);
+}
+.slide.active { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition-delay: 0s; }
+.slide.past { transform: translateX(-48px) scale(0.985); }
+
+/* Header band: the website's shell */
+.band {
+  height: 64px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 48px;
+  background: var(--shell); color: var(--on-shell);
+}
+.band svg { width: 30px; height: 30px; border-radius: 8px; }
+.band .sec { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-shell-2); }
+.band .num { margin-left: auto; font-family: var(--font-mono); font-size: 13px; color: var(--on-shell-2); }
+.body { flex: 1; padding: 34px 48px 72px; display: flex; flex-direction: column; gap: 22px; min-height: 0; }
+
+h1 { font-size: 52px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+h2 { font-size: 34px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; }
+h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
+p, li { font-size: 19px; line-height: 1.45; }
+.lead { font-size: 21px; color: var(--text-2); max-width: 980px; }
+.small { font-size: 15px; color: var(--text-2); }
+ul.clean { list-style: none; display: grid; gap: 10px; }
+ul.clean li { padding-left: 22px; position: relative; }
+ul.clean li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+.grid { display: grid; gap: 18px; }
+.g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: var(--elevated); border-radius: var(--r-card); padding: 20px 22px; box-shadow: var(--shadow-card); }
+.card h3 { margin-bottom: 8px; }
+.card p, .card li { font-size: 17px; }
+
+/* File reference chip */
+.file {
+  display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 13px;
+  padding: 3px 9px; border-radius: 8px; background: var(--tonal); color: var(--on-tonal); white-space: nowrap;
+}
+.file::before { content: ""; width: 10px; height: 12px; border: 1.5px solid currentColor; border-radius: 2px; opacity: 0.8; }
+.files { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* "Is this the best approach?" answer card */
+.qa {
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center;
+  background: var(--elevated); border-radius: var(--r-card); padding: 16px 22px; box-shadow: var(--shadow-card);
+  border-left: 5px solid var(--accent);
+}
+.qa .q { grid-column: 1 / -1; font-size: 15px; color: var(--text-2); font-weight: 600; }
+.qa .yes {
+  font-weight: 700; font-size: 17px; color: var(--on-accent); background: var(--accent);
+  padding: 4px 14px; border-radius: 999px;
+}
+.qa .why { font-size: 18px; }
+.slide.active .qa .yes { animation: pop 520ms var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms + 380ms); }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Stagger entrance for marked children */
+[data-a] { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+.slide.active [data-a] { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 75ms + 140ms); }
+
+/* Big numbers */
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-family: var(--font-mono); font-size: 40px; font-weight: 600; letter-spacing: -0.02em; color: var(--accent); }
+.stat span { font-size: 15px; color: var(--text-2); }
+
+/* Title slide */
+.title { background: var(--shell); color: var(--on-shell); justify-content: center; padding: 0 96px; gap: 26px; }
+.title .row { display: flex; align-items: center; gap: 40px; }
+.title .logo { width: 190px; height: 190px; border-radius: 44px; flex: none; box-shadow: 0 18px 48px rgb(0 0 0 / 0.35); }
+.title p { color: var(--on-shell-2); font-size: 22px; }
+.title .tags { display: flex; gap: 10px; flex-wrap: wrap; }
+.title .tag { font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.25); color: var(--on-shell); }
+.logo .ring { stroke-dasharray: 290; stroke-dashoffset: 290; }
+.logo .bead { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.slide.active .logo .ring { animation: draw 1100ms var(--ease) 350ms forwards; }
+.slide.active .logo .bead { animation: bead 600ms var(--ease) 1150ms forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes bead { to { transform: scale(1); } }
+
+/* Pipeline flow */
+.flow { display: flex; align-items: stretch; gap: 0; }
+.node {
+  flex: 1; position: relative; text-align: center; padding: 12px 6px; border-radius: var(--r-well);
+  background: var(--elevated); box-shadow: var(--shadow-card); font-size: 14px; font-weight: 600;
+}
+.node small { display: block; font-weight: 400; color: var(--text-2); font-size: 12px; margin-top: 3px; }
+.node.ml { background: var(--shell); color: var(--on-shell); }
+.node.ml small { color: var(--on-shell-2); }
+.arrow { width: 18px; flex: none; display: grid; place-items: center; color: var(--text-2); font-size: 14px; }
+.slide.active .node { animation: light 700ms var(--ease) both; animation-delay: calc(var(--i) * 110ms + 200ms); }
+@keyframes light { 0% { opacity: 0; transform: translateY(10px); } 60% { box-shadow: 0 0 0 3px var(--accent); } 100% { opacity: 1; transform: none; } }
+
+/* Specimen figures stay on black, never on glass (design rule) */
+.fig { background: var(--specimen); border-radius: var(--r-well); overflow: hidden; position: relative; }
+.fig img { display: block; width: 100%; height: auto; }
+.fig.reveal img { clip-path: inset(0 100% 0 0); }
+.slide.active .fig.reveal img { animation: wipe 1600ms var(--ease) 900ms forwards; }
+@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+.fig .missing { display: none; color: #B5C8CB; font-size: 14px; padding: 18px; font-family: var(--font-mono); }
+.fig.broken img { display: none; } .fig.broken .missing { display: block; }
+.figcap { font-size: 13px; color: var(--text-2); margin-top: 6px; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); font-weight: 600; padding: 0 10px 8px; }
+td { padding: 9px 10px; border-top: 1px solid var(--rule); vertical-align: top; }
+td:first-child { white-space: nowrap; }
+td.ok { color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+/* Bar chart */
+.bars { display: grid; gap: 7px; }
+.bar { display: grid; grid-template-columns: 230px 1fr 70px; align-items: center; gap: 12px; font-size: 15px; }
+.bar .track { height: 18px; background: var(--track); border-radius: 6px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--text-2); opacity: 0.55; border-radius: 6px; transform-origin: left; transform: scaleX(0); }
+.bar.pick .fill { background: var(--accent); opacity: 1; }
+.bar.pick { font-weight: 700; }
+.bar .v { font-family: var(--font-mono); text-align: right; }
+.slide.active .bar .fill { transform: scaleX(var(--w)); transition: transform 1000ms var(--ease); transition-delay: calc(var(--i) * 80ms + 300ms); }
+
+/* Confusion matrix */
+.cm { display: grid; grid-template-columns: 120px 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 8px; }
+.cm .h { font-size: 13px; color: var(--text-2); display: grid; place-items: center; text-align: center; font-weight: 600; }
+.cm .c { border-radius: var(--r-well); display: grid; place-items: center; padding: 16px; text-align: center; }
+.cm .c b { font-family: var(--font-mono); font-size: 34px; display: block; }
+.cm .c span { font-size: 13px; }
+.cm .good { background: var(--tonal); color: var(--on-tonal); }
+.cm .bad { background: var(--warn-wash); color: var(--warn); }
+.slide.active .cm .c { animation: pop 560ms var(--ease) both; animation-delay: calc(var(--i) * 90ms + 300ms); }
+
+.pill { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+.pill.para { color: var(--para); border: 1.5px solid var(--para); }
+.pill.uninf { color: var(--uninf); border: 1.5px solid var(--uninf); }
+
+/* Controls (frosted glass chrome, like the website toolbars) */
+#chrome {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; gap: 6px; padding: 6px;
+  background: var(--glass-tint); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid rgb(255 255 255 / 0.4); border-radius: 999px; box-shadow: var(--shadow-card);
+  opacity: 0.35; transition: opacity 300ms var(--ease);
+}
+#chrome:hover, #chrome:focus-within { opacity: 1; }
+#chrome button {
+  font: 600 14px var(--font-sans); color: var(--text); background: transparent; border: 0; cursor: pointer;
+  min-width: 40px; height: 36px; border-radius: 999px; padding: 0 12px; transition: transform 100ms var(--ease), background 200ms;
+}
+#chrome button:hover { background: var(--tonal); }
+#chrome button:active { transform: scale(0.97); }
+#chrome .count { font-family: var(--font-mono); font-size: 13px; color: var(--text-2); padding: 0 6px; }
+#progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--accent); z-index: 11; transition: width var(--dur) var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.past { transform: none !important; }
+  [data-a] { transform: none !important; }
+  .slide.active .node, .slide.active .cm .c, .slide.active .qa .yes { animation: none; }
+  .fig.reveal img { clip-path: none; } .slide.active .fig.reveal img { animation: none; }
+  .logo .ring { stroke-dashoffset: 0; } .logo .bead { transform: none; }
+  .slide.active .logo .ring, .slide.active .logo .bead { animation: none; }
+  .bar .fill { transform: scaleX(var(--w)); }
+}
+/* ?still: no motion (screenshots, checking layout) */
+.still *, .still *::before { transition: none !important; animation: none !important; }
+.still [data-a] { opacity: 1; transform: none; }
+.still .fig.reveal img { clip-path: none; } .still .bar .fill { transform: scaleX(var(--w)); }
+.still .logo .ring { stroke-dashoffset: 0; } .still .logo .bead { transform: none; }
+@media print {
+  body { overflow: visible; } #chrome, #progress { display: none; }
+  #viewport { position: static; display: block; } #stage { transform: none !important; height: auto; }
+  .slide { position: relative; opacity: 1; visibility: visible; transform: none; height: 720px; break-after: page; }
+  [data-a] { opacity: 1; transform: none; } .fig.reveal img { clip-path: none; } .bar .fill { transform: scaleX(var(--w)); }
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+<!-- Logo symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 512 512">
+    <rect width="512" height="512" fill="#13344A"/>
+    <circle cx="278" cy="206" r="120" fill="#FFFFFF"/><circle cx="278" cy="206" r="102" fill="#D9A0AA"/>
+    <circle cx="290" cy="206" r="46" fill="none" stroke="#56167A" stroke-width="18"/><circle cx="323" cy="173" r="24" fill="#56167A"/>
+    <rect x="116" y="86" width="76" height="340" rx="22" fill="#42CBD2"/>
+    <path d="M 116 336 H 192 V 404 A 22 22 0 0 1 170 426 H 138 A 22 22 0 0 1 116 404 Z" fill="#FFFFFF"/>
+    <rect x="116" y="330" width="76" height="8" fill="#13344A"/>
+  </symbol>
+</svg>
+
+<!-- 1 · Title -->
+<section class="slide title" data-title="Title">
+  <div class="row">
+    <svg class="logo" viewBox="0 0 512 512" role="img" aria-label="PlasmoLens logo">
+      <rect width="512" height="512" fill="#13344A"/>
+      <circle cx="278" cy="206" r="120" fill="#FFFFFF"/><circle cx="278" cy="206" r="102" fill="#D9A0AA"/>
+      <circle class="ring" cx="290" cy="206" r="46" fill="none" stroke="#56167A" stroke-width="18"/>
+      <circle class="bead" cx="323" cy="173" r="24" fill="#56167A"/>
+      <rect x="116" y="86" width="76" height="340" rx="22" fill="#42CBD2"/>
+      <path d="M 116 336 H 192 V 404 A 22 22 0 0 1 170 426 H 138 A 22 22 0 0 1 116 404 Z" fill="#FFFFFF"/>
+      <rect x="116" y="330" width="76" height="8" fill="#13344A"/>
+    </svg>
+    <div style="display:grid;gap:14px">
+      <h1 data-a style="--i:0">PlasmoLens</h1>
+      <p data-a style="--i:1">Is this red blood cell infected with malaria?<br>Classical image processing + simple machine learning.</p>
+    </div>
+  </div>
+  <div class="tags" data-a style="--i:3">
+    <span class="tag">No deep learning</span><span class="tag">OpenCV · scikit-image · scikit-learn</span>
+    <span class="tag">88 hand-made features</span><span class="tag">96.6% on unseen patients</span>
+  </div>
+  <p class="small" data-a style="--i:4;color:var(--on-shell-2)">Technical discussion · AI, image processing and data only</p>
+</section>
+
+<!-- 2 · Problem and data -->
+<section class="slide" data-title="Problem and data">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">1 · Problem and data</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">One cell in, one answer out</h2>
+    <p class="lead" data-a style="--i:1">Input: one image of one red blood cell. Output: <span class="pill para">Parasitized</span> or <span class="pill uninf">Uninfected</span>, plus the reason. We must also show the cells we got wrong and explain why.</p>
+    <div class="grid g4">
+      <div class="card stat" data-a style="--i:2"><b>27,558</b><span>cell images (NIH / Kaggle)</span></div>
+      <div class="card stat" data-a style="--i:3"><b>2</b><span>classes, about 50 / 50</span></div>
+      <div class="card stat" data-a style="--i:4"><b>200</b><span>patients (from the file names)</span></div>
+      <div class="card stat" data-a style="--i:5"><b>0</b><span>duplicates (SHA-256 check)</span></div>
+    </div>
+    <ul class="clean" data-a style="--i:6">
+      <li>Labels come <b>only</b> from the folder name. We never change the raw data.</li>
+      <li>Raw images are never committed to git.</li>
+    </ul>
+    <div class="files" data-a style="--i:7"><span class="file">ml/src/plasmolens/data.py</span><span class="file">ml/data/ (git-ignored)</span></div>
+  </div>
+</section>
+
+<!-- 3 · How we worked -->
+<section class="slide" data-title="How we worked">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">2 · How we worked</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">Rules first, then research, then code, then review</h2>
+    <div class="grid g3">
+      <div class="card" data-a style="--i:1"><h3>1 · Rules</h3><p>A written contract: what is allowed and what is banned.</p><div class="files" style="margin-top:10px"><span class="file">ml/tools/check_banned.py</span></div></div>
+      <div class="card" data-a style="--i:2"><h3>2 · Research</h3><p>Every step needs 2+ trusted sources (docs, papers). Cited in the code.</p><div class="files" style="margin-top:10px"><span class="file">pipeline.py (top)</span><span class="file">data.py (top)</span></div></div>
+      <div class="card" data-a style="--i:3"><h3>3 · Review</h3><p>After each step, an independent reviewer runs the tests and checks the rules.</p><div class="files" style="margin-top:10px"><span class="file">ml/tests/</span></div></div>
+    </div>
+    <div class="card" data-a style="--i:5">
+      <h3>Phases</h3>
+      <p>0 Setup → 1 Split + pilot (500 images) → 2 Segmentation + features → 3 Models + one test run → 3b Failure analysis → 4 Notebook, CSV, PDF report</p>
+    </div>
+    <div class="qa" data-a style="--i:6"><span class="q">Is this the best way to work?</span><span class="yes">Yes</span><span class="why">Each choice has a source, an owner and a test, so we can defend every number.</span></div>
+  </div>
+</section>
+
+<!-- 4 · How we kept the rules -->
+<section class="slide" data-title="Keeping the rules">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">3 · How we kept the rules</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">Every rule has a check, not just a promise</h2>
+    <table data-a style="--i:1">
+      <thead><tr><th>Rule</th><th>What it says</th><th>How we prove it</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><b>R1–R3</b></td><td>No deep learning, no pretrained models, no DL libraries</td><td><span class="file">ml/tools/check_banned.py</span> scans every .py / .ipynb and installed packages</td><td class="ok">✓ kept</td></tr>
+        <tr><td><b>R4</b></td><td>No raw pixels into the model</td><td>Model input = 88 numbers per cell in <span class="file">features.csv</span></td><td class="ok">✓ kept</td></tr>
+        <tr><td><b>R5–R6</b></td><td>scikit-learn only; SVM and Random Forest required</td><td>All 6 allowed models trained in <span class="file">ml/src/plasmolens/model.py</span></td><td class="ok">✓ kept</td></tr>
+        <tr><td><b>R7</b></td><td>Test set is used once, at the end</td><td><span class="file">split.csv</span> made first; <span class="file">TEST_EVALUATED.lock</span> blocks a 2nd run</td><td class="ok">✓ kept</td></tr>
+        <tr><td><b>§3</b></td><td>Only OpenCV, scikit-image, NumPy, SciPy, pandas, Matplotlib, scikit-learn</td><td>Same checker also bans other image libraries (PIL, imageio); run by <span class="file">ml/tests/test_rules.py</span></td><td class="ok">✓ kept</td></tr>
+        <tr><td><b>§5</b></td><td>Fixed pipeline order; show every intermediate image</td><td>One function per step; each returns its image</td><td class="ok">✓ kept</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5 · Data split -->
+<section class="slide" data-title="Data split">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">4 · Data split</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">Split by patient, before anything else</h2>
+    <div class="grid g2" style="align-items:start">
+      <div style="display:grid;gap:16px">
+        <div class="card" data-a style="--i:1">
+          <h3>Train · 80%</h3>
+          <p><b class="mono">22,003</b> cells · <b class="mono">159</b> patients<br>Used for tuning, 5-fold patient-grouped cross-validation, and training.</p>
+        </div>
+        <div class="card" data-a style="--i:2;border-left:5px solid var(--para)">
+          <h3>Test · 20% (locked)</h3>
+          <p><b class="mono">5,555</b> cells · <b class="mono">41</b> other patients<br>Opened once, with the final frozen model.</p>
+        </div>
+      </div>
+      <div class="card" data-a style="--i:3">
+        <h3>How</h3>
+        <ul class="clean">
+          <li><code>StratifiedGroupKFold</code>, group = patient, seed 42</li>
+          <li>A patient is in train <b>or</b> test, never both</li>
+          <li>Tests check for leaks on every run</li>
+        </ul>
+        <div class="files" style="margin-top:14px"><span class="file">ml/outputs/split.csv</span><span class="file">data.py: make_split()</span><span class="file">ml/tests/test_data.py</span></div>
+      </div>
+    </div>
+    <div class="qa" data-a style="--i:4"><span class="q">Is a patient-grouped split the best approach?</span><span class="yes">Yes</span><span class="why">Cells from one patient look alike, so a random split leaks and gives fake-high accuracy.</span></div>
+  </div>
+</section>
+
+<!-- 6 · Pipeline overview -->
+<section class="slide" data-title="Pipeline">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">5 · The pipeline</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">Seven image steps, then features, then a decision</h2>
+    <div class="flow">
+      <div class="node" style="--i:0">Raw<small>BGR image</small></div><div class="arrow">›</div>
+      <div class="node" style="--i:1">Enhance<small>Gray World</small></div><div class="arrow">›</div>
+      <div class="node" style="--i:2">Cell mask<small>Otsu</small></div><div class="arrow">›</div>
+      <div class="node" style="--i:3">Erode<small>5 px ellipse</small></div><div class="arrow">›</div>
+      <div class="node" style="--i:4">Purple mask<small>LAB, in cell</small></div><div class="arrow">›</div>
+      <div class="node" style="--i:5">Opening<small>3 × 3</small></div><div class="arrow">›</div>
+      <div class="node" style="--i:6">Spots<small>components</small></div><div class="arrow">›</div>
+      <div class="node ml" style="--i:7">Features<small>88 numbers</small></div><div class="arrow">›</div>
+      <div class="node ml" style="--i:8">Forest<small>decision</small></div>
+    </div>
+    <div data-a style="--i:3">
+      <div class="fig reveal"><img src="../../ml/outputs/figures/pilot/Parasitized_1.png" alt="The 8 intermediate images for one parasitized cell" onerror="this.parentNode.classList.add('broken')"><div class="missing">Figure is local only (git-ignored). Make it with: uv run python ml/scripts/pilot.py</div></div>
+      <p class="figcap">A real parasitized training cell: original → enhanced → cell mask → eroded → purple → opened → edges → 2 labelled spots.</p>
+    </div>
+    <div class="files" data-a style="--i:4"><span class="file">ml/src/plasmolens/pipeline.py: run()</span><span class="file">ml/src/plasmolens/features.py: extract()</span><span class="file">ml/notebooks/plasmolens.ipynb</span></div>
+  </div>
+</section>
+
+<!-- 7 · Enhance + cell mask -->
+<section class="slide" data-title="Enhancement and cell mask">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">6 · Image processing · steps 1–3</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">Fix the colour, then find the cell</h2>
+    <div class="grid g3">
+      <div class="card" data-a style="--i:1"><h3>Enhance · Gray World</h3><p>Scale each colour channel so all channel means are equal. Removes the colour cast of each slide.</p><div class="files" style="margin-top:10px"><span class="file">pipeline.py:81</span></div></div>
+      <div class="card" data-a style="--i:2"><h3>Cell mask · Otsu</h3><p>Cell vs black background. Keep the largest blob and fill its holes.</p><div class="files" style="margin-top:10px"><span class="file">pipeline.py:94</span></div></div>
+      <div class="card" data-a style="--i:3"><h3>Erode a little</h3><p>5 px elliptical erosion removes the dark cell border, so it is not taken as a parasite.</p><div class="files" style="margin-top:10px"><span class="file">pipeline.py:105</span></div></div>
+    </div>
+    <div class="qa" data-a style="--i:4"><span class="q">Is Gray World the best enhancement here?</span><span class="yes">Yes</span><span class="why">Slides are stained differently; one simple gain per channel fixes that with no learning.</span></div>
+    <div class="qa" data-a style="--i:5"><span class="q">Is Otsu the best threshold for the cell?</span><span class="yes">Yes</span><span class="why">Black background vs bright cell gives two clear peaks, which is exactly what Otsu splits.</span></div>
+  </div>
+</section>
+
+<!-- 8 · Parasite spots -->
+<section class="slide" data-title="Parasite spots">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">7 · Image processing · steps 4–6</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">Find dark purple spots inside the cell</h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="card" data-a style="--i:1">
+        <h3>Purple mask in LAB, compared to the cell itself</h3>
+        <p style="margin-bottom:10px">A pixel is a parasite candidate if it is, versus the cell's own median:</p>
+        <ul class="clean">
+          <li><b>darker</b>: <code>L* &lt; median − 3·MAD</code></li>
+          <li><b>bluer</b>: <code>b* &lt; median − 1·MAD</code></li>
+          <li><b>more magenta</b>: <code>a* &gt; median + 3·MAD</code></li>
+        </ul>
+        <div class="files" style="margin-top:12px"><span class="file">pipeline.py:123 purple_mask()</span></div>
+      </div>
+      <div class="card" data-a style="--i:2">
+        <h3>Clean and count</h3>
+        <ul class="clean">
+          <li>Opening (3 × 3 ellipse) removes tiny noise</li>
+          <li>Connected components; drop spots &lt; 8 px</li>
+          <li>Settings tuned on <b>4,000 train cells</b>, patient-grouped CV</li>
+        </ul>
+        <div class="files" style="margin-top:12px"><span class="file">pipeline.py:143, :148</span><span class="file">ml/outputs/tuning/best_config.json</span></div>
+      </div>
+    </div>
+    <div class="qa" data-a style="--i:3"><span class="q">Is a cell-relative LAB threshold the best approach?</span><span class="yes">Yes</span><span class="why">LAB splits darkness from colour, and comparing to each cell's median adapts to stain changes.</span></div>
+    <div class="qa" data-a style="--i:4"><span class="q">Is opening + connected components the best clean-up?</span><span class="yes">Yes</span><span class="why">Opening removes specks but keeps real spots; components let us count and measure each spot.</span></div>
+  </div>
+</section>
+
+<!-- 9 · Features -->
+<section class="slide" data-title="Features">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">8 · Features</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">88 numbers we compute ourselves, never pixels</h2>
+    <div class="grid g3">
+      <div class="card" data-a style="--i:1"><h3>Spots · 10</h3><p><code>n_spots</code>, <code>spot_area_ratio</code>, <code>largest_spot_area</code>, spot colour contrast, shape, border share</p></div>
+      <div class="card" data-a style="--i:2"><h3>Colour · 20</h3><p><code>mean_&lt;ch&gt;</code>, <code>std_&lt;ch&gt;</code> in BGR, HSV, LAB inside the cell mask; circular hue</p></div>
+      <div class="card" data-a style="--i:3"><h3>Colour histograms · 24</h3><p><code>hist_lab_&lt;ch&gt;_&lt;bin&gt;</code>: 8 bins each for L*, a*, b* inside the cell</p></div>
+      <div class="card" data-a style="--i:4"><h3>Darkness · 14</h3><p><code>darkest_value</code>, 5/50/95 percentiles, green attenuation</p></div>
+      <div class="card" data-a style="--i:5"><h3>Texture · 16</h3><p>Canny edge density, GLCM (5), uniform LBP (10)</p></div>
+      <div class="card" data-a style="--i:6"><h3>Cell shape and size · 4</h3><p>Area, eccentricity, solidity, circularity</p></div>
+    </div>
+    <div class="files" data-a style="--i:7"><span class="file">ml/outputs/features/features.csv (27,558 rows)</span><span class="file">ml/report/PlasmoLens_report.pdf (feature table)</span><span class="file">features.py:186</span></div>
+    <div class="qa" data-a style="--i:8"><span class="q">Are hand-made features the best approach?</span><span class="yes">Yes</span><span class="why">They describe exactly what a doctor looks for (purple spots) and every value can be explained.</span></div>
+  </div>
+</section>
+
+<!-- 10 · Models -->
+<section class="slide" data-title="Model choice">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">9 · Machine learning</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">8 candidates, compared on training patients only</h2>
+    <div class="grid" style="grid-template-columns: 1.35fr 1fr; align-items:start">
+      <div class="card" data-a style="--i:1">
+        <div class="bars">
+          <div class="bar" style="--i:0;--w:0.853"><span>Stacking (SVM+RF+kNN → LR)</span><div class="track"><div class="fill"></div></div><span class="v">95.97</span></div>
+          <div class="bar pick" style="--i:1;--w:0.851"><span>Random Forest ★</span><div class="track"><div class="fill"></div></div><span class="v">95.96</span></div>
+          <div class="bar" style="--i:2;--w:0.850"><span>Soft voting (SVM+RF)</span><div class="track"><div class="fill"></div></div><span class="v">95.95</span></div>
+          <div class="bar" style="--i:3;--w:0.819"><span>SVM (RBF) · required</span><div class="track"><div class="fill"></div></div><span class="v">95.73</span></div>
+          <div class="bar" style="--i:4;--w:0.760"><span>Logistic Regression</span><div class="track"><div class="fill"></div></div><span class="v">95.32</span></div>
+          <div class="bar" style="--i:5;--w:0.719"><span>Decision Tree</span><div class="track"><div class="fill"></div></div><span class="v">95.03</span></div>
+          <div class="bar" style="--i:6;--w:0.704"><span>kNN</span><div class="track"><div class="fill"></div></div><span class="v">94.93</span></div>
+          <div class="bar" style="--i:7;--w:0.501"><span>Naive Bayes</span><div class="track"><div class="fill"></div></div><span class="v">93.51</span></div>
+        </div>
+        <p class="small" style="margin-top:10px">Cross-validation accuracy %, patient-grouped, 5 folds × 2 repeats. Bars start at 90%, end at 97%.</p>
+      </div>
+      <div style="display:grid;gap:14px">
+        <div class="card" data-a style="--i:2">
+          <h3>Frozen model</h3>
+          <p>Random Forest, 300 trees, depth 30, leaf 2, <code>max_features</code> 0.2, balanced. Threshold 0.5.</p>
+          <p class="small" style="margin-top:6px">Scalers sit inside a <code>Pipeline</code>, so no leaks.</p>
+        </div>
+        <div class="files" data-a style="--i:3"><span class="file">ml/src/plasmolens/model.py</span><span class="file">results/model_comparison.csv</span><span class="file">models/model_card.json</span></div>
+      </div>
+    </div>
+    <div class="qa" data-a style="--i:4"><span class="q">Is Random Forest the best choice?</span><span class="yes">Yes</span><span class="why">It ties the top score (p = 0.89) and is simpler, faster and easier to explain.</span></div>
+  </div>
+</section>
+
+<!-- 11 · Test result -->
+<section class="slide" data-title="Test result">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">10 · Result on the locked test set</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">One test run, on 41 patients the model never saw</h2>
+    <div class="grid" style="grid-template-columns: 1fr 1.1fr; align-items:center">
+      <div class="grid g2">
+        <div class="card stat" data-a style="--i:1"><b data-count="96.6" data-dec="1">96.6</b><span>accuracy % (95% CI 95.7–97.6)</span></div>
+        <div class="card stat" data-a style="--i:2"><b data-count="95.6" data-dec="1">95.6</b><span>sensitivity % (infections found)</span></div>
+        <div class="card stat" data-a style="--i:3"><b data-count="97.6" data-dec="1">97.6</b><span>specificity % (healthy cells cleared)</span></div>
+        <div class="card stat" data-a style="--i:4"><b data-count="96.0" data-dec="1">96.0</b><span>CV accuracy % on train (it matches)</span></div>
+      </div>
+      <div class="card" data-a style="--i:2">
+        <div class="cm">
+          <div></div><div class="h">Predicted<br>Uninfected</div><div class="h">Predicted<br>Parasitized</div>
+          <div class="h">True<br>Uninfected</div><div class="c good" style="--i:0"><div><b>2,735</b><span>correct</span></div></div><div class="c bad" style="--i:1"><div><b>68</b><span>false alarms</span></div></div>
+          <div class="h">True<br>Parasitized</div><div class="c bad" style="--i:2"><div><b>120</b><span>missed</span></div></div><div class="c good" style="--i:3"><div><b>2,632</b><span>correct</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="files" data-a style="--i:5"><span class="file">ml/scripts/evaluate_test.py</span><span class="file">results/test_metrics.json</span><span class="file">results/TEST_EVALUATED.lock</span></div>
+    <div class="qa" data-a style="--i:6"><span class="q">Is this result honest?</span><span class="yes">Yes</span><span class="why">The model was frozen and hashed first; the test set was opened once and never tuned on.</span></div>
+  </div>
+</section>
+
+<!-- 12 · Failures -->
+<section class="slide" data-title="Failure analysis">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">11 · Failure analysis</span></header>
+  <div class="body" style="gap:16px">
+    <h2 data-a style="--i:0">188 wrong cells, each one explained</h2>
+    <div class="grid" style="grid-template-columns: 540px 1fr; align-items:start">
+      <div data-a style="--i:1">
+        <div class="fig"><img src="../../ml/outputs/figures/failures_overview_FP.png" alt="All 68 false alarms with their failure type and probability" onerror="this.parentNode.classList.add('broken')"><div class="missing">Run: uv run python ml/scripts/failure_analysis.py</div></div>
+        <p class="figcap">All 68 false alarms. Most have a purple object on or at the edge of the cell.</p>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="card" data-a style="--i:2">
+          <h3>120 missed infections</h3>
+          <p>65 no purple spot · 47 spot too small or faint · 7 odd cell mask · 1 other</p>
+        </div>
+        <div class="card" data-a style="--i:3">
+          <h3>68 false alarms</h3>
+          <p>42 purple object on the cell · 21 false spot on the edge · 5 colour looked infected</p>
+        </div>
+        <p class="small" data-a style="--i:4">For each cell: its 8 masks, the features that misled the model, and a written reason. 72 confident errors are flagged as possible label errors.</p>
+        <div class="files" data-a style="--i:5"><span class="file">results/failure_analysis.csv</span><span class="file">figures/failures/ (188 figures)</span></div>
+      </div>
+    </div>
+    <div class="qa" data-a style="--i:6"><span class="q">Is a rule-based reason per cell the best approach?</span><span class="yes">Yes</span><span class="why">Masks + feature values show where the pipeline went wrong, not just that it did.</span></div>
+  </div>
+</section>
+
+<!-- 13 · Improve + deliverables -->
+<section class="slide" data-title="Next steps">
+  <header class="band"><svg><use href="#logo"/></svg><span class="sec">12 · What we learned and what we would improve</span></header>
+  <div class="body">
+    <h2 data-a style="--i:0">What we would improve next</h2>
+    <div class="grid g2">
+      <div class="card" data-a style="--i:1"><h3>Stain robustness</h3><p>The forest leans on fixed LAB histogram bins. Bins relative to each cell's median would resist stain shifts.</p></div>
+      <div class="card" data-a style="--i:2"><h3>Faint early parasites</h3><p>65 misses had no spot. A softer detector (black top-hat on L*) could find pale dots.</p></div>
+      <div class="card" data-a style="--i:3"><h3>Objects on the edge</h3><p>Platelets touching the cell cause false alarms. A position and shape test could reject them.</p></div>
+      <div class="card" data-a style="--i:4"><h3>Label noise</h3><p>72 confident errors may be wrong labels. An expert re-check would give a fairer score.</p></div>
+    </div>
+    <div class="card" data-a style="--i:5">
+      <h3>Deliverables</h3>
+      <div class="files" style="margin-top:8px"><span class="file">ml/notebooks/plasmolens.ipynb</span><span class="file">ml/outputs/features/features.csv</span><span class="file">ml/report/PlasmoLens_report.pdf</span><span class="file">ml/outputs/results/failure_analysis.csv</span></div>
+    </div>
+    <p class="lead" data-a style="--i:6;color:var(--text)"><b>Thank you.</b> Questions?</p>
+  </div>
+</section>
+
+</div></div>
+
+<nav id="chrome" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 13</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button id="theme" aria-label="Switch light or dark">Dark</button>
+  <button id="full" aria-label="Full screen">Full</button>
+</nav>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const count = document.getElementById('count');
+  const bar = document.getElementById('progress');
+  const still = new URLSearchParams(location.search).has('still');
+  if (still) document.documentElement.classList.add('still');
+  const reduce = still || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0;
+
+  // Section numbers in the header band
+  slides.forEach((s, i) => {
+    const band = s.querySelector('.band');
+    if (band) band.insertAdjacentHTML('beforeend', `<span class="num">${i + 1} / ${slides.length}</span>`);
+  });
+
+  function fit() {
+    const k = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = `scale(${k})`;
+  }
+
+  function countUp(slide) {
+    slide.querySelectorAll('[data-count]').forEach(el => {
+      const end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0;
+      if (reduce) { el.textContent = end.toFixed(dec); return; }
+      const start = performance.now(), dur = 1100, from = end * 0.9;
+      const tick = t => {
+        const p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (from + (end - from) * e).toFixed(dec);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function go(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === cur && slides[n].classList.contains('active')) return;
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === n);
+      s.classList.toggle('past', i < n);
+      s.setAttribute('aria-hidden', i !== n);
+    });
+    cur = n;
+    count.textContent = `${n + 1} / ${slides.length}`;
+    bar.style.width = `${(n / (slides.length - 1)) * 100}%`;
+    history.replaceState(null, '', `#${n + 1}`);
+    countUp(slides[n]);
+  }
+
+  document.getElementById('prev').onclick = () => go(cur - 1);
+  document.getElementById('next').onclick = () => go(cur + 1);
+  const themeBtn = document.getElementById('theme');
+  const setTheme = t => { document.documentElement.dataset.theme = t; themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark'; };
+  themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  document.getElementById('full').onclick = full;
+
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 't' || e.key === 'T') themeBtn.click();
+    else if (e.key === 'f' || e.key === 'F') full();
+  });
+
+  let x0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+  });
+
+  addEventListener('resize', fit);
+  fit();
+  const start = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(start) ? start - 1 : 0);
+})();
+</script>
+</body>
+</html>

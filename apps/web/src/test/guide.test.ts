@@ -23,7 +23,8 @@ test("the gateway supplies the instructions, model and complete set of allowed d
   expect(body.model).toBe("openai/gpt-oss-120b");
   expect(body.reasoning_effort).toBe("low");
   expect(body.messages).toEqual([
-    { role: "system", content: expect.stringContaining("Interface language: Arabic") },
+    // English by default even when the interface is Arabic; Arabic only when the user writes it.
+    { role: "system", content: expect.stringContaining("Always answer in English by default") },
     { role: "user", content: "Host?" },
   ]);
   expect(new Set(body.response_format.json_schema.schema.properties.topics.items.enum)).toEqual(new Set(topics));

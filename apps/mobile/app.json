@@ -28,7 +28,7 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": true,
+      "predictiveBackGestureEnabled": false,
       "allowBackup": false
     },
     "plugins": [
@@ -40,7 +40,8 @@
           "cameraPermission": false,
           "microphonePermission": false
         }
-      ]
+      ],
+      "./plugins/with-brand-splash"
     ],
     "experiments": {
       "typedRoutes": true

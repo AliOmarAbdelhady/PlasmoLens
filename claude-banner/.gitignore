@@ -1,0 +1,5 @@
+assets/cells/
+assets/screens/raw_*
+output/*300dpi.png
+output/v2/*300dpi.png
+output/v3/*300dpi.png

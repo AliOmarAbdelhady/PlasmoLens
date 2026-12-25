@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - name: Enforce public file exclusions
         run: |
-          if git ls-files | grep -Ei '\.(md|mdx|markdown|mdown|mobileprovision|p12|p8|key|keystore|jks|ipa|apk|aab|joblib|npz)$|(^|/)\.env($|\.)'; then
+          if git ls-files | grep -vxE '(README|AGENTS)\.md' | grep -Ei '\.(md|mdx|markdown|mdown|mobileprovision|p12|p8|key|keystore|jks|ipa|apk|aab|joblib|npz)$|(^|/)\.env($|\.)'; then
             echo "::error::Remove excluded files from the public snapshot."
             exit 1
           fi

@@ -3,7 +3,7 @@
  * Android uses a floating dock and the shared Studio palette). Appearance defaults to the
  * system setting on both platforms until overridden in Settings.
  */
-import { android, color, ios } from "@plasmolens/tokens";
+import { android, brand, color, ios } from "@plasmolens/tokens";
 import { Platform, useColorScheme, type TextStyle } from "react-native";
 
 export const isIOS = Platform.OS === "ios";
@@ -266,4 +266,29 @@ export const glass = {
     dark
       ? "linear-gradient(145deg, #10303B 0%, #0B191F 41%, #102B35 100%)"
       : "linear-gradient(145deg, #DBF4F7 0%, #F2F7F7 50%, #DAEEED 100%)",
+};
+
+/**
+ * Launch intro (src/components/Intro.tsx). Matches the native launch screen
+ * (plugins/with-brand-splash.js): the mark is 100 x 120 dp/pt, centred on logo ink.
+ */
+const b = brand;
+export const intro = {
+  ground: b.logoInk,
+  accent: b.logoGlass,
+  word: b.logoLabel,
+  // Android ignores "transparent" on nested Text; a zero-alpha colour hides letters but keeps width.
+  hidden: `${b.logoInk}00`,
+  markWidth: 100,
+  markHeight: 120,
+  gap: space.xs,
+  type: { fontSize: 32, fontWeight: "700", letterSpacing: 0.4 } as const,
+  caretWeight: "300" as const,
+  // assets/splash/mark.svg with token colours.
+  mark: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="116 86 282 340">
+<circle cx="278" cy="206" r="120" fill="${b.logoLabel}"/><circle cx="278" cy="206" r="102" fill="${b.logoCell}"/>
+<circle cx="290" cy="206" r="46" fill="none" stroke="${b.logoRing}" stroke-width="18"/><circle cx="323" cy="173" r="24" fill="${b.logoRing}"/>
+<rect x="116" y="86" width="76" height="340" rx="22" fill="${b.logoGlass}"/>
+<path d="M 116 336 H 192 V 404 A 22 22 0 0 1 170 426 H 138 A 22 22 0 0 1 116 404 Z" fill="${b.logoLabel}"/>
+<rect x="116" y="330" width="76" height="8" fill="${b.logoInk}"/></svg>`,
 };

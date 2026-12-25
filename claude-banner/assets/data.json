@@ -1,0 +1,99 @@
+{
+ "size": [
+  139,
+  148
+ ],
+ "spot": [
+  35.63823529411765,
+  98.18235294117648,
+  340
+ ],
+ "n_spots": 1,
+ "pixels": 15105,
+ "cell_px": 15199,
+ "proba": 1.0,
+ "families": {
+  "spots (count, size, contrast, shape)": 10,
+  "colour mean/std per channel": 20,
+  "darkness & percentiles": 14,
+  "colour histograms (LAB)": 24,
+  "texture (GLCM, LBP, edges)": 16,
+  "cell shape & size": 4
+ },
+ "models": [
+  [
+   "Stacking (SVM+RF+kNN \u2192 LR)",
+   0.9596780096929649,
+   0.008899875439392127
+  ],
+  [
+   "Random Forest",
+   0.9595853742926963,
+   0.009589949748533626
+  ],
+  [
+   "Soft voting (SVM+RF)",
+   0.9594955367290184,
+   0.008759323976351577
+  ],
+  [
+   "SVM (RBF)",
+   0.9572691226131557,
+   0.008850438166009455
+  ],
+  [
+   "Logistic Regression",
+   0.9532234932042565,
+   0.00964056629086164
+  ],
+  [
+   "Decision Tree",
+   0.9503407473272357,
+   0.007777979317536467
+  ],
+  [
+   "kNN",
+   0.949329574683871,
+   0.010301190391512945
+  ],
+  [
+   "Naive Bayes",
+   0.9351450409835745,
+   0.01677759173347127
+  ]
+ ],
+ "test": {
+  "model": "Random Forest",
+  "model_sha256": "5f70c059e079aafb7ccce2b0da4d80938460a51c950d77e82839841ba6c34511",
+  "threshold": 0.5,
+  "n_test": 5555,
+  "n_test_patients": 41,
+  "accuracy": 0.9661566156615662,
+  "accuracy_95ci_patient_bootstrap": [
+   0.9565452554151804,
+   0.9762529737201856
+  ],
+  "sensitivity": 0.9563953488372093,
+  "specificity": 0.9757402782732786,
+  "precision": 0.9748148148148148,
+  "confusion_matrix": {
+   "tn": 2735,
+   "fp": 68,
+   "fn": 120,
+   "tp": 2632
+  },
+  "n_misclassified": 188,
+  "cv_accuracy_train": 0.9595853742926963,
+  "evaluated_at": "2026-12-11T20:35:01.320076+00:00"
+ },
+ "failures": {
+  "missed parasite: no purple spot found": 65,
+  "missed parasite: spot too small or faint": 47,
+  "false spot: purple object on or attached to the cell": 42,
+  "false spot: on the cell edge": 21,
+  "segmentation: unusual cell mask": 7,
+  "colour/texture looked infected (no spot)": 5,
+  "missed parasite: clear spot outweighed by other features": 1
+ },
+ "n_features": 88
+}

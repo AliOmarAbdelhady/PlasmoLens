@@ -1,0 +1,34 @@
+Skip to content
+PlasmoLens
+العربية
+Result
+
+C115P76ThinF_IMG_20150930_162315_cell_256.png · training cell · Dec 20, 2026, 1:06 PM
+
+Parasitized
+
+93% probability of parasite · cut-off 50%
+
+High confidence
+
+Show what was detected
+
+2 dark-purple spots were found inside the cell, covering 3.7% of it. Parasite chromatin stains dark purple with Giemsa, so this looks like an infected cell.
+
+Share of cell pixels with a* in [23
+Skip to content
+PlasmoLens
+العربية
+Where the model failed
+
+13 of the 188 test cells the model got wrong, up to two of each failure type. Each one shows the 8 pipeline steps, the values that misled the model and the reason.
+
+All failure cases
+
+Failure type
+
+Missed: spot too small or faint
+
+A spot was found, but it was small or pale, so its measurements looked like a healthy cell’s.
+
+Truth: Parasitized · Model said: Un
