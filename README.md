@@ -23,11 +23,11 @@ PlasmoLens looks at one red blood cell and decides whether it is **Parasitized**
 
 ## Demo
 
-<div align="center">
-<a href="docs/media/demo.mp4"><img src="docs/media/demo-poster.png" alt="Play the 51 second PlasmoLens demo video" width="820"></a>
+The website and the mobile app in 51 seconds (no sound).
 
-**[Watch the demo video](docs/media/demo.mp4)** (51 seconds, no sound)
-</div>
+https://github.com/user-attachments/assets/876d0279-2d81-471d-850f-f5b5f42eb748
+
+[Download the video](docs/media/demo.mp4?raw=true)
 
 ### Website
 
