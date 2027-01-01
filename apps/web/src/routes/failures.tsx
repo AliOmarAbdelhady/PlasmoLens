@@ -105,7 +105,7 @@ function Detail({ it }: { it: FailureItem }) {
 
       <section aria-labelledby="failure-reason" className="rounded-card bg-elevated p-5 sm:p-6">
         <h2 id="failure-reason" className="text-title-3 font-semibold">{t("failures.reasonTitle")}</h2>
-        {t("failures.reasonEnglish") && <p className="mt-2 text-footnote text-ink-2">{t("failures.reasonEnglish")}</p>}
+        {l === "ar" && <p className="mt-2 text-footnote text-ink-2">{t("failures.reasonEnglish")}</p>}
         <p lang="en" dir="ltr" className="mt-2 max-w-[70ch] text-subhead">{it.reason}</p>
       </section>
       <p className="max-w-[65ch] text-footnote text-ink-2">{t("failures.note")}</p>
