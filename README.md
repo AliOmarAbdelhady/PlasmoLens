@@ -92,7 +92,7 @@ The [report](ml/report/PlasmoLens_report.pdf) covers the method and the 188 misc
 | Learn | Try Human vs AI, take a lesson, host a live QR game, prepare a presentation or print specimen cards. |
 | Copilot | Search for a task in English or Arabic. The local guide opens the matching tool. |
 
-The [notebook](ml/notebooks/plasmolens.ipynb) and [report](ml/report/PlasmoLens_report.pdf) explain the scientific work. See the [API](services/api/README.md), [website](apps/web/README.md) and [mobile](apps/mobile/README.md) for development instructions.
+The [notebook](ml/notebooks/plasmolens.ipynb) and [report](ml/report/PlasmoLens_report.pdf) explain the scientific work. Development instructions are under [Run the website](#run-the-website) and [Run the mobile app](#run-the-mobile-app).
 
 Dataset: [Cell Images for Detecting Malaria](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria)
 (27,558 images, Parasitized / Uninfected). Not committed — download into `ml/data/`.
