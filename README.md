@@ -29,6 +29,18 @@ PlasmoLens looks at one red blood cell and decides whether it is **Parasitized**
 **[Watch the demo video](docs/media/demo.mp4)** (51 seconds, no sound)
 </div>
 
+### Website
+
+<div align="center">
+<a href="https://plasmolens.pages.dev"><img src="docs/media/website.gif" alt="The website analysing a cell, opening a mask, replaying the steps and mapping sensitivity" width="820"></a>
+</div>
+
+| Result | Evidence |
+| --- | --- |
+| ![Result page with the verdict, confidence and eight steps](docs/media/web-result.png) | ![Measurements that point to each class](docs/media/web-evidence.png) |
+| **Sensitivity map** | **Failure cases** |
+| ![Sensitivity map of a cell](docs/media/web-sensitivity.png) | ![A misclassified test cell with its eight steps](docs/media/web-failures.png) |
+
 ## Explore the project
 
 | Area | What you can do |
