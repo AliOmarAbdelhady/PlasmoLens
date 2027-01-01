@@ -128,7 +128,7 @@ export const ar = {
     analyse: "تحليل", batch: "دفعة", demo: "خلايا تجريبية", history: "السجل", model: "كيف يعمل",
     short: { analyse: "تحليل", batch: "دفعة", demo: "تجربة", history: "السجل", model: "النموذج" },
   },
-  titles: { studio: "كل الميزات", copilot: "المساعد", live: "مسابقة مباشرة", booth: "بطاقات العينات", home: "فحص خلية الملاريا", analyse: "تحليل خلية", result: "النتيجة", batch: "دفعة", demo: "خلايا تجريبية", history: "السجل", model: "كيف يعمل" },
+  titles: { studio: "كل الميزات", failures: "حالات الخطأ", copilot: "المساعد", live: "مسابقة مباشرة", booth: "بطاقات العينات", home: "فحص خلية الملاريا", analyse: "تحليل خلية", result: "النتيجة", batch: "دفعة", demo: "خلايا تجريبية", history: "السجل", model: "كيف يعمل" },
   notFound: { title: "الصفحة غير موجودة", body: "هذا العنوان غير موجود. استخدم القائمة للعودة." },
   disclaimer: {
     title: "ليس تشخيصًا طبيًا.",

@@ -127,7 +127,7 @@ export const en = {
     analyse: "Analyse", batch: "Batch", demo: "Demo cells", history: "History", model: "How it works",
     short: { analyse: "Analyse", batch: "Batch", demo: "Demo", history: "History", model: "Model" },
   },
-  titles: { studio: "All features", copilot: "Copilot", live: "Live competition", booth: "Specimen cards", home: "Malaria cell check", analyse: "Analyse a cell", result: "Result", batch: "Batch", demo: "Demo cells", history: "History", model: "How it works" },
+  titles: { studio: "All features", failures: "Failure cases", copilot: "Copilot", live: "Live competition", booth: "Specimen cards", home: "Malaria cell check", analyse: "Analyse a cell", result: "Result", batch: "Batch", demo: "Demo cells", history: "History", model: "How it works" },
   notFound: { title: "Page not found", body: "This address does not exist. Use the menu to go back." },
   disclaimer: {
     title: "Not a medical diagnosis.",
