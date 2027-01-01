@@ -21,6 +21,14 @@ PlasmoLens looks at one red blood cell and decides whether it is **Parasitized**
 > [!IMPORTANT]
 > For education and research only. The classifier examines one cell. It cannot diagnose a patient.
 
+## Demo
+
+<div align="center">
+<a href="docs/media/demo.mp4"><img src="docs/media/demo-poster.png" alt="Play the 51 second PlasmoLens demo video" width="820"></a>
+
+**[Watch the demo video](docs/media/demo.mp4)** (51 seconds, no sound)
+</div>
+
 ## Explore the project
 
 | Area | What you can do |
