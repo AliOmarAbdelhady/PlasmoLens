@@ -14,6 +14,10 @@ test("pages, results and unknown addresses get their own title", () => {
   expect(titleKey("/toString")).toBe("notFound.title");
 });
 
+test.each(["/home", "/result", "/result/", "/result/a/b"])("%s does not exist, so it is titled as not found", (path) => {
+  expect(titleKey(path)).toBe("notFound.title");
+});
+
 test("every Studio tool has a title in both languages", () => {
   for (const tool of [...Object.values(groups).flat(), "settings"]) {
     const key = titleKey("/studio", tool);
