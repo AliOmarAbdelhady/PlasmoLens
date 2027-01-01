@@ -1,17 +1,25 @@
-# PlasmoLens
+<div align="center">
 
-Malaria detection in single red-blood-cell images using **classical image processing** and
-**scikit-learn** (SVM, Random Forest). No deep learning.
+<img src="docs/design/logo/r3-winner-lockup-en.svg" alt="PlasmoLens" width="460">
 
-```
-raw image → enhancement → segmentation → clean-up → feature extraction → simple ML → decision
-```
+### Malaria cell analysis you can see, step by step
+
+Classical image processing and scikit-learn. No deep learning.
 
 [![CI and deployment](https://github.com/AliOmarAbdelhady/PlasmoLens/actions/workflows/pipeline.yml/badge.svg)](https://github.com/AliOmarAbdelhady/PlasmoLens/actions/workflows/pipeline.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-13344A)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Random_Forest_%2B_SVM-0A6970)
+![React 19](https://img.shields.io/badge/React-19-0A6970)
+![Expo SDK 58](https://img.shields.io/badge/Expo-SDK_58-13344A)
 
-[Live demo](https://plasmolens.pages.dev) · [All features](https://plasmolens.pages.dev/studio) · [Copilot](https://plasmolens.pages.dev/copilot) · [Host a game](https://plasmolens.pages.dev/live) · [Print specimen cards](https://plasmolens.pages.dev/booth)
+[Live demo](https://plasmolens.pages.dev) · [All features](https://plasmolens.pages.dev/studio) · [Copilot](https://plasmolens.pages.dev/copilot) · [Host a game](https://plasmolens.pages.dev/live) · [Report (PDF)](ml/report/PlasmoLens_report.pdf)
 
-For education and research only. The classifier examines one cell. It cannot diagnose a patient.
+</div>
+
+PlasmoLens looks at one red blood cell and decides whether it is **Parasitized** or **Uninfected**. It shows every processing step behind the answer, and it explains the cells it got wrong.
+
+> [!IMPORTANT]
+> For education and research only. The classifier examines one cell. It cannot diagnose a patient.
 
 ## Explore the project
 
