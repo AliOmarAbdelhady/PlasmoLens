@@ -136,6 +136,15 @@ Sources: [uv workspaces](https://docs.astral.sh/uv/concepts/projects/workspaces/
 [Kaggle API](https://github.com/Kaggle/kaggle-api) (KGAT_ tokens in `~/.kaggle/access_token`),
 [NIH LHNCBC malaria datasheet](https://lhncbc.nlm.nih.gov/LHC-research/LHC-projects/image-processing/malaria-datasheet.html) (150 infected + 50 healthy patients).
 
+## Run the website
+
+Analysis needs the trained model and teaching assets described under [Verification and delivery](#verification-and-delivery).
+
+```bash
+pnpm install
+uv run uvicorn plasmolens_api.main:app --port 8000     # the API
+pnpm --filter @plasmolens/web dev                      # http://localhost:5173
+```
 
 ## Verification and delivery
 
