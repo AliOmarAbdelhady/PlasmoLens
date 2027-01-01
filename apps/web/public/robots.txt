@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /result/
+
+Sitemap: https://plasmolens.pages.dev/sitemap.xml
