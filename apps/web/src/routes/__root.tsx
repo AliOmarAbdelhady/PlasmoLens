@@ -3,14 +3,14 @@ import { createRootRouteWithContext, Outlet, useRouterState } from "@tanstack/re
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Shell } from "@/components/Shell";
+import { titleKey } from "@/lib/title";
 
 function Root() {
   const { t } = useTranslation();
-  const path = useRouterState({ select: (s) => s.location.pathname });
+  const key = useRouterState({ select: (s) => titleKey(s.location.pathname, (s.location.search as { tool?: string }).tool) });
   useEffect(() => {
-    const key = path === "/" ? "home" : path.startsWith("/result") ? "result" : path.slice(1);
-    document.title = `${t(`titles.${key}`, { defaultValue: t("common.appName") })} · ${t("common.appName")}`;
-  }, [path, t]);
+    document.title = `${t(key)} · ${t("common.appName")}`;
+  }, [key, t]);
   return (
     <Shell>
       <Outlet />
