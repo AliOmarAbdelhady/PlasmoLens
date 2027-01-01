@@ -23,6 +23,11 @@ for (let i = 0; i < 20; i++) {
 }
 assert.match((await get(bundle)).headers.get("content-type"), /javascript/);
 assert.ok((await (await get("/copilot")).text()).includes(bundle));
+// The SPA fallback answers unknown paths with HTML, so check the type of each public file.
+assert.match((await get("/robots.txt")).headers.get("content-type"), /text\/plain/);
+assert.match((await get("/sitemap.xml")).headers.get("content-type"), /xml/);
+assert.match((await get("/social-card.jpg")).headers.get("content-type"), /image\/jpeg/);
+assert.equal((await get("/")).headers.get("x-frame-options"), "DENY");
 // An empty conversation checks the Pages route and secret binding without invoking Groq.
 const chat = await fetch(site + "/api/v1/copilot", {
   method: "POST",
