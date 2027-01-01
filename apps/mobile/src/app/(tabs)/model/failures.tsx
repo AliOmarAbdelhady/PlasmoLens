@@ -98,7 +98,7 @@ function Detail({ it }: { it: FailureItem }) {
       )}
       <Card>
         <SectionTitle>{t("failures.reasonTitle")}</SectionTitle>
-        {!!t("failures.reasonEnglish") && <Txt v="footnote" color={th.c.text2}>{t("failures.reasonEnglish")}</Txt>}
+        {l === "ar" && <Txt v="footnote" color={th.c.text2}>{t("failures.reasonEnglish")}</Txt>}
         <EnText v="subhead" style={{ marginTop: space.xs }}>{it.reason}</EnText>
       </Card>
     </>
