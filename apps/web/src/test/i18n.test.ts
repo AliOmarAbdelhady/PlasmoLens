@@ -25,3 +25,11 @@ test("interpolation variables match between languages", () => {
     if (other !== undefined) expect(vars(other), k).toEqual(vars(v));
   }
 });
+
+// i18next shows the raw key when a string is empty, so an empty string is never a valid translation.
+test("no string is empty in either language", () => {
+  const blank = (o: object, p = ""): string[] => Object.entries(o).flatMap(([k, v]) =>
+    typeof v === "object" && v !== null ? blank(v, `${p}${k}.`) : String(v).trim() ? [] : [`${p}${k}`]);
+  expect(blank(en)).toEqual([]);
+  expect(blank(ar)).toEqual([]);
+});
