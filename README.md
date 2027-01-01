@@ -51,6 +51,24 @@ PlasmoLens looks at one red blood cell and decides whether it is **Parasitized**
 | --- | --- | --- | --- |
 | ![Result screen](docs/media/mobile-result.png) | ![AI Rewind screen](docs/media/mobile-rewind.png) | ![Failure case screen](docs/media/mobile-failures.png) | ![Feature directory in dark mode](docs/media/mobile-studio.png) |
 
+## Results
+
+The test set holds 5,555 cells from 41 patients who never appear in training. It was evaluated once, with the final frozen model.
+
+| Metric | Random Forest |
+| --- | --- |
+| Accuracy | **96.6%** (95% CI 95.7% to 97.6%) |
+| Sensitivity | 95.6% |
+| Specificity | 97.6% |
+| Precision | 97.5% |
+
+| | Predicted Parasitized | Predicted Uninfected |
+| --- | --- | --- |
+| **Actually Parasitized** | 2,632 | 120 |
+| **Actually Uninfected** | 68 | 2,735 |
+
+The [report](ml/report/PlasmoLens_report.pdf) covers the method and the 188 misclassified cells. A selection is in the [failure gallery](https://plasmolens.pages.dev/failures).
+
 ## Explore the project
 
 | Area | What you can do |
