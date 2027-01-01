@@ -14,7 +14,7 @@ export const failuresEn = {
   open: "Open failure case: {{type}}, patient {{patient}}",
   typeTitle: "Failure type",
   reasonTitle: "Why it failed",
-  reasonEnglish: "",
+  reasonEnglish: "Original analysis text in English:",
   stepsTitle: "The 8 steps for this cell",
   misleadingTitle: "Values that misled the model",
   misleadingIntro: "Each value looks like a typical {{predicted}} cell, not a typical {{truth}} one (medians of the training cells).",
