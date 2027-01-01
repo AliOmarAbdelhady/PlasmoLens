@@ -97,6 +97,27 @@ The [notebook](ml/notebooks/plasmolens.ipynb) and [report](ml/report/PlasmoLens_
 Dataset: [Cell Images for Detecting Malaria](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria)
 (27,558 images, Parasitized / Uninfected). Not committed — download into `ml/data/`.
 
+## Architecture
+
+The website and the mobile app share one API, which runs the same pipeline code as the notebook. Neither app processes images or runs a model.
+
+```mermaid
+flowchart LR
+  W[Website<br/>React + Vite] --> P[Cloudflare Pages<br/>gateway]
+  M[Mobile app<br/>Expo] --> P
+  P --> A[FastAPI]
+  A --> L[ml/src/plasmolens]
+  N[Notebook] --> L
+```
+
+| Path | Contents |
+| --- | --- |
+| [`ml/`](ml) | Pipeline, training, notebook, features and report |
+| [`services/api/`](services/api) | FastAPI service around the pipeline |
+| [`apps/web/`](apps/web) | Website: React 19, TanStack Router, Tailwind CSS |
+| [`apps/mobile/`](apps/mobile) | iOS and Android app: Expo, React Native |
+| [`packages/`](packages) | Shared API client, design tokens, domain helpers and translations |
+
 ## Setup (Python / ML)
 
 ```bash
