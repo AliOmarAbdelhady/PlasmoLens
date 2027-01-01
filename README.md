@@ -173,12 +173,15 @@ pnpm -C apps/mobile test --runInBand
 pnpm -C apps/web build
 ```
 
-For local inference, prepare the dataset as described above. With the saved patient split and tuning parameters, run these commands before the teaching asset steps in the API guide. Keep the existing evaluation lock. Do not repeat the held-out evaluation.
+For local inference, prepare the dataset as described above. With the saved patient split and tuning parameters, run these commands before building the teaching assets. Keep the existing evaluation lock. Do not repeat the held-out evaluation.
 
 ```bash
 uv run python ml/scripts/build_features.py
 uv run python ml/scripts/train_models.py --reuse-tuning
 uv run python ml/scripts/build_reference.py
+uv run python ml/scripts/build_demo.py
+uv run python ml/scripts/build_similar.py
+uv run python services/api/scripts/build_teaching.py
 ```
 
 The [pipeline](.github/workflows/pipeline.yml) checks pull requests and main pushes. Client checks include production Expo bundles, the browser build and browser navigation. Python checks cover the OpenAPI contract, model-independent tests and room protocol. Tests requiring a frozen model run locally with the full artifacts.
