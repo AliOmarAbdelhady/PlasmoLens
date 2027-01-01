@@ -41,6 +41,16 @@ PlasmoLens looks at one red blood cell and decides whether it is **Parasitized**
 | **Sensitivity map** | **Failure cases** |
 | ![Sensitivity map of a cell](docs/media/web-sensitivity.png) | ![A misclassified test cell with its eight steps](docs/media/web-failures.png) |
 
+### Mobile app
+
+<div align="center">
+<img src="docs/media/mobile.gif" alt="The iPhone app analysing a cell, replaying the steps and switching to dark mode" width="280">
+</div>
+
+| Result | AI Rewind | Failure cases | All features |
+| --- | --- | --- | --- |
+| ![Result screen](docs/media/mobile-result.png) | ![AI Rewind screen](docs/media/mobile-rewind.png) | ![Failure case screen](docs/media/mobile-failures.png) | ![Feature directory in dark mode](docs/media/mobile-studio.png) |
+
 ## Explore the project
 
 | Area | What you can do |
