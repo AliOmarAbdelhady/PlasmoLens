@@ -146,6 +146,16 @@ uv run uvicorn plasmolens_api.main:app --port 8000     # the API
 pnpm --filter @plasmolens/web dev                      # http://localhost:5173
 ```
 
+## Run the mobile app
+
+The app uses the live service at `https://plasmolens.pages.dev` unless `EXPO_PUBLIC_SITE_URL` is set.
+
+```bash
+cd apps/mobile
+pnpm exec expo run:ios        # needs Xcode
+pnpm exec expo run:android    # needs the Android SDK
+```
+
 ## Verification and delivery
 
 Use Node 24 and the pnpm version pinned in package.json. The public checks run without the image dataset, private credentials or model files.
