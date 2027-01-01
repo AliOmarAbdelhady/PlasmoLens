@@ -51,6 +51,19 @@ PlasmoLens looks at one red blood cell and decides whether it is **Parasitized**
 | --- | --- | --- | --- |
 | ![Result screen](docs/media/mobile-result.png) | ![AI Rewind screen](docs/media/mobile-rewind.png) | ![Failure case screen](docs/media/mobile-failures.png) | ![Feature directory in dark mode](docs/media/mobile-studio.png) |
 
+## How it works
+
+```mermaid
+flowchart LR
+  A[Raw image] --> B[Enhancement] --> C[Segmentation] --> D[Clean-up] --> E[88 features] --> F[Random Forest] --> G[Decision]
+```
+
+1. **Enhance** the image so that stains look alike across microscopes.
+2. **Segment** the cell with an Otsu threshold and shrink the mask to leave out the border.
+3. **Find** dark purple spots inside the cell, then remove noise with morphological opening.
+4. **Measure** the spots, colour, texture and shape. The model sees these measurements, never raw pixels.
+5. **Decide** with a Random Forest, and show the evidence for and against.
+
 ## Results
 
 The test set holds 5,555 cells from 41 patients who never appear in training. It was evaluated once, with the final frozen model.
