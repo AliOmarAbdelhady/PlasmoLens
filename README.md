@@ -189,3 +189,7 @@ The [pipeline](.github/workflows/pipeline.yml) checks pull requests and main pus
 Only a passing main build in the original repository may publish the website and Pages Functions. The release restores the training gallery from the existing site, checks SHA-256 digests, verifies API availability and checks the published bundle and WebSocket after deployment. Keep the Pages token in the GitHub Actions secret `CLOUDFLARE_API_TOKEN` and the account ID in the Actions variable `CLOUDFLARE_ACCOUNT_ID`. The pipeline also deploys the API to its server when backend files change. Native signing remains separate.
 
 [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) covers branch restrictions and job dependencies. [Cloudflare Direct Upload](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/) describes CI deployment using Wrangler. [uv integration](https://docs.astral.sh/uv/guides/integration/github/) documents locked Python environments on hosted runners.
+
+## Report a problem
+
+[Open an issue](https://github.com/AliOmarAbdelhady/PlasmoLens/issues/new/choose) and say where it happened, what you did and what you saw. English and Arabic are both fine.
